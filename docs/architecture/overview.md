@@ -1,0 +1,96 @@
+# Architecture overview
+
+## Goals
+
+- Ship a fast, reliable **offline-first** Android app; reach iOS with the same code.
+- Keep the core rules (streaks, shield, metrics) in **pure, heavily tested Dart**.
+- Make the codebase predictable for LLM-assisted development: one obvious place for each kind of code.
+- Be ready for cloud sync later without a rewrite.
+
+## High-level view
+
+```
+┌──────────────────────── presentation ────────────────────────┐
+│ Screens / widgets (Flutter). Watch Riverpod providers.       │
+└──────────────────────────────┬───────────────────────────────┘
+                               │ ref.watch / ref.read
+┌──────────────────────── application ─────────────────────────┐
+│ Riverpod notifiers & providers (use cases). Orchestrate      │
+│ repositories + domain services. Expose UI-ready state.       │
+└───────────────┬──────────────────────────────┬───────────────┘
+                │                              │
+┌────────── domain ───────────┐   ┌───────────── data ───────────────┐
+│ Pure Dart: entities,        │◄──│ Drift tables, DAOs, mappers,      │
+│ value objects (LocalDate),  │   │ repository implementations        │
+│ StreakCalculator, metrics,  │   │ (implement domain interfaces)     │
+│ repository interfaces       │   └──────────────┬────────────────────┘
+└─────────────────────────────┘                  │
+                                          SQLite (device)
+```
+
+Dependency direction: `presentation → application → domain ← data`. `domain` depends on nothing.
+
+## Folder structure
+
+```
+lib/
+  main.dart                      # bootstrap: ProviderScope, init DB, timezone, notifications
+  app/
+    app.dart                     # MaterialApp.router, theme, localization delegates
+    router.dart                  # go_router config, StatefulShellRoute (Today/Agenda/Metrics)
+    theme/                       # tokens: colors, typography, spacing, HabloomColors extension
+  core/
+    db/                          # AppDatabase (Drift), migrations, connection
+    time/                        # Clock abstraction, LocalDate value object, date utils
+    ids/                         # UUIDv7 generator
+    widgets/                     # shared, design-system widgets (buttons, cards, ring)
+    utils/
+  l10n/
+    app_pt.arb                   # template, primary locale (pt-BR)
+    app_en.arb                   # secondary locale (en-US)
+  features/
+    habits/
+      domain/                    # Habit, Schedule, HabitRepository (abstract)
+      data/                      # tables, HabitsDao, DriftHabitRepository, mappers
+      application/               # habitsListProvider, HabitEditorNotifier, ...
+      presentation/              # TodayScreen, NewHabitScreen, widgets/
+    checkins/                    # CheckIn entity, repository, toggle use case
+    streaks/                     # StreakCalculator, ShieldPolicy (domain only + providers)
+    habit_detail/
+    agenda/                      # garden calendar
+    metrics/                     # aggregations, insights, charts
+    reminders/                   # notification scheduling service
+    backup/                      # JSON export/import
+    onboarding/
+test/                            # mirrors lib/ structure
+integration_test/
+assets/
+  fonts/  icons/  illustrations/
+```
+
+## Rules
+
+1. `domain/` imports only `dart:*`, `core/time`, `core/ids` and `freezed_annotation`/`meta`. No Flutter, no Drift, no Riverpod.
+2. `data/` maps Drift rows to domain entities. Drift classes never leave `data/`.
+3. `application/` holds Riverpod providers. Repositories are exposed as providers so tests can override them.
+4. `presentation/` only renders state and dispatches intents. No business rules in widgets.
+5. Cross-feature use goes through `domain/` types or `application/` providers, never through another feature's `data/` or `presentation/`.
+6. Time is injected: a `clockProvider` returns a `Clock`. Tests pin "today".
+7. Derived values (streak, shield, garden level, metrics) are computed from check-ins by pure functions. If performance needs it, add a cache table later; the cache is rebuildable and never the source of truth.
+
+## Data flow example: checking in a habit
+
+1. User taps the habit on Today → `TodayScreen` calls `ref.read(checkInControllerProvider.notifier).toggle(habitId, today)`.
+2. The controller calls `CheckInRepository.toggle(habitId, LocalDate)`.
+3. Drift writes/soft-deletes the `check_ins` row; the `watch` stream emits.
+4. `todayHabitsProvider` (stream) combines habits plus check-ins and runs `StreakCalculator` per habit.
+5. The UI rebuilds: checkbox, progress ring, flame count, at-risk banner.
+
+## Platform notes
+
+- **Android:** minSdk 24, targetSdk = latest required by Play. Auto Backup enabled for the DB file. `POST_NOTIFICATIONS` requested at runtime (Android 13+). Exact alarms are not used by default.
+- **iOS (later):** same code. Needs notification permission, App Store assets, Apple sign-in when accounts arrive.
+
+## Related
+
+- [Data model](data-model.md) · [Tech stack](tech-stack.md) · [Testing](testing.md) · [ADRs](../adr/)
