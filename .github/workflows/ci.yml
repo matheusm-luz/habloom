@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Skip until spec 000 scaffolds the Flutter project.
+      - name: Check Flutter project exists
+        id: guard
+        run: |
+          if [ -f pubspec.yaml ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: subosito/flutter-action@v2
+        if: steps.guard.outputs.exists == 'true'
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        if: steps.guard.outputs.exists == 'true'
+        run: flutter pub get
+
+      - name: Generate code
+        if: steps.guard.outputs.exists == 'true'
+        run: |
+          dart run build_runner build -d
+          flutter gen-l10n
+
+      - name: ARB key parity (pt vs en)
+        if: steps.guard.outputs.exists == 'true' && hashFiles('lib/l10n/app_pt.arb') != ''
+        run: |
+          keys() { grep -oE '^\s*"[A-Za-z0-9_]+"\s*:' "$1" | tr -d ' ":' | sort; }
+          diff <(keys lib/l10n/app_pt.arb) <(keys lib/l10n/app_en.arb)
+
+      - name: Format check
+        if: steps.guard.outputs.exists == 'true'
+        run: dart format --set-exit-if-changed .
+
+      - name: Analyze
+        if: steps.guard.outputs.exists == 'true'
+        run: flutter analyze
+
+      - name: Test
+        if: steps.guard.outputs.exists == 'true'
+        run: flutter test --coverage
+
+      - name: Build debug APK
+        if: steps.guard.outputs.exists == 'true'
+        run: flutter build apk --debug
