@@ -54,7 +54,7 @@ Order note: this spec builds the foundation, so scaffolding (T1–T2) comes befo
   - Do: in `android/app/build.gradle.kts` set `minSdk = 24`. In `AndroidManifest.xml` set `android:label="Habloom"`, `android:allowBackup="true"`, `android:fullBackupContent="@xml/backup_rules"` and `android:dataExtractionRules="@xml/data_extraction_rules"`. Add `res/xml/backup_rules.xml` and `res/xml/data_extraction_rules.xml` that include `root` domain `app_flutter/habloom.sqlite` (Flutter's documents dir is `/data/data/<pkg>/app_flutter`, not under `files/`).
   - Verify: `flutter doctor -v` shows a working Android toolchain with a supported JDK; `flutter build apk --debug` succeeds.
 
-- [ ] T13. CI workflow
+- [x] T13. CI workflow
   - Do: update `.github/workflows/ci.yml`: remove the "project exists" guard; `actions/setup-java` (temurin 17); `subosito/flutter-action` with `flutter-version-file: .fvmrc`; `flutter pub get`; `dart run build_runner build -d` + `flutter gen-l10n`, then `git diff --exit-code` (stale generated code fails); `dart run tool/check_arb_parity.dart` in place of the grep step; `dart run custom_lint` if used; format check; analyze; `flutter test --coverage`; `flutter build apk --debug`.
   - Verify: the workflow YAML is valid (`actionlint` if available, otherwise review); after the user approves pushing the branch, the CI run on `spec/000-project-setup` is green (`gh run watch`).
 
@@ -62,6 +62,6 @@ Order note: this spec builds the foundation, so scaffolding (T1–T2) comes befo
   - Do: README gets the Flutter version, the setup and codegen commands, the JDK note and the generated-code policy. `docs/architecture/tech-stack.md` records Flutter 3.47.7, the committed-generated-code policy and the riverpod_lint integration actually used. `docs/specs/README.md`: spec 000 index status → In progress. Update `plan.md` if implementation deviated.
   - Verify: links resolve (open each changed doc); docs describe what the code actually does.
 
-- [ ] T15. Final: run `/verify 000`, check all acceptance criteria in spec.md, update docs and statuses.
+- [x] T15. Final: run `/verify 000`, check all acceptance criteria in spec.md, update docs and statuses.
   - Do: run the full quality gate locally and paste the output (AC4). On an Android emulator: `flutter run`; check the three tabs and that tab state is kept (AC1); switch the device language between Portuguese, English and another language (AC2); visually check the fonts and the `#FBF7F0` background (AC3); `adb shell run-as app.habloom.habloom ls app_flutter` shows `habloom.sqlite`, matching the backup rules. Confirm the CI run is green (AC4) and the AC7 negative check from T8. Tick the ACs in spec.md and set spec and index status to Done.
   - Verify: `/verify 000` report with real command outputs; every AC ticked.
