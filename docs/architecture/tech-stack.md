@@ -2,7 +2,7 @@
 
 ## Version policy
 
-- Flutter **stable** channel. Pin the SDK range in `pubspec.yaml` (`environment: sdk`, `flutter`) and record the exact version in `.fvmrc` / README once scaffolded.
+- Flutter **stable** channel, pinned to **3.47.7** (Dart 3.13.5) in `.fvmrc`. CI reads the version from `.fvmrc`; the README records it. Bump it in a dedicated `chore(deps)` commit.
 - Use caret ranges (`^x.y.z`) and commit `pubspec.lock`.
 - Upgrade dependencies in dedicated `chore(deps): ...` commits; run the full quality gate after.
 - Adding a new runtime dependency: justify it in the spec's `plan.md`. Replacing a core choice below needs an ADR.
@@ -13,9 +13,10 @@
 |---|---|---|
 | `flutter_riverpod`, `riverpod_annotation` | State management + DI | [0003](../adr/0003-riverpod-go-router.md) |
 | `go_router` | Declarative routing, bottom-nav shell | [0003](../adr/0003-riverpod-go-router.md) |
-| `drift`, `drift_flutter`, `sqlite3_flutter_libs` | Local SQLite DB | [0002](../adr/0002-local-first-drift.md) |
+| `drift`, `drift_flutter` | Local SQLite DB (`drift_flutter` 0.3+ bundles SQLite through `sqlite3` build hooks; `sqlite3_flutter_libs` is no longer needed) | [0002](../adr/0002-local-first-drift.md) |
 | `freezed_annotation`, `json_annotation` | Immutable models, JSON | |
 | `uuid` | UUIDv7 ids | [0002](../adr/0002-local-first-drift.md) |
+| `meta` | `@immutable` on pure-Dart value objects | |
 | `flutter_localizations`, `intl` | i18n, date/number formatting | [0007](../adr/0007-i18n-ptbr-primary-enus-secondary.md) |
 | `fl_chart` | Line/bar charts | |
 | `flutter_local_notifications`, `timezone`, `flutter_timezone` | Local reminders | |
@@ -29,11 +30,29 @@
 | `build_runner` | Code generation |
 | `drift_dev` | Drift codegen + schema dumps / migration tests |
 | `freezed`, `json_serializable` | Model codegen |
-| `riverpod_generator`, `riverpod_lint`, `custom_lint` | Provider codegen + lint rules |
+| `riverpod_generator`, `riverpod_lint` | Provider codegen + lint rules (see [Lints](#lints)) |
 | `very_good_analysis` | Strict lint rules |
 | `mocktail` | Mocks/fakes |
 | `alchemist` (or built-in `matchesGoldenFile`) | Golden tests |
 | `integration_test` (SDK) | End-to-end tests |
+
+## Lints
+
+- `analysis_options.yaml` includes `very_good_analysis` and disables `public_member_api_docs` (this is an app, not a published package). Generated files are excluded.
+- `riverpod_lint` 3.x is an `analysis_server_plugin`, enabled under `plugins:` in `analysis_options.yaml` (no `custom_lint`). **`dart analyze` runs it; `flutter analyze` does not load analyzer plugins.** CI runs both; run both locally too.
+
+## Generated code policy
+
+Generated code is **committed**: `*.g.dart`, `*.freezed.dart`, `lib/l10n/gen/`, `drift_schemas/` and `test/core/db/generated/`. Agents and reviewers can read the generated APIs without running codegen. CI reruns `build_runner` and `gen-l10n` and fails if the working tree changes, so stale generated code cannot be merged.
+
+After changing annotated code or ARB files, run:
+
+```bash
+dart run build_runner build -d
+flutter gen-l10n
+```
+
+After a schema change (new `schemaVersion`), also run `dart run drift_dev make-migrations` and commit the new schema dump.
 
 ## Tooling
 

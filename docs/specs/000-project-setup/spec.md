@@ -1,6 +1,6 @@
 # 000. Project setup
 
-- **Status:** Approved
+- **Status:** In progress
 - **Roadmap:** Phase 0 ([roadmap](../../product/roadmap.md))
 - **Related ADRs:** [0001](../../adr/0001-flutter-dart.md), [0002](../../adr/0002-local-first-drift.md), [0003](../../adr/0003-riverpod-go-router.md), [0004](../../adr/0004-feature-first-architecture.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -29,13 +29,13 @@ Create the runnable Flutter foundation that every later spec builds on, with the
 
 ## Acceptance criteria
 
-- [ ] AC1: `flutter run` on an Android emulator shows the app with a bottom bar of three tabs; switching tabs keeps each tab's state.
-- [ ] AC2: With the device in Portuguese, labels are in pt-BR; in English, labels are in en-US; in any other language, labels are in pt-BR.
-- [ ] AC3: Text uses Bricolage Grotesque (titles) and DM Sans (body); background is `#FBF7F0`.
-- [ ] AC4: `dart format --set-exit-if-changed .`, `flutter analyze` (0 issues) and `flutter test` pass locally and in CI.
-- [ ] AC5: `LocalDate` has unit tests covering month/year boundaries, leap years and weekday computation.
-- [ ] AC6: A widget test boots the app with an in-memory DB and a fixed clock and finds the three tabs.
-- [ ] AC7: CI fails when `app_pt.arb` and `app_en.arb` have different keys.
+- [x] AC1: `flutter run` on an Android emulator shows the app with a bottom bar of three tabs; switching tabs keeps each tab's state.
+- [x] AC2: With the device in Portuguese, labels are in pt-BR; in English, labels are in en-US; in any other language, labels are in pt-BR.
+- [x] AC3: Text uses Bricolage Grotesque (titles) and DM Sans (body); background is `#FBF7F0`.
+- [ ] AC4: `dart format --set-exit-if-changed .`, `flutter analyze` (0 issues) and `flutter test` pass locally and in CI. **Local: green. CI: not run yet** (needs the branch pushed, T13).
+- [x] AC5: `LocalDate` has unit tests covering month/year boundaries, leap years and weekday computation.
+- [x] AC6: A widget test boots the app with an in-memory DB and a fixed clock and finds the three tabs.
+- [ ] AC7: CI fails when `app_pt.arb` and `app_en.arb` have different keys. **The tool exits 1 on a mismatch (verified locally) and the CI step runs it, but no CI run has happened yet** (T13).
 
 ## Open questions
 
@@ -45,3 +45,4 @@ Create the runnable Flutter foundation that every later spec builds on, with the
 
 - 2026-10-15: created and approved with the architecture decisions.
 - 2026-10-15: resolved the application id open question — `app.habloom` (package `app.habloom.habloom`).
+- 2026-10-15: implemented T1-T12 and T14. AC1, AC3 confirmed on an Android emulator and by widget tests; AC2 by unit tests (7 locales) plus widget tests (pt_BR / en_US / de_DE); AC5, AC6 by the test suite. Local gate green: format unchanged, `flutter analyze` and `dart analyze` 0 issues, 91 tests passing, debug APK built. AC4 and AC7 wait for the first CI run (T13).

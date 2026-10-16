@@ -10,7 +10,7 @@ Habloom is a habits and routines app. People create good habits, check them off 
 
 ## Status
 
-Phase 0: architecture and documentation are defined. The Flutter project has not been scaffolded yet; see [docs/specs/000-project-setup](docs/specs/000-project-setup/spec.md).
+Phase 0: the Flutter foundation is being built in [spec 000](docs/specs/000-project-setup/spec.md) (app shell with three placeholder tabs, theme, l10n, core building blocks, CI).
 
 ## Documentation map
 
@@ -23,12 +23,23 @@ Phase 0: architecture and documentation are defined. The Flutter project has not
 | Architecture Decision Records | [docs/adr/](docs/adr/) |
 | Feature specs (SDD) | [docs/specs/](docs/specs/) |
 
-## Getting started (once 000-project-setup is done)
+## Getting started
+
+Requirements:
+
+- Flutter **3.47.7** (stable), pinned in [.fvmrc](.fvmrc). With [FVM](https://fvm.app): `fvm use`.
+- Android SDK and a JDK supported by the Android Gradle Plugin (JDK 17 or 21; CI uses Temurin 17). If `java` on your PATH is a different version, point Flutter at a supported one with `flutter config --jdk-dir <path>`.
 
 ```bash
 flutter pub get
-dart run build_runner build -d
 flutter run
+```
+
+Generated code (`*.g.dart`, `lib/l10n/gen/`, drift schema dumps) is **committed**. After changing annotated code or ARB files, regenerate and commit the result; CI fails if it is stale:
+
+```bash
+dart run build_runner build -d   # drift, riverpod, freezed
+flutter gen-l10n                 # localizations
 ```
 
 Quality gate before every commit:
@@ -36,5 +47,7 @@ Quality gate before every commit:
 ```bash
 dart format --set-exit-if-changed .
 flutter analyze
+dart analyze                     # also runs riverpod_lint (flutter analyze does not)
 flutter test
+dart run tool/check_arb_parity.dart
 ```
