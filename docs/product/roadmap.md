@@ -6,7 +6,7 @@ Each MVP item is one spec in [docs/specs/](../specs/). Order matters: later spec
 
 - [x] Architecture and stack decisions (ADRs 0001–0007)
 - [x] Documentation and SDD workflow
-- [ ] **000-project-setup**: Flutter scaffold, lints, theme tokens, fonts, l10n, router shell with bottom nav, Drift bootstrap, CI
+- [x] **000-project-setup**: Flutter scaffold, lints, theme tokens, fonts, l10n, router shell with bottom nav, Drift bootstrap, CI
 
 ## Phase 1: MVP (Android)
 

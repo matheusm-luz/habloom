@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
@@ -11,46 +19,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Skip until spec 000 scaffolds the Flutter project.
-      - name: Check Flutter project exists
-        id: guard
-        run: |
-          if [ -f pubspec.yaml ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Read pinned Flutter version
+        id: fvm
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
 
       - uses: subosito/flutter-action@v2
-        if: steps.guard.outputs.exists == 'true'
         with:
           channel: stable
+          flutter-version: ${{ steps.fvm.outputs.version }}
           cache: true
 
       - name: Install dependencies
-        if: steps.guard.outputs.exists == 'true'
         run: flutter pub get
 
-      - name: Generate code
-        if: steps.guard.outputs.exists == 'true'
+      - name: Check generated code is up to date
         run: |
           dart run build_runner build -d
           flutter gen-l10n
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            git --no-pager diff
+            echo "::error::Generated code is stale. Run build_runner and gen-l10n, then commit the result."
+            exit 1
+          fi
 
       - name: ARB key parity (pt vs en)
-        if: steps.guard.outputs.exists == 'true' && hashFiles('lib/l10n/app_pt.arb') != ''
-        run: |
-          keys() { grep -oE '^\s*"[A-Za-z0-9_]+"\s*:' "$1" | tr -d ' ":' | sort; }
-          diff <(keys lib/l10n/app_pt.arb) <(keys lib/l10n/app_en.arb)
+        run: dart run tool/check_arb_parity.dart
 
       - name: Format check
-        if: steps.guard.outputs.exists == 'true'
         run: dart format --set-exit-if-changed .
 
+      # flutter analyze does not load analyzer plugins; dart analyze also runs
+      # riverpod_lint (configured under `plugins:` in analysis_options.yaml).
       - name: Analyze
-        if: steps.guard.outputs.exists == 'true'
-        run: flutter analyze
+        run: |
+          flutter analyze
+          dart analyze --fatal-infos
 
       - name: Test
-        if: steps.guard.outputs.exists == 'true'
         run: flutter test --coverage
 
       - name: Build debug APK
-        if: steps.guard.outputs.exists == 'true'
         run: flutter build apk --debug

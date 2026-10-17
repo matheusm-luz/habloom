@@ -37,4 +37,4 @@ Templates: [_template/](_template/).
 
 | Spec | Status |
 |---|---|
-| [000-project-setup](000-project-setup/spec.md) | Approved |
+| [000-project-setup](000-project-setup/spec.md) | Done |

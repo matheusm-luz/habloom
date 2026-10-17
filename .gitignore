@@ -8,6 +8,16 @@ build/
 .flutter-plugins-dependencies
 coverage/
 *.g.dart.bak
+.build/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+*.class
+*.log
+*.pyc
+app.*.symbols
+app.*.map.json
 
 # Android
 /.gradle/
@@ -18,6 +28,7 @@ android/key.properties
 android/app/debug/
 android/app/profile/
 android/app/release/
+android/app/.cxx/
 *.jks
 *.keystore
 
@@ -50,3 +61,5 @@ Thumbs.db
 
 # Golden test failures
 **/failures/
+# Widget Preview related
+.widget_preview/

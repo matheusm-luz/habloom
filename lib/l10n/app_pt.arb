@@ -1,0 +1,23 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Habloom",
+  "@appTitle": {
+    "description": "App name shown by the OS task switcher."
+  },
+  "navToday": "Hoje",
+  "@navToday": {
+    "description": "Bottom navigation label and title of the Today tab."
+  },
+  "navAgenda": "Agenda",
+  "@navAgenda": {
+    "description": "Bottom navigation label and title of the Agenda tab."
+  },
+  "navMetrics": "Métricas",
+  "@navMetrics": {
+    "description": "Bottom navigation label and title of the Metrics tab."
+  },
+  "placeholderComingSoon": "Em breve por aqui.",
+  "@placeholderComingSoon": {
+    "description": "Body text of a tab whose feature is not built yet."
+  }
+}
