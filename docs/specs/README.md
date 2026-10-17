@@ -38,3 +38,4 @@ Templates: [_template/](_template/).
 | Spec | Status |
 |---|---|
 | [000-project-setup](000-project-setup/spec.md) | Done |
+| [001-habits-and-today](001-habits-and-today/spec.md) | Approved |
