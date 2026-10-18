@@ -18,6 +18,29 @@ Light, warm and welcoming, built on a garden and growth metaphor. Stroke (outlin
 | `flame` | `#F08A3C` | Streak flame |
 | `flameDeep` | `#C85A12` | Flame accent, at-risk text |
 | `alertBackground` | `#FFF1E4` | "Streak at risk" banner |
+| `surface` | `#FFFFFF` | Cards, inputs |
+| `outline` | `#ECE5D8` | Card borders |
+| `outlineStrong` | `#DCD3C3` | Input and chip borders |
+| `surfaceMuted` | `#EFE9DE` | Segmented control track, archived icon tiles |
+| `logoPetal` | `#F6B26B` | Logo flower petals |
+| `logoCenter` | `#FFE08A` | Logo flower center |
+
+### Habit accents
+
+Each habit icon has a fixed accent (`HabitAccent`), exposed by the `HabitAccentColors` `ThemeExtension` (`context.habitAccentColors.foreground/tint(accent)`). Icon-on-tint contrast is at least 4.2:1 (3:1 minimum for non-text).
+
+| Accent | Foreground | Tint |
+|---|---|---|
+| green | `#2E7D50` | `#E3F0E6` |
+| blue | `#2563A8` | `#E4EEF8` |
+| purple | `#7A4BB0` | `#EFE7F8` |
+| indigo | `#3B4A8C` | `#E6E9F6` |
+| orange | `#B9520F` | `#FBEBDD` |
+| teal | `#1F7A75` | `#E0F1EF` |
+| rose | `#B03A5B` | `#F9E6EC` |
+| ochre | `#8A6410` | `#F6EED9` |
+
+Archived habits use the muted tile: `textSecondary` on `surfaceMuted`.
 
 Rules:
 - Widgets read colors from `Theme.of(context)` / a `HabloomColors` `ThemeExtension`, never raw hex.
@@ -45,7 +68,7 @@ Orange flower icon plus "Habloom" in Bricolage Grotesque, green `#2E7D50`. Final
 ## Spacing, radius, touch
 
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48.
-- Radius: 8 (chips), 16 (cards), 24 (sheets), full (pills/ring).
+- Radius: 8 (chips), 16 (cards, inputs, icon tiles), 18 (primary buttons, 56 dp high), 20 (FAB), 24 (sheets), full (pills/ring).
 - Minimum touch target 48×48 dp.
 
 ## Navigation

@@ -14,8 +14,14 @@ abstract final class AppRadius {
   /// Chips.
   static const double sm = 8;
 
-  /// Cards.
+  /// Cards, inputs.
   static const double md = 16;
+
+  /// Primary (filled) buttons.
+  static const double button = 18;
+
+  /// Floating action button.
+  static const double fab = 20;
 
   /// Sheets.
   static const double lg = 24;

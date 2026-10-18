@@ -91,10 +91,12 @@ void main() {
 
   testWidgets('screen title uses Bricolage Grotesque', (tester) async {
     await pumpHabloomApp(tester);
+    // Today is a real screen since spec 001; Agenda is still a placeholder.
+    await _tapTab(tester, 'Agenda');
 
     final title = find.descendant(
       of: find.byType(PlaceholderView),
-      matching: find.text('Hoje'),
+      matching: find.text('Agenda'),
     );
     final rendered = tester.widget<RichText>(
       find.descendant(of: title, matching: find.byType(RichText)),

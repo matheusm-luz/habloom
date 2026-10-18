@@ -75,8 +75,9 @@ assets/
 3. `application/` holds Riverpod providers. Repositories are exposed as providers so tests can override them.
 4. `presentation/` only renders state and dispatches intents. No business rules in widgets.
 5. Cross-feature use goes through `domain/` types or `application/` providers, never through another feature's `data/` or `presentation/`.
-6. Time is injected: a `clockProvider` returns a `Clock`. Tests pin "today".
+6. Time is injected: a `clockProvider` returns a `Clock`. Tests pin "today". Screens that show "today" watch `todayProvider` (`core/time/today_provider.dart`), which re-emits at each local midnight (`clockTicks` + `nextLocalMidnight`) and when the app resumes, so an app left open across midnight updates without a restart. Tests drive it with a `FakeClock`.
 7. Derived values (streak, shield, garden level, metrics) are computed from check-ins by pure functions. If performance needs it, add a cache table later; the cache is rebuildable and never the source of truth.
+8. `core/db/app_database.dart` is the one place allowed to import every feature's `data/` tables and DAOs, because Drift needs a single database class (ADR 0002). Nothing else in `core/` imports feature code. Likewise `app/theme/habit_accent_colors.dart` maps the habits domain enum `HabitAccent` to theme colors.
 
 ## Data flow example: checking in a habit
 

@@ -19,5 +19,249 @@
   "placeholderComingSoon": "Em breve por aqui.",
   "@placeholderComingSoon": {
     "description": "Body text of a tab whose feature is not built yet."
+  },
+  "todayGreetingMorning": "Bom dia",
+  "@todayGreetingMorning": {
+    "description": "Today header greeting, 05:00 to 11:59."
+  },
+  "todayGreetingAfternoon": "Boa tarde",
+  "@todayGreetingAfternoon": {
+    "description": "Today header greeting, 12:00 to 17:59."
+  },
+  "todayGreetingEvening": "Boa noite",
+  "@todayGreetingEvening": {
+    "description": "Today header greeting, 18:00 to 04:59."
+  },
+  "todayHeaderDate": "{weekday}, {day} de {month}",
+  "@todayHeaderDate": {
+    "description": "Long date in the Today header, e.g. 'Quinta, 15 de outubro'.",
+    "placeholders": {
+      "weekday": {
+        "type": "String",
+        "description": "Weekday name from weekdayLong."
+      },
+      "day": {
+        "type": "int",
+        "description": "Day of the month."
+      },
+      "month": {
+        "type": "String",
+        "description": "Month name from DateFormat.MMMM, e.g. 'outubro'."
+      }
+    }
+  },
+  "weekdayLong": "{day, select, mon{Segunda} tue{Terça} wed{Quarta} thu{Quinta} fri{Sexta} sat{Sábado} sun{Domingo} other{Dia}}",
+  "@weekdayLong": {
+    "description": "Full weekday name, used in the Today date and as the accessible name of the weekday buttons.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "ISO weekday key: mon, tue, wed, thu, fri, sat or sun."
+      }
+    }
+  },
+  "weekdayShort": "{day, select, mon{Seg} tue{Ter} wed{Qua} thu{Qui} fri{Sex} sat{Sáb} sun{Dom} other{Dia}}",
+  "@weekdayShort": {
+    "description": "Short weekday name for schedule summaries, e.g. 'Seg, Qua, Sex'.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "ISO weekday key: mon, tue, wed, thu, fri, sat or sun."
+      }
+    }
+  },
+  "weekdayLetter": "{day, select, mon{S} tue{T} wed{Q} thu{Q} fri{S} sat{S} sun{D} other{?}}",
+  "@weekdayLetter": {
+    "description": "One-letter weekday on the round weekday buttons (S T Q Q S S D).",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "ISO weekday key: mon, tue, wed, thu, fri, sat or sun."
+      }
+    }
+  },
+  "todayHabitsTitle": "Seus hábitos",
+  "@todayHabitsTitle": {
+    "description": "Title of the list of habits scheduled today."
+  },
+  "todayOtherDays": "Outros dias ({count})",
+  "@todayOtherDays": {
+    "description": "Header of the collapsible section with active habits not scheduled today.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of habits in the section."
+      }
+    }
+  },
+  "todayArchived": "Arquivados ({count})",
+  "@todayArchived": {
+    "description": "Header of the collapsible section with archived habits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of habits in the section."
+      }
+    }
+  },
+  "todayFooter": "1% melhor por dia = 37× melhor em um ano.",
+  "@todayFooter": {
+    "description": "Footer line at the end of Today."
+  },
+  "todayAddHabit": "Adicionar novo hábito",
+  "@todayAddHabit": {
+    "description": "Screen reader label of the + button on Today."
+  },
+  "todayEmptyTitle": "Nenhum hábito ainda",
+  "@todayEmptyTitle": {
+    "description": "Today empty state title when there is no active habit."
+  },
+  "todayEmptyBody": "Comece pequeno: crie seu primeiro hábito e veja ele crescer.",
+  "@todayEmptyBody": {
+    "description": "Today empty state body when there is no active habit."
+  },
+  "todayFreeDayTitle": "Dia livre",
+  "@todayFreeDayTitle": {
+    "description": "Today empty state title when no habit is scheduled today."
+  },
+  "todayFreeDayBody": "Nenhum hábito programado para hoje.",
+  "@todayFreeDayBody": {
+    "description": "Today empty state body when no habit is scheduled today."
+  },
+  "habitMoveUp": "Mover para cima",
+  "@habitMoveUp": {
+    "description": "Screen reader action that moves a habit card up on Today."
+  },
+  "habitMoveDown": "Mover para baixo",
+  "@habitMoveDown": {
+    "description": "Screen reader action that moves a habit card down on Today."
+  },
+  "scheduleEveryDay": "Todos os dias",
+  "@scheduleEveryDay": {
+    "description": "Frequency option and schedule summary for a daily habit."
+  },
+  "scheduleSpecificDays": "Dias específicos",
+  "@scheduleSpecificDays": {
+    "description": "Frequency option for a habit on some weekdays."
+  },
+  "habitFormNewTitle": "Novo hábito",
+  "@habitFormNewTitle": {
+    "description": "Title of the New habit form."
+  },
+  "habitFormEditTitle": "Editar hábito",
+  "@habitFormEditTitle": {
+    "description": "Title of the Edit habit form."
+  },
+  "habitFormClose": "Fechar",
+  "@habitFormClose": {
+    "description": "Screen reader label of the close button of the habit form."
+  },
+  "habitFormNameLabel": "Qual hábito você quer construir?",
+  "@habitFormNameLabel": {
+    "description": "Label of the habit name field."
+  },
+  "habitFormNameHint": "Ex.: Caminhar 15 minutos",
+  "@habitFormNameHint": {
+    "description": "Hint inside the empty habit name field."
+  },
+  "habitFormNameHelper": "Dica: comece pequeno. Um passo fácil todo dia vale mais que um grande de vez em quando.",
+  "@habitFormNameHelper": {
+    "description": "Helper text below the habit name field."
+  },
+  "habitFormNameError": "Dê um nome ao seu hábito.",
+  "@habitFormNameError": {
+    "description": "Error when the habit name is blank."
+  },
+  "habitFormNameCounter": "{length}/{max}",
+  "@habitFormNameCounter": {
+    "description": "Character counter of the habit name field, shown from 50 characters.",
+    "placeholders": {
+      "length": {
+        "type": "int",
+        "description": "Characters typed."
+      },
+      "max": {
+        "type": "int",
+        "description": "The limit, 60."
+      }
+    }
+  },
+  "habitFormIconLabel": "Ícone",
+  "@habitFormIconLabel": {
+    "description": "Label of the icon picker."
+  },
+  "habitFormFrequencyLabel": "Frequência",
+  "@habitFormFrequencyLabel": {
+    "description": "Label of the frequency picker."
+  },
+  "habitFormWeekdaysError": "Escolha pelo menos um dia.",
+  "@habitFormWeekdaysError": {
+    "description": "Error when 'Dias específicos' has no weekday selected."
+  },
+  "habitFormStreakInfo": "Sua sequência começa no primeiro check-in. Com 21 dias seguidos você ganha um escudo extra contra dias ruins.",
+  "@habitFormStreakInfo": {
+    "description": "Info card at the end of the habit form."
+  },
+  "habitFormCreate": "Criar hábito",
+  "@habitFormCreate": {
+    "description": "Primary button of the New habit form and of the Today empty state."
+  },
+  "habitFormSave": "Salvar",
+  "@habitFormSave": {
+    "description": "Primary button of the Edit habit form."
+  },
+  "habitFormArchive": "Arquivar hábito",
+  "@habitFormArchive": {
+    "description": "Edit habit action that archives the habit."
+  },
+  "habitFormRestore": "Restaurar hábito",
+  "@habitFormRestore": {
+    "description": "Edit habit action that restores an archived habit."
+  },
+  "habitFormDelete": "Excluir hábito",
+  "@habitFormDelete": {
+    "description": "Destructive Edit habit action that deletes the habit."
+  },
+  "habitDeleteTitle": "Excluir hábito?",
+  "@habitDeleteTitle": {
+    "description": "Title of the delete confirmation dialog."
+  },
+  "habitDeleteBody": "Esse hábito e todo o histórico dele vão sumir do app. Essa ação não pode ser desfeita.",
+  "@habitDeleteBody": {
+    "description": "Body of the delete confirmation dialog."
+  },
+  "habitDeleteConfirm": "Excluir",
+  "@habitDeleteConfirm": {
+    "description": "Confirm button of the delete dialog."
+  },
+  "commonCancel": "Cancelar",
+  "@commonCancel": {
+    "description": "Generic cancel button of dialogs."
+  },
+  "habitDiscardTitle": "Descartar alterações?",
+  "@habitDiscardTitle": {
+    "description": "Title of the dialog shown when closing the habit form with unsaved changes."
+  },
+  "habitDiscardConfirm": "Descartar",
+  "@habitDiscardConfirm": {
+    "description": "Confirm button of the discard dialog."
+  },
+  "habitArchivedSnackbar": "Hábito arquivado",
+  "@habitArchivedSnackbar": {
+    "description": "Snackbar shown on Today after archiving a habit."
+  },
+  "commonUndo": "Desfazer",
+  "@commonUndo": {
+    "description": "Generic undo action of snackbars."
+  },
+  "habitIconLabel": "{icon, select, walk{Caminhada} water{Água} workout{Treino} cycling{Ciclismo} food{Alimentação} health{Saúde} meditation{Meditação} mind{Mente} sleep{Sono} wakeUp{Acordar cedo} journal{Diário} medication{Remédio} reading{Leitura} study{Estudo} languages{Idiomas} coding{Programação} music{Música} art{Arte} savings{Poupar} finances{Finanças} cleaning{Limpeza} plants{Plantas} home{Casa} wellbeing{Bem-estar} other{Ícone}}",
+  "@habitIconLabel": {
+    "description": "Accessible name of a habit icon in the picker. Keys are HabitIcon.key values.",
+    "placeholders": {
+      "icon": {
+        "type": "String",
+        "description": "The HabitIcon key, e.g. walk."
+      }
+    }
   }
 }

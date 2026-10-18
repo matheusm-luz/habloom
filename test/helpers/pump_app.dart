@@ -1,25 +1,31 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/app/app.dart';
+import 'package:habloom/app/theme/app_theme.dart';
 import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/db/app_database_provider.dart';
 import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/clock_provider.dart';
+import 'package:habloom/l10n/gen/app_localizations.dart';
 
 import 'test_database.dart';
 
 /// The "now" every widget test sees unless it passes its own.
 final defaultTestNow = DateTime(2026, 10, 15, 9);
 
-/// Pumps [HabloomApp] with an in-memory database, a [FixedClock] and the
-/// given device locale (pt-BR by default), and waits for it to settle.
+/// Pumps [HabloomApp] with an in-memory database, a clock and the given
+/// device locale (pt-BR by default), and waits for it to settle.
+///
+/// The clock is [clock] if given (a `FakeClock` for tests that move time),
+/// otherwise a [FixedClock] at [now] (or [defaultTestNow]).
 ///
 /// Returns the [ProviderContainer] so tests can inspect providers.
 Future<ProviderContainer> pumpHabloomApp(
   WidgetTester tester, {
   Locale deviceLocale = const Locale('pt', 'BR'),
   DateTime? now,
+  Clock? clock,
   AppDatabase? database,
 }) async {
   final db = database ?? createTestDatabase();
@@ -32,7 +38,9 @@ Future<ProviderContainer> pumpHabloomApp(
     ProviderScope(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
-        clockProvider.overrideWithValue(FixedClock(now ?? defaultTestNow)),
+        clockProvider.overrideWithValue(
+          clock ?? FixedClock(now ?? defaultTestNow),
+        ),
       ],
       child: const HabloomApp(),
     ),
@@ -40,4 +48,50 @@ Future<ProviderContainer> pumpHabloomApp(
   await tester.pumpAndSettle();
 
   return ProviderScope.containerOf(tester.element(find.byType(HabloomApp)));
+}
+
+/// Pumps [child] alone inside the app theme and localizations, in a
+/// [Scaffold], with a [ProviderScope] holding an in-memory database and a
+/// clock. For widget tests that do not need the router.
+Future<ProviderContainer> pumpInApp(
+  WidgetTester tester,
+  Widget child, {
+  Locale locale = const Locale('pt'),
+  DateTime? now,
+  Clock? clock,
+  AppDatabase? database,
+}) async {
+  final db = database ?? createTestDatabase();
+  addTearDown(() => tester.runAsync(db.close));
+
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        clockProvider.overrideWithValue(
+          clock ?? FixedClock(now ?? defaultTestNow),
+        ),
+      ],
+      child: MaterialApp(
+        theme: buildAppTheme(),
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: child),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+
+  return ProviderScope.containerOf(tester.element(find.byWidget(child)));
+}
+
+/// Lets pending database work finish, then pumps until the UI settles.
+///
+/// Tests seed through `tester.runAsync`, so Drift runs in the real zone and a
+/// new query (opening the edit form, a write) only completes once the real
+/// event loop gets a turn.
+Future<void> settle(WidgetTester tester) async {
+  await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+  await tester.pumpAndSettle();
 }

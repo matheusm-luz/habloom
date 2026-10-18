@@ -14,6 +14,12 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     required this.flame,
     required this.flameDeep,
     required this.alertBackground,
+    required this.surface,
+    required this.outline,
+    required this.outlineStrong,
+    required this.surfaceMuted,
+    required this.logoPetal,
+    required this.logoCenter,
   });
 
   static const light = HabloomColors(
@@ -25,6 +31,12 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     flame: AppColors.flame,
     flameDeep: AppColors.flameDeep,
     alertBackground: AppColors.alertBackground,
+    surface: AppColors.surface,
+    outline: AppColors.outline,
+    outlineStrong: AppColors.outlineStrong,
+    surfaceMuted: AppColors.surfaceMuted,
+    logoPetal: AppColors.logoPetal,
+    logoCenter: AppColors.logoCenter,
   );
 
   final Color background;
@@ -35,6 +47,12 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
   final Color flame;
   final Color flameDeep;
   final Color alertBackground;
+  final Color surface;
+  final Color outline;
+  final Color outlineStrong;
+  final Color surfaceMuted;
+  final Color logoPetal;
+  final Color logoCenter;
 
   @override
   HabloomColors copyWith({
@@ -46,6 +64,12 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     Color? flame,
     Color? flameDeep,
     Color? alertBackground,
+    Color? surface,
+    Color? outline,
+    Color? outlineStrong,
+    Color? surfaceMuted,
+    Color? logoPetal,
+    Color? logoCenter,
   }) => HabloomColors(
     background: background ?? this.background,
     textPrimary: textPrimary ?? this.textPrimary,
@@ -55,6 +79,12 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     flame: flame ?? this.flame,
     flameDeep: flameDeep ?? this.flameDeep,
     alertBackground: alertBackground ?? this.alertBackground,
+    surface: surface ?? this.surface,
+    outline: outline ?? this.outline,
+    outlineStrong: outlineStrong ?? this.outlineStrong,
+    surfaceMuted: surfaceMuted ?? this.surfaceMuted,
+    logoPetal: logoPetal ?? this.logoPetal,
+    logoCenter: logoCenter ?? this.logoCenter,
   );
 
   @override
@@ -69,6 +99,12 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
       flame: Color.lerp(flame, other.flame, t)!,
       flameDeep: Color.lerp(flameDeep, other.flameDeep, t)!,
       alertBackground: Color.lerp(alertBackground, other.alertBackground, t)!,
+      surface: Color.lerp(surface, other.surface, t)!,
+      outline: Color.lerp(outline, other.outline, t)!,
+      outlineStrong: Color.lerp(outlineStrong, other.outlineStrong, t)!,
+      surfaceMuted: Color.lerp(surfaceMuted, other.surfaceMuted, t)!,
+      logoPetal: Color.lerp(logoPetal, other.logoPetal, t)!,
+      logoCenter: Color.lerp(logoCenter, other.logoCenter, t)!,
     );
   }
 
@@ -82,7 +118,13 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
       other.primarySoft == primarySoft &&
       other.flame == flame &&
       other.flameDeep == flameDeep &&
-      other.alertBackground == alertBackground;
+      other.alertBackground == alertBackground &&
+      other.surface == surface &&
+      other.outline == outline &&
+      other.outlineStrong == outlineStrong &&
+      other.surfaceMuted == surfaceMuted &&
+      other.logoPetal == logoPetal &&
+      other.logoCenter == logoCenter;
 
   @override
   int get hashCode => Object.hash(
@@ -94,6 +136,12 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     flame,
     flameDeep,
     alertBackground,
+    surface,
+    outline,
+    outlineStrong,
+    surfaceMuted,
+    logoPetal,
+    logoCenter,
   );
 }
 

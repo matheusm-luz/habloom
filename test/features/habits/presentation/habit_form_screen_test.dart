@@ -1,0 +1,624 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:habloom/core/db/app_database.dart';
+import 'package:habloom/features/habits/domain/habit_icon.dart';
+import 'package:habloom/features/habits/domain/schedule.dart';
+import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
+import 'package:habloom/features/habits/presentation/widgets/habit_card.dart';
+import 'package:habloom/features/habits/presentation/widgets/habit_section.dart';
+
+import '../../../helpers/habit_fixtures.dart';
+import '../../../helpers/pump_app.dart';
+import '../../../helpers/test_database.dart';
+
+void main() {
+  late AppDatabase db;
+
+  // A tap that misses its widget (e.g. under the pinned save bar) must fail.
+  setUpAll(() => WidgetController.hitTestWarningShouldBeFatal = true);
+  tearDownAll(() => WidgetController.hitTestWarningShouldBeFatal = false);
+
+  setUp(() => db = createTestDatabase());
+
+  Future<void> seed(
+    WidgetTester tester,
+    String name, {
+    Schedule schedule = const DailySchedule(),
+    HabitIcon icon = HabitIcon.defaultIcon,
+    bool archived = false,
+  }) => tester.runAsync(
+    () => seedHabit(
+      db,
+      name: name,
+      schedule: schedule,
+      icon: icon,
+      archived: archived,
+    ),
+  );
+
+  Future<List<HabitRow>> rows(WidgetTester tester) async =>
+      (await tester.runAsync(() => db.select(db.habits).get()))!;
+
+  List<String> cardNames(WidgetTester tester) => [
+    for (final card in tester.widgetList<HabitCard>(find.byType(HabitCard)))
+      card.habit.name,
+  ];
+
+  Finder primaryButton(String label) =>
+      find.widgetWithText(FilledButton, label);
+
+  bool isEnabled(WidgetTester tester, Finder button) =>
+      tester.widget<FilledButton>(button).onPressed != null;
+
+  Finder nameField() => find.byType(TextField);
+
+  /// Scrolls the form until [finder] is built and fully visible.
+  Future<void> scrollTo(WidgetTester tester, Finder finder) async {
+    await tester.scrollUntilVisible(
+      finder,
+      100,
+      scrollable: find
+          .descendant(
+            of: find.byType(HabitFormScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+  }
+
+  /// Scrolls to [finder] and taps it.
+  Future<void> tapInForm(WidgetTester tester, Finder finder) async {
+    await scrollTo(tester, finder);
+    await tester.tap(finder);
+    await tester.pump();
+  }
+
+  Future<void> openNewFromFab(WidgetTester tester) async {
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+  }
+
+  /// Taps "Criar hábito"/"Salvar" and waits for the DB write and the pop.
+  Future<void> submit(WidgetTester tester, String label) async {
+    await tester.tap(primaryButton(label));
+    await settle(tester);
+  }
+
+  group('New habit', () {
+    testWidgets('"Criar hábito" on the empty state opens "Novo hábito" over '
+        'the bottom bar', (tester) async {
+      await pumpHabloomApp(tester, database: db);
+      await tester.tap(primaryButton('Criar hábito'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(HabitFormScreen), findsOneWidget);
+      expect(find.text('Novo hábito'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+    });
+
+    testWidgets('the + button opens "Novo hábito"', (tester) async {
+      await seed(tester, 'Ler');
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+      expect(find.text('Novo hábito'), findsOneWidget);
+    });
+
+    testWidgets('a fresh form has the button disabled and no name error', (
+      tester,
+    ) async {
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+
+      expect(isEnabled(tester, primaryButton('Criar hábito')), isFalse);
+      expect(find.text('Dê um nome ao seu hábito.'), findsNothing);
+    });
+
+    testWidgets('a name of only spaces keeps the button disabled', (
+      tester,
+    ) async {
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+      await tester.enterText(nameField(), '   ');
+      await tester.pump();
+
+      expect(isEnabled(tester, primaryButton('Criar hábito')), isFalse);
+    });
+
+    testWidgets('editing the name to blank shows the name error', (
+      tester,
+    ) async {
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+      await tester.enterText(nameField(), 'Ler');
+      await tester.pump();
+      expect(isEnabled(tester, primaryButton('Criar hábito')), isTrue);
+
+      await tester.enterText(nameField(), '');
+      await tester.pump();
+      expect(find.text('Dê um nome ao seu hábito.'), findsOneWidget);
+      expect(isEnabled(tester, primaryButton('Criar hábito')), isFalse);
+    });
+
+    testWidgets('"  Ler  " is saved trimmed', (tester) async {
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+      await tester.enterText(nameField(), '  Ler  ');
+      await tester.pump();
+      await submit(tester, 'Criar hábito');
+
+      expect((await rows(tester)).single.name, 'Ler');
+    });
+
+    testWidgets('the name stops at 60 characters', (tester) async {
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+      await tester.enterText(nameField(), 'a' * 70);
+      await tester.pump();
+
+      final field = tester.widget<TextField>(nameField());
+      expect(field.controller!.text, hasLength(60));
+    });
+
+    testWidgets('the counter shows from 50 characters', (tester) async {
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+
+      await tester.enterText(nameField(), 'a' * 49);
+      await tester.pump();
+      expect(find.text('49/60'), findsNothing);
+
+      await tester.enterText(nameField(), 'a' * 50);
+      await tester.pump();
+      expect(find.text('50/60'), findsOneWidget);
+    });
+
+    testWidgets('"Dias específicos" with no day shows the weekdays error', (
+      tester,
+    ) async {
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+      await tester.enterText(nameField(), 'Ler');
+      await tapInForm(tester, find.text('Dias específicos'));
+      for (final day in [
+        'Segunda',
+        'Terça',
+        'Quarta',
+        'Quinta',
+        'Sexta',
+        'Sábado',
+        'Domingo',
+      ]) {
+        await tapInForm(tester, find.bySemanticsLabel(day));
+      }
+
+      expect(find.text('Escolha pelo menos um dia.'), findsOneWidget);
+      expect(isEnabled(tester, primaryButton('Criar hábito')), isFalse);
+    });
+
+    testWidgets('all 7 days selected saves a daily habit', (tester) async {
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+      await tester.enterText(nameField(), 'Ler');
+      await tapInForm(tester, find.text('Dias específicos'));
+      // Turn Monday off and on again: all 7 days, specific mode.
+      await tapInForm(tester, find.bySemanticsLabel('Segunda'));
+      await tapInForm(tester, find.bySemanticsLabel('Segunda'));
+      await submit(tester, 'Criar hábito');
+
+      final row = (await rows(tester)).single;
+      expect(row.scheduleType, 'daily');
+      expect(row.weekdaysMask, 127);
+    });
+
+    testWidgets('a new habit is added last and the form closes', (
+      tester,
+    ) async {
+      await seed(tester, 'Beber água');
+      await seed(tester, 'Ler');
+      await pumpHabloomApp(tester, database: db);
+      await openNewFromFab(tester);
+      await tester.enterText(nameField(), 'Meditar');
+      await tapInForm(tester, find.bySemanticsLabel('Meditação'));
+      await submit(tester, 'Criar hábito');
+
+      expect(find.byType(HabitFormScreen), findsNothing);
+      expect(cardNames(tester), ['Beber água', 'Ler', 'Meditar']);
+      final created = (await rows(tester)).last;
+      expect(created.iconKey, 'meditation');
+      expect(created.startDate.toIsoString(), '2026-10-15');
+    });
+  });
+
+  group('Edit habit', () {
+    // Thursday 2026-10-15 is the default test date.
+    final monWedFri = Schedule.fromWeekdays(const {1, 3, 5});
+
+    Finder sectionRow(String name) => find.descendant(
+      of: find.byType(HabitSection),
+      matching: find.text(name),
+    );
+
+    Future<void> openSection(WidgetTester tester, String header) async {
+      await tester.scrollUntilVisible(
+        find.text(header),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text(header));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> openRow(WidgetTester tester, String name) async {
+      await tester.scrollUntilVisible(
+        sectionRow(name),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(sectionRow(name));
+      await settle(tester);
+    }
+
+    Future<void> openCard(WidgetTester tester, String name) async {
+      await tester.tap(
+        find.descendant(of: find.byType(HabitCard), matching: find.text(name)),
+      );
+      await settle(tester);
+    }
+
+    String fieldText(WidgetTester tester) =>
+        tester.widget<TextField>(nameField()).controller!.text;
+
+    testWidgets('tapping a card opens "Editar hábito" prefilled', (
+      tester,
+    ) async {
+      await seed(tester, 'Ler', icon: HabitIcon.reading);
+      await pumpHabloomApp(tester, database: db);
+      await openCard(tester, 'Ler');
+
+      expect(find.text('Editar hábito'), findsOneWidget);
+      expect(fieldText(tester), 'Ler');
+      expect(primaryButton('Salvar'), findsOneWidget);
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('Leitura')),
+        isSemantics(isSelected: true),
+      );
+      await scrollTo(tester, find.text('Arquivar hábito'));
+      expect(find.text('Arquivar hábito'), findsOneWidget);
+      expect(find.text('Excluir hábito'), findsOneWidget);
+    });
+
+    testWidgets('saving name, icon and frequency updates Today', (
+      tester,
+    ) async {
+      await seed(tester, 'Ler', icon: HabitIcon.reading);
+      await pumpHabloomApp(tester, database: db);
+      await openCard(tester, 'Ler');
+
+      await tester.enterText(nameField(), 'Ler 10 páginas');
+      await tapInForm(tester, find.bySemanticsLabel('Estudo'));
+      // Every day but Monday: still scheduled on Thursday.
+      await tapInForm(tester, find.bySemanticsLabel('Segunda'));
+      await submit(tester, 'Salvar');
+
+      expect(find.byType(HabitFormScreen), findsNothing);
+      expect(cardNames(tester), ['Ler 10 páginas']);
+      final card = tester.widget<HabitCard>(find.byType(HabitCard));
+      expect(card.habit.icon, HabitIcon.study);
+      final row = (await rows(tester)).single;
+      expect(row.weekdaysMask, 126);
+    });
+
+    testWidgets('a frequency without today moves the habit to "Outros dias"', (
+      tester,
+    ) async {
+      await seed(tester, 'Ler');
+      await pumpHabloomApp(tester, database: db);
+      await openCard(tester, 'Ler');
+
+      await tapInForm(tester, find.bySemanticsLabel('Quinta'));
+      await submit(tester, 'Salvar');
+
+      expect(find.byType(HabitCard), findsNothing);
+      expect(find.text('Dia livre'), findsOneWidget);
+      expect(find.text('Outros dias (1)'), findsOneWidget);
+    });
+
+    testWidgets('an other-day row opens Edit with "Arquivar hábito"', (
+      tester,
+    ) async {
+      await seed(tester, 'Correr', schedule: monWedFri);
+      await pumpHabloomApp(tester, database: db);
+      await openSection(tester, 'Outros dias (1)');
+      await openRow(tester, 'Correr');
+
+      expect(find.text('Editar hábito'), findsOneWidget);
+      await scrollTo(tester, find.text('Arquivar hábito'));
+      expect(find.text('Arquivar hábito'), findsOneWidget);
+      expect(find.text('Restaurar hábito'), findsNothing);
+    });
+
+    testWidgets('an archived row opens Edit with "Restaurar hábito"', (
+      tester,
+    ) async {
+      await seed(tester, 'Violão', archived: true);
+      await pumpHabloomApp(tester, database: db);
+      await openSection(tester, 'Arquivados (1)');
+      await openRow(tester, 'Violão');
+
+      expect(find.text('Editar hábito'), findsOneWidget);
+      await scrollTo(tester, find.text('Restaurar hábito'));
+      expect(find.text('Restaurar hábito'), findsOneWidget);
+      expect(find.text('Arquivar hábito'), findsNothing);
+    });
+
+    group('discard guard', () {
+      Future<void> openEdited(WidgetTester tester) async {
+        await seed(tester, 'Ler');
+        await pumpHabloomApp(tester, database: db);
+        await openCard(tester, 'Ler');
+        await tester.enterText(nameField(), 'Ler mais');
+        await tester.pump();
+      }
+
+      Future<void> tapClose(WidgetTester tester) async {
+        await tester.tap(find.bySemanticsLabel('Fechar'));
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('close with changes asks; "Cancelar" stays', (tester) async {
+        await openEdited(tester);
+        await tapClose(tester);
+
+        expect(find.text('Descartar alterações?'), findsOneWidget);
+        await tester.tap(find.text('Cancelar'));
+        await tester.pumpAndSettle();
+        expect(find.text('Descartar alterações?'), findsNothing);
+        expect(find.byType(HabitFormScreen), findsOneWidget);
+        expect(fieldText(tester), 'Ler mais');
+      });
+
+      testWidgets('"Descartar" closes without saving', (tester) async {
+        await openEdited(tester);
+        await tapClose(tester);
+        await tester.tap(find.text('Descartar'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(HabitFormScreen), findsNothing);
+        expect(cardNames(tester), ['Ler']);
+      });
+
+      testWidgets('system back with changes asks too', (tester) async {
+        await openEdited(tester);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(find.text('Descartar alterações?'), findsOneWidget);
+        await tester.tap(find.text('Descartar'));
+        await tester.pumpAndSettle();
+        expect(find.byType(HabitFormScreen), findsNothing);
+      });
+
+      testWidgets('without changes, close and back pop at once', (
+        tester,
+      ) async {
+        await seed(tester, 'Ler');
+        await pumpHabloomApp(tester, database: db);
+
+        await openCard(tester, 'Ler');
+        await tapClose(tester);
+        expect(find.text('Descartar alterações?'), findsNothing);
+        expect(find.byType(HabitFormScreen), findsNothing);
+
+        await openCard(tester, 'Ler');
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.text('Descartar alterações?'), findsNothing);
+        expect(find.byType(HabitFormScreen), findsNothing);
+      });
+
+      testWidgets('reverting a change closes at once', (tester) async {
+        await openEdited(tester);
+        await tester.enterText(nameField(), 'Ler');
+        await tester.pump();
+        await tapClose(tester);
+        expect(find.text('Descartar alterações?'), findsNothing);
+        expect(find.byType(HabitFormScreen), findsNothing);
+      });
+    });
+  });
+
+  group('Archive, restore, delete', () {
+    Future<void> openCard(WidgetTester tester, String name) async {
+      await tester.tap(
+        find.descendant(of: find.byType(HabitCard), matching: find.text(name)),
+      );
+      await settle(tester);
+    }
+
+    /// Taps an action at the end of the form and waits for the DB write.
+    Future<void> formAction(WidgetTester tester, String label) async {
+      await tapInForm(tester, find.text(label));
+      await settle(tester);
+    }
+
+    testWidgets('archive returns to Today with an undo snackbar', (
+      tester,
+    ) async {
+      await seed(tester, 'A');
+      await seed(tester, 'B');
+      await seed(tester, 'C');
+      await pumpHabloomApp(tester, database: db);
+      await openCard(tester, 'B');
+      await formAction(tester, 'Arquivar hábito');
+
+      expect(find.byType(HabitFormScreen), findsNothing);
+      expect(cardNames(tester), ['A', 'C']);
+      expect(find.text('Hábito arquivado'), findsOneWidget);
+      expect(find.text('Arquivados (1)'), findsOneWidget);
+
+      await tester.tap(find.text('Desfazer'));
+      await settle(tester);
+      expect(cardNames(tester), ['A', 'B', 'C']);
+      expect(find.textContaining('Arquivados'), findsNothing);
+    });
+
+    group('archive notice', () {
+      Finder notice() => find.byType(SnackBar);
+
+      Finder closeButton() =>
+          find.descendant(of: notice(), matching: find.byType(IconButton));
+
+      Future<void> archiveB(WidgetTester tester) async {
+        await seed(tester, 'A');
+        await seed(tester, 'B');
+        await pumpHabloomApp(tester, database: db);
+        await openCard(tester, 'B');
+        await formAction(tester, 'Arquivar hábito');
+      }
+
+      testWidgets('floats above the + button without covering it', (
+        tester,
+      ) async {
+        await archiveB(tester);
+
+        expect(notice(), findsOneWidget);
+        final noticeRect = tester.getRect(notice());
+        final fabRect = tester.getRect(find.byType(FloatingActionButton));
+        expect(noticeRect.overlaps(fabRect), isFalse);
+        expect(noticeRect.bottom, lessThanOrEqualTo(fabRect.top));
+      });
+
+      testWidgets('closes by itself after 3 seconds', (tester) async {
+        await archiveB(tester);
+        expect(find.text('Hábito arquivado'), findsOneWidget);
+
+        await tester.pump(const Duration(milliseconds: 2900));
+        expect(find.text('Hábito arquivado'), findsOneWidget);
+
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.pumpAndSettle();
+        expect(find.text('Hábito arquivado'), findsNothing);
+        // Closing it keeps the habit archived.
+        expect(cardNames(tester), ['A']);
+      });
+
+      testWidgets('the close button dismisses it before 3 seconds', (
+        tester,
+      ) async {
+        await archiveB(tester);
+        expect(closeButton(), findsOneWidget);
+
+        await tester.pump(const Duration(seconds: 1));
+        await tester.tap(closeButton());
+        await tester.pumpAndSettle();
+
+        expect(find.text('Hábito arquivado'), findsNothing);
+        expect(cardNames(tester), ['A']);
+      });
+
+      testWidgets('with a screen reader it stays until closed', (tester) async {
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            const FakeAccessibilityFeatures(accessibleNavigation: true);
+        addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+        );
+        await archiveB(tester);
+
+        await tester.pump(const Duration(seconds: 10));
+        expect(find.text('Hábito arquivado'), findsOneWidget);
+
+        await tester.tap(closeButton());
+        await tester.pumpAndSettle();
+        expect(find.text('Hábito arquivado'), findsNothing);
+      });
+    });
+
+    testWidgets('restore from "Arquivados" keeps the start date', (
+      tester,
+    ) async {
+      await seed(tester, 'Ler', archived: true);
+      final before = (await rows(tester)).single;
+      await pumpHabloomApp(tester, database: db);
+
+      await tester.tap(find.text('Arquivados (1)'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(HabitSection),
+          matching: find.text('Ler'),
+        ),
+      );
+      await settle(tester);
+      await formAction(tester, 'Restaurar hábito');
+
+      expect(find.byType(HabitFormScreen), findsNothing);
+      expect(cardNames(tester), ['Ler']);
+      final after = (await rows(tester)).single;
+      expect(after.archivedAt, isNull);
+      expect(after.startDate, before.startDate);
+      expect(after.sortOrder, before.sortOrder);
+    });
+
+    testWidgets('delete asks first; "Cancelar" keeps the habit', (
+      tester,
+    ) async {
+      await seed(tester, 'Ler');
+      await pumpHabloomApp(tester, database: db);
+      await openCard(tester, 'Ler');
+      await formAction(tester, 'Excluir hábito');
+
+      expect(find.text('Excluir hábito?'), findsOneWidget);
+      expect(
+        find.text(
+          'Esse hábito e todo o histórico dele vão sumir do app. '
+          'Essa ação não pode ser desfeita.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HabitFormScreen), findsOneWidget);
+      expect((await rows(tester)).single.deletedAt, isNull);
+    });
+
+    testWidgets('"Excluir" soft-deletes and removes it from Today', (
+      tester,
+    ) async {
+      await seed(tester, 'Ler');
+      await seed(tester, 'Correr');
+      await pumpHabloomApp(tester, database: db);
+      await openCard(tester, 'Ler');
+      await formAction(tester, 'Excluir hábito');
+      await tester.tap(find.text('Excluir'));
+      await settle(tester);
+
+      expect(find.byType(HabitFormScreen), findsNothing);
+      expect(cardNames(tester), ['Correr']);
+      expect(find.byType(HabitSection), findsNothing);
+      final deleted = (await rows(tester)).firstWhere((r) => r.name == 'Ler');
+      expect(deleted.deletedAt, isNotNull);
+    });
+  });
+
+  testWidgets('en-US: the form shows en-US copy and labels', (tester) async {
+    await pumpHabloomApp(
+      tester,
+      database: db,
+      deviceLocale: const Locale('en', 'US'),
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Create habit'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('New habit'), findsOneWidget);
+    expect(find.text('What habit do you want to build?'), findsOneWidget);
+    expect(primaryButton('Create habit'), findsOneWidget);
+    expect(find.bySemanticsLabel('Walking'), findsOneWidget);
+    expect(find.bySemanticsLabel('Close'), findsOneWidget);
+    await scrollTo(tester, find.bySemanticsLabel('Monday'));
+    expect(find.bySemanticsLabel('Monday'), findsOneWidget);
+    expect(find.text('Every day'), findsOneWidget);
+    expect(find.text('Specific days'), findsOneWidget);
+  });
+}
