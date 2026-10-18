@@ -19,17 +19,21 @@ Local SQLite database managed by Drift (`lib/core/db/app_database.dart`). This i
 
 ### `habits`
 
+Added in schema v2 (spec 001). Besides the convention columns:
+
 | Column | Type | Notes |
 |---|---|---|
-| `name` | TEXT | 1–60 chars |
-| `icon_key` | TEXT | Key into the curated icon set |
-| `color_key` | TEXT NULL | Optional accent token |
+| `name` | TEXT | 1–60 chars, trimmed by the domain before writing |
+| `icon_key` | TEXT | `HabitIcon.key`, one of 24 stable keys; an unknown key reads as the default icon |
 | `schedule_type` | TEXT | `daily` \| `weekdays` |
-| `weekdays_mask` | INTEGER | Bitmask Mon=1 … Sun=64; `127` for daily |
+| `weekdays_mask` | INTEGER | Bitmask Mon=1 … Sun=64; `127` for daily; `CHECK (weekdays_mask BETWEEN 1 AND 127)` |
 | `start_date` | TEXT | LocalDate; days before it are not scheduled |
-| `reminder_time` | TEXT NULL | `HH:mm` local |
-| `sort_order` | INTEGER | Order on Today |
-| `archived_at` | INTEGER NULL | Archived (hidden, history kept) |
+| `sort_order` | INTEGER | One global order over all non-deleted habits (active and archived); rewritten as `0..n-1` on reorder |
+| `archived_at` | INTEGER NULL | UTC millis; archived (hidden from Today, history kept) |
+
+Timestamps are `IntColumn` + `UtcMillisConverter` (Drift's `DateTimeColumn` would store seconds).
+
+Not added yet: `color_key` (the accent comes from the icon, spec 001 OQ3) and `reminder_time` (`HH:mm` local, comes with spec 006 in its own migration).
 
 Schedule changes: for MVP the current schedule applies to all history. If historical accuracy is needed later, add a `habit_schedule_versions` table (ADR required).
 

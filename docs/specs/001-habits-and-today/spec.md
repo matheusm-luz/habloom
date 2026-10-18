@@ -118,30 +118,30 @@ Design canvas: [Habloom](https://claude.ai/code/artifact/faa0ab3b-44d5-4976-a6bc
 - Edit only, below the form: "Arquivar hábito" (or "Restaurar hábito" when archived) and "Excluir hábito" (destructive style).
 - Delete dialog: "Excluir hábito?" / "Esse hábito e todo o histórico dele vão sumir do app. Essa ação não pode ser desfeita." / "Cancelar" · "Excluir".
 - Discard dialog: "Descartar alterações?" / "Cancelar" · "Descartar".
-- Confirmation after archive: snackbar "Hábito arquivado" with action "Desfazer".
+- Confirmation after archive: a floating notice "Hábito arquivado" on Today, above the "+" button (never covering it), with the action "Desfazer" and a close button ("Fechar"). It closes by itself after 3 seconds, or earlier when the user closes it. With a screen reader active it stays until closed, so there is time to reach "Desfazer".
 
 All touch targets at least 48×48 dp; all icon-only buttons have accessible labels; no emoji.
 
 ## Acceptance criteria
 
-- [ ] AC1: Given no habits, when the user opens the app, then Today shows the "Nenhum hábito ainda" empty state with a "Criar hábito" button that opens New habit.
-- [ ] AC2: Given New habit with a name, an icon and "Todos os dias", when the user taps "Criar hábito", then the form closes and the habit appears at the end of the Today list.
-- [ ] AC3: Given a name of only spaces, then "Criar hábito" stays disabled; given a name with surrounding spaces, then it is saved trimmed; the name field accepts at most 60 characters.
-- [ ] AC4: Given "Dias específicos" with no weekday selected, then saving is not possible and "Escolha pelo menos um dia." is shown; given all 7 weekdays selected, then the habit is saved as daily.
-- [ ] AC5: Given a habit scheduled Mon/Wed/Fri and a clock set to a Tuesday, then it is not on the Today list; with the clock on a Wednesday, it is.
-- [ ] AC6: Given a habit created today, then its start date is today; a clock moved to a date before the start date does not list it.
-- [ ] AC7: Given the app open at 23:59 with the clock moving past midnight, then Today shows the new date and the habits scheduled for the new day.
-- [ ] AC8: Given an existing habit, when the user taps its card, edits name/icon/frequency and taps "Salvar", then Today reflects the changes.
-- [ ] AC9: Given the form with unsaved changes, when the user taps close or system back, then "Descartar alterações?" is shown; with no changes, the form closes immediately.
-- [ ] AC10: Given a habit, when the user archives it, then it leaves Today, a "Hábito arquivado" snackbar with "Desfazer" is shown, and the habit can be restored, returning to Today with its original start date.
-- [ ] AC11: Given a habit, when the user deletes it and confirms, then it disappears from every screen and its row is soft-deleted (`deleted_at` set, row still present).
-- [ ] AC12: Given active habits exist but none is scheduled today, then Today shows the "Dia livre" empty state and the habits under "Outros dias".
-- [ ] AC13: Given habits not scheduled today and archived habits, then "Outros dias (n)" and "Arquivados (n)" show the right counts, start collapsed, expand on tap, are hidden when empty, and tapping a row opens Edit habit (with "Restaurar hábito" for archived ones).
-- [ ] AC14: Given three habits A, B, C scheduled today, when the user drags C above A, then the order is C, A, B, and it stays so after restarting the app; the "Mover para cima" / "Mover para baixo" accessibility actions give the same result.
-- [ ] AC15: Given a habit X not scheduled today placed between A and B, when the user reorders A and B on Today, then X keeps its place relative to the other habits that are not visible.
-- [ ] AC16: Habits are stored with UUIDv7 ids and `created_at` / `updated_at` / `deleted_at`; the schema version is bumped with a migration and a migration test.
-- [ ] AC17: All new strings exist in pt-BR and en-US; with the device in English, the screens show en-US copy.
-- [ ] AC18: The greeting follows the time ranges above, driven by the app clock (unit-tested at the boundaries 04:59, 05:00, 11:59, 12:00, 17:59, 18:00).
+- [x] AC1: Given no habits, when the user opens the app, then Today shows the "Nenhum hábito ainda" empty state with a "Criar hábito" button that opens New habit.
+- [x] AC2: Given New habit with a name, an icon and "Todos os dias", when the user taps "Criar hábito", then the form closes and the habit appears at the end of the Today list.
+- [x] AC3: Given a name of only spaces, then "Criar hábito" stays disabled; given a name with surrounding spaces, then it is saved trimmed; the name field accepts at most 60 characters.
+- [x] AC4: Given "Dias específicos" with no weekday selected, then saving is not possible and "Escolha pelo menos um dia." is shown; given all 7 weekdays selected, then the habit is saved as daily.
+- [x] AC5: Given a habit scheduled Mon/Wed/Fri and a clock set to a Tuesday, then it is not on the Today list; with the clock on a Wednesday, it is.
+- [x] AC6: Given a habit created today, then its start date is today; a clock moved to a date before the start date does not list it.
+- [x] AC7: Given the app open at 23:59 with the clock moving past midnight, then Today shows the new date and the habits scheduled for the new day.
+- [x] AC8: Given an existing habit, when the user taps its card, edits name/icon/frequency and taps "Salvar", then Today reflects the changes.
+- [x] AC9: Given the form with unsaved changes, when the user taps close or system back, then "Descartar alterações?" is shown; with no changes, the form closes immediately.
+- [x] AC10: Given a habit, when the user archives it, then it leaves Today, a "Hábito arquivado" notice with "Desfazer" and a close button is shown above the "+" button for 3 seconds (or until closed), and the habit can be restored, returning to Today with its original start date.
+- [x] AC11: Given a habit, when the user deletes it and confirms, then it disappears from every screen and its row is soft-deleted (`deleted_at` set, row still present).
+- [x] AC12: Given active habits exist but none is scheduled today, then Today shows the "Dia livre" empty state and the habits under "Outros dias".
+- [x] AC13: Given habits not scheduled today and archived habits, then "Outros dias (n)" and "Arquivados (n)" show the right counts, start collapsed, expand on tap, are hidden when empty, and tapping a row opens Edit habit (with "Restaurar hábito" for archived ones).
+- [x] AC14: Given three habits A, B, C scheduled today, when the user drags C above A, then the order is C, A, B, and it stays so after restarting the app; the "Mover para cima" / "Mover para baixo" accessibility actions give the same result.
+- [x] AC15: Given a habit X not scheduled today placed between A and B, when the user reorders A and B on Today, then X keeps its place relative to the other habits that are not visible.
+- [x] AC16: Habits are stored with UUIDv7 ids and `created_at` / `updated_at` / `deleted_at`; the schema version is bumped with a migration and a migration test.
+- [x] AC17: All new strings exist in pt-BR and en-US; with the device in English, the screens show en-US copy.
+- [x] AC18: The greeting follows the time ranges above, driven by the app clock (unit-tested at the boundaries 04:59, 05:00, 11:59, 12:00, 17:59, 18:00).
 
 ## Open questions
 
@@ -159,3 +159,4 @@ None. Resolved on 2026-10-17:
 ## Changelog
 
 - 2026-10-17: created; open questions OQ1–OQ8 resolved with the product owner; approved.
+- 2026-10-18: archive confirmation changed by the product owner: floating notice for 3 seconds with a close button, shown above the "+" button (the snackbar covered it and, with an action, never closed by itself).

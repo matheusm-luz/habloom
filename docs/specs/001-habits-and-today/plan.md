@@ -17,7 +17,7 @@ Key decisions:
 - **Spec ambiguity, resolved like this (confirmed by the product owner on 2026-10-17):**
   - The save button is disabled while the form is invalid, so "error when empty on save attempt" becomes: the name error shows once the field has been edited and is blank after trimming. On a fresh New habit form, the button is just disabled, with no error.
   - Switching "Todos os dias" → "Dias específicos" keeps the current selection (all 7 when coming from daily). Tapping a weekday while in daily mode switches to specific mode with that day turned off (same as the prototype). With 0 days, "Escolha pelo menos um dia." shows.
-  - Archive and Restore close the form and return to Today. The "Hábito arquivado" snackbar shows there, and "Desfazer" restores the habit.
+  - Archive and Restore close the form and return to Today. The form pops with a result (`HabitFormResult.archived`); Today, which pushed it, shows the "Hábito arquivado" notice in its own `ScaffoldMessenger`, so the floating `SnackBar` is laid out above Today's FAB. It has `duration: 3s`, `persist: MediaQuery.accessibleNavigationOf(context)` (Flutter persists snackbars with an action by default; we keep it only for screen reader users), `showCloseIcon: true`, and "Desfazer" restores the habit. (Changed 2026-10-18, see spec changelog.)
   - The character counter shows from 50 characters on ("50/60").
 
 ## Data model changes
@@ -67,7 +67,7 @@ Key decisions:
 | domain | `lib/features/habits/domain/today_sections.dart` | new: `TodaySections {scheduled, otherDays, archived}` + `TodaySections.from(List<Habit> ordered, LocalDate today)` |
 | domain | `lib/features/habits/domain/reorder.dart` | new: `List<String> reorderWithinVisible({fullOrder, visibleOrder, from, to})` |
 | domain | `lib/features/habits/domain/day_part.dart` | new: `enum DayPart {morning, afternoon, evening}`, `DayPart.at(DateTime local)`, `nextDayPartBoundary(DateTime)` |
-| domain | `lib/features/habits/domain/habit_repository.dart` | new: `abstract interface class HabitRepository` with `watchAll()` (non-deleted, by `sortOrder`), `watchById(id)`, `create({name, icon, schedule, startDate})`, `update(id, {name, icon, schedule})`, `archive(id)`, `restore(id)`, `softDelete(id)`, `saveOrder(List<String> ids)` |
+| domain | `lib/features/habits/domain/habit_repository.dart` | new: `abstract interface class HabitRepository` with `watchAll()` (non-deleted, by `sortOrder`), `watchById(id)`, one-shot `getAll()` / `getById(id)` (used by the editor and by `reorderToday`/`saveOrder`; a Drift `watch().first` does not complete under the widget-test clock), `create({name, icon, schedule, startDate})`, `update(id, {name, icon, schedule})`, `archive(id)`, `restore(id)`, `softDelete(id)`, `saveOrder(List<String> ids)` |
 | data | `lib/features/habits/data/habits_table.dart` | new: Drift `Habits` table (columns above) |
 | data | `lib/features/habits/data/habits_dao.dart` | new: `HabitsDao` with `watchAll()` / `watchById(id)` queries (`deleted_at IS NULL ORDER BY sort_order`), `maxSortOrder()`, `insert`, `updateFields`, `setSortOrders` (transaction) |
 | data | `lib/features/habits/data/habit_mapper.dart` | new: `HabitRow` ↔ `Habit` (unknown `icon_key` falls back to the default icon) |
@@ -149,7 +149,7 @@ Archived rows use the `muted` tile: `textSecondary` on `surfaceMuted`.
 | `dayPartProvider` | `Stream<DayPart>` | `DayPart.at(now)`, re-emitted at 05:00/12:00/18:00/00:00 via `clockTicks` |
 | `habitProvider(id)` | `Stream<Habit?>` family, autoDispose | `repository.watchById(id)` |
 | `habitEditorControllerProvider(habitId)` | `AsyncNotifier<HabitEditorState>` family, autoDispose | state `{initial: HabitDraft, draft: HabitDraft, nameTouched, isArchived, isNew}`; getters `isDirty`, `canSave`, `showNameError`, `showWeekdaysError`; methods `setName`, `selectIcon`, `setDaily`, `setSpecific`, `toggleWeekday`, `save()` (create with `startDate = today` or update) |
-| `habitActionsProvider` | `Notifier<void>` | `archive(id)`, `restore(id)`, `delete(id)`, `reorderToday(from, to)` (reads the current `TodaySections` and `habitsProvider`, runs `reorderWithinVisible`, calls `saveOrder`) |
+| `habitActionsProvider` | `Notifier<void>` | `archive(id)`, `restore(id)`, `delete(id)`, `reorderToday(from, to)` (rebuilds today's list from `repository.watchAll()` and `clock.today()`, the same sources as `todaySectionsProvider`, runs `reorderWithinVisible`, calls `saveOrder`; it does not await `todayProvider`, which Riverpod 3 pauses while nothing listens). keepAlive, so a `ref.read(...notifier)` call is not disposed mid-await |
 
 Drag feedback: `TodayScreen` keeps a local copy of the "Seus hábitos" list, updated right away in `onReorder` and replaced when `todaySectionsProvider` emits. This avoids the dropped card jumping back for a frame before the DB stream catches up. Collapsed/expanded state of the two sections is local widget state, and it is not persisted (spec: "collapsed by default").
 
@@ -188,6 +188,7 @@ Each key gets an `@key` description in `app_pt.arb`. Placeholders are typed.
 | `habitFormNameHint` | Ex.: Caminhar 15 minutos | E.g. Walk for 15 minutes |
 | `habitFormNameHelper` | Dica: comece pequeno. Um passo fácil todo dia vale mais que um grande de vez em quando. | Tip: start small. An easy step every day beats a big one now and then. |
 | `habitFormNameError` | Dê um nome ao seu hábito. | Give your habit a name. |
+| `habitFormNameCounter(length, max)` | {length}/{max} | {length}/{max} |
 | `habitFormIconLabel` | Ícone | Icon |
 | `habitFormFrequencyLabel` | Frequência | Frequency |
 | `habitFormWeekdaysError` | Escolha pelo menos um dia. | Pick at least one day. |
@@ -211,7 +212,9 @@ Each key gets an `@key` description in `app_pt.arb`. Placeholders are typed.
 
 ## New dependencies
 
-None. Everything uses packages already in `pubspec.yaml` (drift, riverpod, freezed, go_router, intl, lucide_icons_flutter, uuid).
+None at runtime. Everything uses packages already in `pubspec.yaml` (drift, riverpod, freezed, go_router, intl, lucide_icons_flutter, uuid).
+
+Dev only: `fake_async` (already a transitive dependency of `flutter_test`, same version), made direct so the timer tests can import `fakeAsync` without breaking `depend_on_referenced_packages`.
 
 ## Test plan
 
