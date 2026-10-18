@@ -1,6 +1,6 @@
 # 001. Habits and Today
 
-- **Status:** Approved
+- **Status:** Done
 - **Roadmap:** Phase 1, row 001 ([roadmap](../../product/roadmap.md)); feature [F1. Daily habits](../../product/features.md#f1-daily-habits)
 - **Related ADRs:** [0002](../../adr/0002-local-first-drift.md), [0004](../../adr/0004-feature-first-architecture.md), [0006](../../adr/0006-local-date-checkins-and-derived-streaks.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -160,3 +160,4 @@ None. Resolved on 2026-10-17:
 
 - 2026-10-17: created; open questions OQ1–OQ8 resolved with the product owner; approved.
 - 2026-10-18: archive confirmation changed by the product owner: floating notice for 3 seconds with a close button, shown above the "+" button (the snackbar covered it and, with an action, never closed by itself).
+- 2026-10-18: verified (`/verify 001`) and manual emulator check (T30) passed; status Done.

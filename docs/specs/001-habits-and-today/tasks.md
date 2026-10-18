@@ -136,7 +136,7 @@ Order note: the usual order is domain → data → application → presentation 
 
 ## Accessibility and manual check (in place of goldens / integration)
 
-- [ ] T30. Tap targets and labels, emulator check
+- [x] T30. Tap targets and labels, emulator check
   - Do: write `test/features/habits/presentation/accessibility_test.dart`: Today (with habits and sections expanded) and the form pass `meetsGuideline(androidTapTargetGuideline)` and `meetsGuideline(labeledTapTargetGuideline)`; every icon button has its l10n name and selected state; weekday buttons are named "Segunda" … "Domingo"; the close button is "Fechar". Then on an Android emulator (`flutter run`): create, edit, archive/undo, restore, delete, drag reorder, TalkBack move actions, layout against the **Hoje** and **Novo hábito** artboards, and no emoji anywhere.
   - Verify: `flutter test test/features/habits/presentation/accessibility_test.dart` passes; emulator findings noted in the PR description, and any fixes made.
 
@@ -146,6 +146,6 @@ Order note: the usual order is domain → data → application → presentation 
   - Do: `docs/architecture/data-model.md`: final `habits` columns, millis timestamps, `color_key` / `reminder_time` not added yet. `docs/design/design-system.md`: new color tokens and the accent palette. `docs/architecture/overview.md`: `todayProvider` and the `core/db` exception for feature tables. `docs/specs/README.md`: spec 001 status → In progress. Update `plan.md` where the implementation deviated.
   - Verify: links resolve (open each changed doc); docs describe what the code actually does.
 
-- [ ] T32. Final: run `/verify 001`, check all acceptance criteria in spec.md, update docs and statuses.
+- [x] T32. Final: run `/verify 001`, check all acceptance criteria in spec.md, update docs and statuses.
   - Do: run the full quality gate plus `dart run build_runner build -d && flutter gen-l10n && git diff --exit-code` (generated code up to date) and paste the output. Walk through AC1–AC18 against the tests above and the T30 emulator check. Tick the ACs in spec.md and set spec and index status to Done.
   - Verify: `/verify 001` report with real command outputs; every AC ticked.
