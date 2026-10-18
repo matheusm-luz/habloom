@@ -28,6 +28,9 @@ void main() {
 
   testWidgets('placeholder text follows the locale', (tester) async {
     await pumpHabloomApp(tester, deviceLocale: const Locale('en', 'US'));
+    // Today is a real screen since spec 001; Agenda is still a placeholder.
+    await tester.tap(find.text('Agenda'));
+    await tester.pumpAndSettle();
     expect(find.text('Coming soon.'), findsOneWidget);
     expect(find.text('Em breve por aqui.'), findsNothing);
   });

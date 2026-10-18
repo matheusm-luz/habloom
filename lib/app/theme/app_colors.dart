@@ -3,7 +3,8 @@ import 'dart:ui';
 /// Raw color tokens from docs/design/design-system.md.
 ///
 /// This is the only file allowed to contain hex color literals. Widgets read
-/// colors from `Theme.of(context)` or `context.habloomColors`.
+/// colors from `Theme.of(context)`, `context.habloomColors` or
+/// `context.habitAccentColors`.
 abstract final class AppColors {
   /// App background.
   static const background = Color(0xFFFBF7F0);
@@ -28,4 +29,42 @@ abstract final class AppColors {
 
   /// "Streak at risk" banner.
   static const alertBackground = Color(0xFFFFF1E4);
+
+  /// Cards and inputs.
+  static const surface = Color(0xFFFFFFFF);
+
+  /// Card borders.
+  static const outline = Color(0xFFECE5D8);
+
+  /// Input and chip borders.
+  static const outlineStrong = Color(0xFFDCD3C3);
+
+  /// Segmented control track, muted (archived) icon tiles.
+  static const surfaceMuted = Color(0xFFEFE9DE);
+
+  /// Logo flower petals.
+  static const logoPetal = Color(0xFFF6B26B);
+
+  /// Logo flower center.
+  static const logoCenter = Color(0xFFFFE08A);
+
+  // Habit accents (icon foreground on its tint). Icon-on-tint contrast is at
+  // least 4.2:1 for every pair.
+
+  static const Color accentGreen = primary;
+  static const Color accentGreenTint = primarySoft;
+  static const accentBlue = Color(0xFF2563A8);
+  static const accentBlueTint = Color(0xFFE4EEF8);
+  static const accentPurple = Color(0xFF7A4BB0);
+  static const accentPurpleTint = Color(0xFFEFE7F8);
+  static const accentIndigo = Color(0xFF3B4A8C);
+  static const accentIndigoTint = Color(0xFFE6E9F6);
+  static const accentOrange = Color(0xFFB9520F);
+  static const accentOrangeTint = Color(0xFFFBEBDD);
+  static const accentTeal = Color(0xFF1F7A75);
+  static const accentTealTint = Color(0xFFE0F1EF);
+  static const accentRose = Color(0xFFB03A5B);
+  static const accentRoseTint = Color(0xFFF9E6EC);
+  static const accentOchre = Color(0xFF8A6410);
+  static const accentOchreTint = Color(0xFFF6EED9);
 }

@@ -1,0 +1,35 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/features/habits/domain/habit_icon.dart';
+import 'package:habloom/features/habits/domain/schedule.dart';
+
+part 'habit.freezed.dart';
+
+/// A habit the user wants to build.
+///
+/// Timestamps are UTC instants. [startDate] is the local date the habit was
+/// created; days before it are never scheduled. [sortOrder] is the habit's
+/// place in the single order shared by every non-deleted habit.
+@freezed
+abstract class Habit with _$Habit {
+  const factory({
+    required String id,
+    required String name,
+    required HabitIcon icon,
+    required Schedule schedule,
+    required LocalDate startDate,
+    required int sortOrder,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    DateTime? archivedAt,
+  }) = _Habit;
+
+  const new _();
+
+  bool get isArchived => archivedAt != null;
+
+  /// Whether the habit is expected on [date]: on or after [startDate] and on
+  /// one of the schedule's weekdays. Archiving is not considered here.
+  bool isScheduledOn(LocalDate date) =>
+      !date.isBefore(startDate) && schedule.includes(date.weekday);
+}

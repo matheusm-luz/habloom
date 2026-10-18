@@ -1,0 +1,67 @@
+import 'package:flutter/widgets.dart';
+import 'package:habloom/features/habits/domain/habit_icon.dart';
+import 'package:habloom/features/habits/domain/schedule.dart';
+import 'package:habloom/l10n/gen/app_localizations.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+/// How a [HabitIcon] is drawn and named.
+extension HabitIconVisuals on HabitIcon {
+  /// The Lucide stroke icon.
+  IconData get iconData => switch (this) {
+    HabitIcon.walk => LucideIcons.footprints,
+    HabitIcon.water => LucideIcons.droplet,
+    HabitIcon.workout => LucideIcons.dumbbell,
+    HabitIcon.cycling => LucideIcons.bike,
+    HabitIcon.food => LucideIcons.apple,
+    HabitIcon.health => LucideIcons.heartPulse,
+    HabitIcon.meditation => LucideIcons.leaf,
+    HabitIcon.mind => LucideIcons.brain,
+    HabitIcon.sleep => LucideIcons.moon,
+    HabitIcon.wakeUp => LucideIcons.sunrise,
+    HabitIcon.journal => LucideIcons.notebookPen,
+    HabitIcon.medication => LucideIcons.pill,
+    HabitIcon.reading => LucideIcons.bookOpen,
+    HabitIcon.study => LucideIcons.graduationCap,
+    HabitIcon.languages => LucideIcons.languages,
+    HabitIcon.coding => LucideIcons.code,
+    HabitIcon.music => LucideIcons.music,
+    HabitIcon.art => LucideIcons.palette,
+    HabitIcon.savings => LucideIcons.piggyBank,
+    HabitIcon.finances => LucideIcons.wallet,
+    HabitIcon.cleaning => LucideIcons.sprayCan,
+    HabitIcon.plants => LucideIcons.sprout,
+    HabitIcon.home => LucideIcons.house,
+    HabitIcon.wellbeing => LucideIcons.smile,
+  };
+
+  /// The accessible name, e.g. "Caminhada".
+  String label(AppLocalizations l10n) => l10n.habitIconLabel(key);
+}
+
+/// ISO weekday (Monday is 1) to the key the weekday ARB selects use.
+String _weekdayKey(int isoWeekday) {
+  RangeError.checkValueInInterval(isoWeekday, 1, 7, 'isoWeekday');
+  return const ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][isoWeekday -
+      1];
+}
+
+/// "Segunda" / "Monday".
+String weekdayLongName(AppLocalizations l10n, int isoWeekday) =>
+    l10n.weekdayLong(_weekdayKey(isoWeekday));
+
+/// "Seg" / "Mon".
+String weekdayShortName(AppLocalizations l10n, int isoWeekday) =>
+    l10n.weekdayShort(_weekdayKey(isoWeekday));
+
+/// "S" / "M", for the round weekday buttons.
+String weekdayLetter(AppLocalizations l10n, int isoWeekday) =>
+    l10n.weekdayLetter(_weekdayKey(isoWeekday));
+
+/// "Todos os dias", or the short weekday names, e.g. "Seg, Qua, Sex".
+String scheduleSummary(Schedule schedule, AppLocalizations l10n) =>
+    switch (schedule) {
+      DailySchedule() => l10n.scheduleEveryDay,
+      WeekdaysSchedule() => [
+        for (final day in schedule.weekdays) weekdayShortName(l10n, day),
+      ].join(', '),
+    };
