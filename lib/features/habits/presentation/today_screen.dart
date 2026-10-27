@@ -7,11 +7,15 @@ import 'package:go_router/go_router.dart';
 import 'package:habloom/app/router.dart';
 import 'package:habloom/app/theme/app_spacing.dart';
 import 'package:habloom/app/theme/habloom_colors.dart';
+// Today records check-ins; another feature's `application/` is allowed
+// (AGENTS.md rule 4).
+import 'package:habloom/features/checkins/application/check_in_actions.dart';
 import 'package:habloom/features/habits/application/habit_actions.dart';
 import 'package:habloom/features/habits/application/habits_providers.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
-import 'package:habloom/features/habits/domain/today_sections.dart';
+import 'package:habloom/features/habits/domain/today_board.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
+import 'package:habloom/features/habits/presentation/widgets/daily_progress_card.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_card.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_section.dart';
 import 'package:habloom/features/habits/presentation/widgets/today_empty_state.dart';
@@ -19,9 +23,9 @@ import 'package:habloom/features/habits/presentation/widgets/today_header.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-/// The Today tab: header, the habits scheduled today (drag to reorder),
-/// empty states, the collapsible "Outros dias" and "Arquivados" sections,
-/// and the + button.
+/// The Today tab: header, the habits scheduled today with their check
+/// circle and streak (drag to reorder), empty states, the collapsible
+/// "Outros dias" and "Arquivados" sections, and the + button.
 class TodayScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -35,7 +39,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   /// "Seus hábitos" in its new order right after a drop, until the database
   /// emits it, so the dropped card does not jump back for a frame.
-  List<Habit>? _droppedOrder;
+  List<TodayHabit>? _droppedOrder;
 
   /// Today's own messenger, so its notices float above Today's + button
   /// instead of covering it.
@@ -79,7 +83,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   /// [to] is the slot index before the habit is removed (the convention of
   /// `reorderWithinVisible`).
-  void _reorder(List<Habit> scheduled, int from, int to) {
+  void _reorder(List<TodayHabit> scheduled, int from, int to) {
     final target = to > from ? to - 1 : to;
     if (target == from) return;
     setState(() {
@@ -90,9 +94,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     unawaited(ref.read(habitActionsProvider.notifier).reorderToday(from, to));
   }
 
+  void _toggle(Habit habit) =>
+      unawaited(ref.read(checkInActionsProvider.notifier).toggleToday(habit));
+
   @override
   Widget build(BuildContext context) {
-    ref.listen(todaySectionsProvider, (_, next) {
+    ref.listen(todayBoardProvider, (_, next) {
       if (next is AsyncData && _droppedOrder != null) {
         setState(() => _droppedOrder = null);
       }
@@ -100,8 +107,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final l10n = AppLocalizations.of(context);
     final colors = context.habloomColors;
     final textTheme = Theme.of(context).textTheme;
-    // The previous value stays while the sections refresh, so no flicker.
-    final sections = ref.watch(todaySectionsProvider).value;
+    // The previous value stays while the board refreshes, so no flicker.
+    final board = ref.watch(todayBoardProvider).value;
 
     return ScaffoldMessenger(
       key: _messengerKey,
@@ -118,7 +125,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 ),
                 sliver: SliverToBoxAdapter(child: TodayHeader()),
               ),
-              if (sections != null) ..._content(l10n, sections),
+              if (board != null) ..._content(l10n, board),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.lg,
@@ -148,9 +155,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     );
   }
 
-  List<Widget> _content(AppLocalizations l10n, TodaySections sections) {
+  List<Widget> _content(AppLocalizations l10n, TodayBoard board) {
     final textTheme = Theme.of(context).textTheme;
-    final scheduled = _droppedOrder ?? sections.scheduled;
+    final colors = context.habloomColors;
+    final sections = board.sections;
+    final scheduled = _droppedOrder ?? board.scheduled;
     Widget padded(Widget sliver) => SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       sliver: sliver,
@@ -161,17 +170,42 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       if (!sections.hasActive)
         box(TodayEmptyState(kind: TodayEmptyKind.noHabits, onCreate: _openNew))
       else ...[
+        if (board.scheduled.isNotEmpty)
+          box(
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+              child: DailyProgressCard(progress: board.progress),
+            ),
+          ),
         box(
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: Semantics(
-              header: true,
-              child: Text(
-                l10n.todayHabitsTitle,
-                style: textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.todayHabitsTitle,
+                      style: textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+                if (scheduled.isNotEmpty)
+                  Flexible(
+                    child: Text(
+                      l10n.todayCheckHint,
+                      textAlign: TextAlign.end,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.textSecondary,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
@@ -190,12 +224,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               ),
               proxyDecorator: _dragProxy,
               itemBuilder: (context, index) {
-                final habit = scheduled[index];
+                final item = scheduled[index];
+                final habit = item.habit;
                 return HabitCard(
                   key: ValueKey(habit.id),
-                  habit: habit,
+                  todayHabit: item,
                   index: index,
                   onTap: () => unawaited(_openEdit(habit)),
+                  onToggle: () => _toggle(habit),
                   onMoveUp: index > 0
                       ? () => _reorder(scheduled, index, index - 1)
                       : null,

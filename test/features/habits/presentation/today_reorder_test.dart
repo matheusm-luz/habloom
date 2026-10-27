@@ -12,6 +12,7 @@ import 'package:habloom/features/habits/presentation/widgets/habit_section.dart'
 
 import '../../../helpers/habit_fixtures.dart';
 import '../../../helpers/pump_app.dart';
+import '../../../helpers/scrolling.dart';
 import '../../../helpers/test_database.dart';
 
 void main() {
@@ -177,15 +178,16 @@ void main() {
     await seed(tester, db, 'X', schedule: notThursday);
     await seed(tester, db, 'Z', archived: true);
     await pumpHabloomApp(tester, database: db);
-    await tester.tap(find.text('Outros dias (1)'));
-    await tester.tap(find.text('Arquivados (1)'));
-    await tester.pumpAndSettle();
+    // The progress card pushes the sections below the fold.
+    await revealAndTap(tester, find.text('Outros dias (1)'));
+    await revealAndTap(tester, find.text('Arquivados (1)'));
 
     for (final name in ['X', 'Z']) {
       final row = find.descendant(
         of: find.byType(HabitSection),
         matching: find.text(name),
       );
+      await reveal(tester, row);
       final gesture = await tester.startGesture(tester.getCenter(row));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
       await gesture.moveBy(const Offset(0, -200));
