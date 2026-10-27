@@ -14,6 +14,9 @@ abstract final class AppRadius {
   /// Chips.
   static const double sm = 8;
 
+  /// Notices inside cards ("Sequência em risco").
+  static const double notice = 12;
+
   /// Cards, inputs.
   static const double md = 16;
 

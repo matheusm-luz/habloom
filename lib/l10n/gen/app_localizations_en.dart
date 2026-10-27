@@ -238,4 +238,95 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get todayCheckHint => 'Tap the circle to check off';
+
+  @override
+  String todayProgressValue(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String todayProgressSemantics(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Today\'s progress: $done of $total habits done',
+      one: 'Today\'s progress: $done of 1 habit done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayProgressHeadlineNotStarted => 'A new day to grow';
+
+  @override
+  String get todayProgressHeadlineInProgress => 'You\'re almost there';
+
+  @override
+  String get todayProgressHeadlineComplete =>
+      'Day complete! You got 1% better today.';
+
+  @override
+  String todayProgressRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habits left to complete the day.',
+      one: '1 habit left to complete the day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayProgressCompleteBody =>
+      'Every complete day makes your garden grow.';
+
+  @override
+  String habitCheckInMark(String name) {
+    return 'Mark as done: $name';
+  }
+
+  @override
+  String habitCheckInUnmark(String name) {
+    return 'Unmark: $name';
+  }
+
+  @override
+  String get habitStreakNone => 'Start your streak today';
+
+  @override
+  String habitStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in a row',
+      one: '1 day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitAtRiskLastChance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Streak at risk: do it today to keep your $count-day streak.',
+      one: 'Streak at risk: do it today to keep your 1-day streak.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitAtRiskProtect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Streak at risk: you missed the last day. Do it today to protect your $count-day streak.',
+      one: 'Streak at risk: you missed the last day. Do it today to protect your 1-day streak.',
+    );
+    return '$_temp0';
+  }
 }

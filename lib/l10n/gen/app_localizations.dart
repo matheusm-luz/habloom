@@ -403,6 +403,90 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{icon, select, walk{Caminhada} water{Água} workout{Treino} cycling{Ciclismo} food{Alimentação} health{Saúde} meditation{Meditação} mind{Mente} sleep{Sono} wakeUp{Acordar cedo} journal{Diário} medication{Remédio} reading{Leitura} study{Estudo} languages{Idiomas} coding{Programação} music{Música} art{Arte} savings{Poupar} finances{Finanças} cleaning{Limpeza} plants{Plantas} home{Casa} wellbeing{Bem-estar} other{Ícone}}'**
   String habitIconLabel(String icon);
+
+  /// Hint next to the "Seus hábitos" title on Today.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no círculo para marcar'**
+  String get todayCheckHint;
+
+  /// Number in the center of the daily progress ring.
+  ///
+  /// In pt, this message translates to:
+  /// **'{done}/{total}'**
+  String todayProgressValue(int done, int total);
+
+  /// Screen reader label of the daily progress card. Plural on total; uses =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{total, plural, =1{Progresso do dia: {done} de 1 hábito feito} other{Progresso do dia: {done} de {total} hábitos feitos}}'**
+  String todayProgressSemantics(int done, int total);
+
+  /// Daily progress card headline when no habit is checked yet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um novo dia para crescer'**
+  String get todayProgressHeadlineNotStarted;
+
+  /// Daily progress card headline when some habits are checked.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você está quase lá'**
+  String get todayProgressHeadlineInProgress;
+
+  /// Daily progress card headline when every habit is checked.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia completo! Você ficou 1% melhor hoje.'**
+  String get todayProgressHeadlineComplete;
+
+  /// Daily progress card subline while the day is not complete. Uses =1, never one.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Falta 1 hábito para completar o dia.} other{Faltam {count} hábitos para completar o dia.}}'**
+  String todayProgressRemaining(int count);
+
+  /// Daily progress card subline when the day is complete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada dia completo faz seu jardim crescer.'**
+  String get todayProgressCompleteBody;
+
+  /// Screen reader label of an unchecked check circle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marcar como feito: {name}'**
+  String habitCheckInMark(String name);
+
+  /// Screen reader label of a checked check circle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desmarcar: {name}'**
+  String habitCheckInUnmark(String name);
+
+  /// Streak label on a habit card when the streak is 0.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comece hoje sua sequência'**
+  String get habitStreakNone;
+
+  /// Streak label on a habit card, next to the flame. Uses =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 dia seguido} other{{count} dias seguidos}}'**
+  String habitStreakDays(int count);
+
+  /// At-risk notice on a habit card when one more miss resets the streak. Uses =1, never one.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Sequência em risco: faça hoje para não perder seu 1 dia.} other{Sequência em risco: faça hoje para não perder seus {count} dias.}}'**
+  String habitAtRiskLastChance(int count);
+
+  /// At-risk notice on a habit card when more than one miss is still tolerated. Uses =1, never one.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Sequência em risco: você perdeu o último dia. Faça hoje para proteger seu 1 dia.} other{Sequência em risco: você perdeu o último dia. Faça hoje para proteger seus {count} dias.}}'**
+  String habitAtRiskProtect(int count);
 }
 
 class _AppLocalizationsDelegate

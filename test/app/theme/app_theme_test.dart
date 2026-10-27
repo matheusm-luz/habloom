@@ -69,7 +69,7 @@ void main() {
       expect(AppColors.logoCenter, const Color(0xFFFFE08A));
     });
 
-    test('is registered on the theme with all 14 tokens', () {
+    test('is registered on the theme with all 19 tokens', () {
       final colors = theme.extension<HabloomColors>();
       expect(colors, isNotNull);
       expect(colors!.background, AppColors.background);
@@ -86,13 +86,59 @@ void main() {
       expect(colors.surfaceMuted, AppColors.surfaceMuted);
       expect(colors.logoPetal, AppColors.logoPetal);
       expect(colors.logoCenter, AppColors.logoCenter);
+      expect(colors.onPrimary, AppColors.onPrimary);
+      expect(colors.ringTrack, AppColors.ringTrack);
+      expect(colors.flameText, AppColors.flameText);
+      expect(colors.alertText, AppColors.alertText);
+      expect(colors.checkOutline, AppColors.checkOutline);
+    });
+
+    test('spec 002 tokens have the plan values', () {
+      expect(AppColors.onPrimary, const Color(0xFFFFFFFF));
+      expect(AppColors.ringTrack, const Color(0xFF5A9A74));
+      expect(AppColors.flameText, const Color(0xFF9A430B));
+      expect(AppColors.alertText, const Color(0xFF8A3D0A));
+      expect(AppColors.checkOutline, const Color(0xFF948A79));
+    });
+
+    test('spec 002 tokens meet their contrast minimums', () {
+      final pairs = <(String, Color, Color, double)>[
+        ('onPrimary on primary', AppColors.onPrimary, AppColors.primary, 4.5),
+        ('flameText on surface', AppColors.flameText, AppColors.surface, 4.5),
+        (
+          'alertText on alertBackground',
+          AppColors.alertText,
+          AppColors.alertBackground,
+          4.5,
+        ),
+        (
+          'checkOutline on surface',
+          AppColors.checkOutline,
+          AppColors.surface,
+          3,
+        ),
+        ('onPrimary on ringTrack', AppColors.onPrimary, AppColors.ringTrack, 3),
+      ];
+      for (final (name, foreground, background, minimum) in pairs) {
+        expect(
+          contrastRatio(foreground, background),
+          greaterThanOrEqualTo(minimum),
+          reason: name,
+        );
+      }
     });
 
     test('copyWith replaces only the given tokens', () {
       const red = Color(0xFFFF0000);
-      final copy = HabloomColors.light.copyWith(flame: red, outline: red);
+      final copy = HabloomColors.light.copyWith(
+        flame: red,
+        outline: red,
+        ringTrack: red,
+      );
       expect(copy.flame, red);
       expect(copy.outline, red);
+      expect(copy.ringTrack, red);
+      expect(copy.onPrimary, HabloomColors.light.onPrimary);
       expect(copy.primary, HabloomColors.light.primary);
       expect(copy.surface, HabloomColors.light.surface);
     });
@@ -115,6 +161,11 @@ void main() {
         surfaceMuted: black,
         logoPetal: black,
         logoCenter: black,
+        onPrimary: black,
+        ringTrack: black,
+        flameText: black,
+        alertText: black,
+        checkOutline: black,
       );
       final b = a.copyWith(
         background: white,
@@ -131,6 +182,11 @@ void main() {
         surfaceMuted: white,
         logoPetal: white,
         logoCenter: white,
+        onPrimary: white,
+        ringTrack: white,
+        flameText: white,
+        alertText: white,
+        checkOutline: white,
       );
       expect(a.lerp(b, 0), a);
       expect(a.lerp(b, 1), b);
@@ -151,6 +207,11 @@ void main() {
         half.surfaceMuted,
         half.logoPetal,
         half.logoCenter,
+        half.onPrimary,
+        half.ringTrack,
+        half.flameText,
+        half.alertText,
+        half.checkOutline,
       ]) {
         expect(color, mid);
       }
@@ -312,4 +373,12 @@ void main() {
       expect(shape.side.color, AppColors.outline);
     });
   });
+}
+
+/// The WCAG 2 contrast ratio of two opaque colors.
+double contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final (light, dark) = la > lb ? (la, lb) : (lb, la);
+  return (light + 0.05) / (dark + 0.05);
 }

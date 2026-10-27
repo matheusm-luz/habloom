@@ -48,6 +48,23 @@ abstract final class AppColors {
   /// Logo flower center.
   static const logoCenter = Color(0xFFFFE08A);
 
+  /// Text and marks on [primary]: progress ring arc and number, progress
+  /// card text, the check mark (5.04:1 on [primary]).
+  static const onPrimary = Color(0xFFFFFFFF);
+
+  /// Progress ring track on [primary] (white arc on it: 3.33:1).
+  static const ringTrack = Color(0xFF5A9A74);
+
+  /// Streak label text (6.60:1 on [surface]; [flameDeep] is too light for
+  /// small text).
+  static const flameText = Color(0xFF9A430B);
+
+  /// "Streak at risk" text (6.89:1 on [alertBackground]).
+  static const alertText = Color(0xFF8A3D0A);
+
+  /// Unchecked check circle border (3.40:1 on [surface]).
+  static const checkOutline = Color(0xFF948A79);
+
   // Habit accents (icon foreground on its tint). Icon-on-tint contrast is at
   // least 4.2:1 for every pair.
 
