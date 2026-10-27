@@ -24,6 +24,13 @@ Light, warm and welcoming, built on a garden and growth metaphor. Stroke (outlin
 | `surfaceMuted` | `#EFE9DE` | Segmented control track, archived icon tiles |
 | `logoPetal` | `#F6B26B` | Logo flower petals |
 | `logoCenter` | `#FFE08A` | Logo flower center |
+| `onPrimary` | `#FFFFFF` | Text and marks on `primary`: progress ring arc and number, progress card text, check mark (5.04:1) |
+| `ringTrack` | `#5A9A74` | Progress ring track on `primary` (white arc on it: 3.33:1) |
+| `flameText` | `#9A430B` | Streak label "N dias seguidos" (6.60:1 on `surface`; `flameDeep` is 4.26:1, too low for small text) |
+| `alertText` | `#8A3D0A` | "Sequência em risco" text (6.89:1 on `alertBackground`) |
+| `checkOutline` | `#948A79` | Unchecked check circle border (3.40:1 on `surface`; the canvas's `#CFC6B5` is 1.69:1) |
+
+The canvas uses `#E3F0E6` for the progress card subline; it is 4.29:1 on `primary`, below 4.5:1, so the subline uses `onPrimary`.
 
 ### Habit accents
 

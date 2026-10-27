@@ -178,6 +178,17 @@ Supporting tests:
 - Haptic test: each tap records one `HapticFeedbackType.lightImpact`.
 - DST/month-boundary engine cases: a run across 2026-02-28 → 2026-03-01 and across a DST date (`LocalDate` arithmetic is UTC-based, so these act as regression guards).
 
+## Implementation notes (deviations)
+
+Recorded during `/implement 002` (2026-10-18):
+
+- **Partial index:** `make-migrations` exported `@TableIndex.sql` into `drift_schema_v3.json` and the steps file, so the `customStatement` fallback was not needed.
+- **`ProgressRing` at 0** draws only the track: a zero-length arc with a round cap would leave a dot at 12 o'clock. `progress_ring_test.dart` asserts "no arc" for 0 instead of a 0 sweep.
+- **Card semantics:** the whole card keeps one `InkWell` (excluded from semantics) so any tap outside the circle opens Edit; the icon/name/streak area is its own merged button node (with the move actions and a 48 dp minimum height); `CheckToggle` is a sibling node; the at-risk notice is a plain text node below them. `HabitCard.habit` stays as a getter so spec 001 finders keep working.
+- **Celebration trigger in tests:** `DailyProgressCard.debugCelebrationCount` (`@visibleForTesting`) counts started celebrations, so "never plays" can be asserted after `pumpAndSettle`. The ring pulse and the burst share one `AnimationController` in the card.
+- **New tokens:** `AppRadius.notice` (12) for the at-risk notice. The progress card uses `AppSpacing.lg` (16) padding; the canvas has 20, which has no token.
+- **Test helpers added:** `seedCheckIns` (in `check_in_fixtures.dart`), `pumpLocalized` (`pump_widget.dart`) for leaf widgets, and `reveal` / `revealAndTap` (`scrolling.dart`). The progress card pushes Today's sections below the 800×600 test viewport, so spec 001 tests that tap "Outros dias" / "Arquivados" now scroll first.
+
 ## Risks and mitigations
 
 - **`@TableIndex.sql` with a partial index and `make-migrations`.** If drift_dev does not export the partial index into the schema dump, `validateDatabaseSchema` would flag a mismatch. Mitigation: confirm in the migration task. The fallback is to create the index with `customStatement` in both `onCreate` and `from2To3`, and assert it with a test query on `sqlite_master`.

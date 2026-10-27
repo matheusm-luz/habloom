@@ -81,11 +81,11 @@ assets/
 
 ## Data flow example: checking in a habit
 
-1. User taps the habit on Today → `TodayScreen` calls `ref.read(checkInControllerProvider.notifier).toggle(habitId, today)`.
-2. The controller calls `CheckInRepository.toggle(habitId, LocalDate)`.
-3. Drift writes/soft-deletes the `check_ins` row; the `watch` stream emits.
-4. `todayHabitsProvider` (stream) combines habits plus check-ins and runs `StreakCalculator` per habit.
-5. The UI rebuilds: checkbox, progress ring, flame count, at-risk banner.
+1. User taps the check circle of a habit on Today → `CheckToggle` gives a light haptic and `TodayScreen` calls `ref.read(checkInActionsProvider.notifier).toggleToday(habit)`.
+2. `CheckInActions` reads today from the clock at tap time, checks `CheckInWindow.canEdit`, and calls `CheckInRepository.toggle(habitId, LocalDate)` (`checkInRepositoryProvider`).
+3. `DriftCheckInRepository` soft-deletes, restores or inserts the `check_ins` row in one transaction; the Drift `watch` stream emits.
+4. `checkInsProvider` → `completedDatesProvider` (dates grouped by habit) → `todayBoardProvider`, which combines them with `todaySectionsProvider` and `todayProvider` into a `TodayBoard` (pure, `habits/domain`): `StreakCalculator` per scheduled habit and the day's `DailyProgress`.
+5. The UI rebuilds: check circle, progress ring and headline, streak label, at-risk notice; `DailyProgressCard` plays the day-complete celebration when `DailyProgress.justCompleted`.
 
 ## Platform notes
 

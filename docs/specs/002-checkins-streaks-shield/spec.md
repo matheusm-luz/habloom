@@ -1,6 +1,6 @@
 # 002. Check-ins, streaks and shield
 
-- **Status:** Approved
+- **Status:** Done
 - **Roadmap:** Phase 1, row 002 ([roadmap](../../product/roadmap.md)); features [F1. Daily habits](../../product/features.md#f1-daily-habits), [F2. Streak](../../product/features.md#f2-streak), [F3. Shield rule](../../product/features.md#f3-shield-rule)
 - **Related ADRs:** [0002](../../adr/0002-local-first-drift.md), [0004](../../adr/0004-feature-first-architecture.md), [0006](../../adr/0006-local-date-checkins-and-derived-streaks.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -138,26 +138,26 @@ No emoji; stroke icons only (the flame is the one filled accent icon already in 
 
 ## Acceptance criteria
 
-- [ ] AC1: Given a habit scheduled today without a check-in, when the user taps its circle, then the circle shows done, a check-in exists for (habit, today), and the progress ring and the streak label update at once.
-- [ ] AC2: Given a habit checked today, when the user taps its circle again, then it shows not done, the check-in is soft-deleted, and ring and streak return to their previous values; tapping again restores it without creating a duplicate live check-in.
-- [ ] AC3: Habits under "Outros dias" and "Arquivados" have no check-in toggle.
-- [ ] AC4: Given the app open at 23:59 with a habit checked, when the clock moves past midnight, then the habit shows not done for the new day and yesterday's check-in is kept.
-- [ ] AC5: Given 5 habits scheduled today and 2 checked, then the ring shows "2/5", the headline "Você está quase lá" and "Faltam 3 hábitos para completar o dia."; with 0 checked "Um novo dia para crescer"; with 5 checked "Dia completo! Você ficou 1% melhor hoje.".
-- [ ] AC6: Given no habit scheduled today, then the progress card is not shown.
-- [ ] AC7 (engine, table-tested): with shield 2, the sequences done·done·miss → streak 2, at risk, 1 miss left; done·done·miss·miss → streak 0, not at risk; done·miss·done → streak 2, not at risk.
-- [ ] AC8 (engine): a streak of 21 tolerates 2 consecutive misses and resets on the 3rd; a streak of 66 tolerates 3 and resets on the 4th; boundaries 20/21 and 65/66 are tested.
-- [ ] AC9 (engine): non-scheduled days, days before the start date, check-ins on non-scheduled dates and check-ins dated after today do not affect the streak.
-- [ ] AC10 (engine): today without a check-in is never a miss; today with a check-in adds 1 to the streak.
-- [ ] AC11 (engine): best streak is the highest streak reached in the history and is never lower than the current streak, including after a reset.
-- [ ] AC12 (engine): changing a habit's schedule recomputes the streak over the whole history with the new schedule.
-- [ ] AC13 (engine): editing is allowed for today and the previous 7 days (today − 1 … today − 7) on scheduled dates on or after the start date, and refused for older, future, pre-start or non-scheduled dates.
-- [ ] AC14: Given a habit at risk with 1 miss left, then its card shows "Sequência em risco: faça hoje para não perder seus N dias."; with more misses left, the "proteger" variant; after checking in today, the notice disappears.
-- [ ] AC15: The streak label shows "Comece hoje sua sequência" for 0, "1 dia seguido" for 1 and "N dias seguidos" otherwise, with the flame only when the streak is above 0.
-- [ ] AC16: The check circle has a 48×48 dp target, the labels "Marcar como feito: <nome>" / "Desmarcar: <nome>", and announces its checked state.
-- [ ] AC17: Check-ins are stored with UUIDv7 ids, `created_at` / `updated_at` / `deleted_at`, the LocalDate and `completed_at`; one live check-in per (habit, date); the schema version is bumped with a migration and a migration test.
-- [ ] AC18: Given 3 habits scheduled today and 2 checked, when the user checks the third, then the day-complete celebration plays once; opening Today on an already complete day does not play it; with reduce motion on, no animation runs.
-- [ ] AC19: Given an archived habit with streak 5 whose scheduled days pass while archived until the shield is exhausted, when it is restored, then its streak is 0 and its best streak is still 5.
-- [ ] AC20: All new strings exist in pt-BR and en-US, with correct plural forms.
+- [x] AC1: Given a habit scheduled today without a check-in, when the user taps its circle, then the circle shows done, a check-in exists for (habit, today), and the progress ring and the streak label update at once.
+- [x] AC2: Given a habit checked today, when the user taps its circle again, then it shows not done, the check-in is soft-deleted, and ring and streak return to their previous values; tapping again restores it without creating a duplicate live check-in.
+- [x] AC3: Habits under "Outros dias" and "Arquivados" have no check-in toggle.
+- [x] AC4: Given the app open at 23:59 with a habit checked, when the clock moves past midnight, then the habit shows not done for the new day and yesterday's check-in is kept.
+- [x] AC5: Given 5 habits scheduled today and 2 checked, then the ring shows "2/5", the headline "Você está quase lá" and "Faltam 3 hábitos para completar o dia."; with 0 checked "Um novo dia para crescer"; with 5 checked "Dia completo! Você ficou 1% melhor hoje.".
+- [x] AC6: Given no habit scheduled today, then the progress card is not shown.
+- [x] AC7 (engine, table-tested): with shield 2, the sequences done·done·miss → streak 2, at risk, 1 miss left; done·done·miss·miss → streak 0, not at risk; done·miss·done → streak 2, not at risk.
+- [x] AC8 (engine): a streak of 21 tolerates 2 consecutive misses and resets on the 3rd; a streak of 66 tolerates 3 and resets on the 4th; boundaries 20/21 and 65/66 are tested.
+- [x] AC9 (engine): non-scheduled days, days before the start date, check-ins on non-scheduled dates and check-ins dated after today do not affect the streak.
+- [x] AC10 (engine): today without a check-in is never a miss; today with a check-in adds 1 to the streak.
+- [x] AC11 (engine): best streak is the highest streak reached in the history and is never lower than the current streak, including after a reset.
+- [x] AC12 (engine): changing a habit's schedule recomputes the streak over the whole history with the new schedule.
+- [x] AC13 (engine): editing is allowed for today and the previous 7 days (today − 1 … today − 7) on scheduled dates on or after the start date, and refused for older, future, pre-start or non-scheduled dates.
+- [x] AC14: Given a habit at risk with 1 miss left, then its card shows "Sequência em risco: faça hoje para não perder seus N dias."; with more misses left, the "proteger" variant; after checking in today, the notice disappears.
+- [x] AC15: The streak label shows "Comece hoje sua sequência" for 0, "1 dia seguido" for 1 and "N dias seguidos" otherwise, with the flame only when the streak is above 0.
+- [x] AC16: The check circle has a 48×48 dp target, the labels "Marcar como feito: <nome>" / "Desmarcar: <nome>", and announces its checked state.
+- [x] AC17: Check-ins are stored with UUIDv7 ids, `created_at` / `updated_at` / `deleted_at`, the LocalDate and `completed_at`; one live check-in per (habit, date); the schema version is bumped with a migration and a migration test.
+- [x] AC18: Given 3 habits scheduled today and 2 checked, when the user checks the third, then the day-complete celebration plays once; opening Today on an already complete day does not play it; with reduce motion on, no animation runs.
+- [x] AC19: Given an archived habit with streak 5 whose scheduled days pass while archived until the shield is exhausted, when it is restored, then its streak is 0 and its best streak is still 5.
+- [x] AC20: All new strings exist in pt-BR and en-US, with correct plural forms.
 
 ## Open questions
 
@@ -174,3 +174,4 @@ None. Resolved on 2026-10-18:
 
 - 2026-10-18: created; open questions OQ1–OQ6 resolved with the product owner; approved.
 - 2026-10-18 (plan review): AC13 reworded to match *Editable days* (7 calendar days, scheduled dates only); singular "seu 1 dia" added to both at-risk messages.
+- 2026-10-27: verified (`/verify 002`): quality gate green, AC1–AC20 proven by tests, emulator check (T28) confirmed by the product owner. Status: Done.

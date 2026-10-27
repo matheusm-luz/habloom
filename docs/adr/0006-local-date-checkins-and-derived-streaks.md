@@ -30,3 +30,4 @@
 - Positive: correct across time zones; past edits and imports "just work"; the core logic is pure and table-testable.
 - Negative: computation cost grows with history. That is fine for years of daily data on device; revisit with a cache if needed.
 - Open question for spec 002: whether the shield size is chosen by the streak value **before** the miss run (proposed) or recomputed during it.
+  - **Resolved by spec 002:** misses never change the streak value, so both readings give the same shield. The engine (`StreakCalculator`) walks the scheduled days **forward** from the start date, which gives the same streak as walking backwards and also yields the best streak in the same pass. No change to the decision.
