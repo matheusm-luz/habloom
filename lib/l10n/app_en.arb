@@ -50,5 +50,19 @@
   "habitDiscardConfirm": "Discard",
   "habitArchivedSnackbar": "Habit archived",
   "commonUndo": "Undo",
-  "habitIconLabel": "{icon, select, walk{Walking} water{Water} workout{Workout} cycling{Cycling} food{Nutrition} health{Health} meditation{Meditation} mind{Mind} sleep{Sleep} wakeUp{Wake up early} journal{Journal} medication{Medication} reading{Reading} study{Study} languages{Languages} coding{Coding} music{Music} art{Art} savings{Savings} finances{Finances} cleaning{Cleaning} plants{Plants} home{Home} wellbeing{Well-being} other{Icon}}"
+  "habitIconLabel": "{icon, select, walk{Walking} water{Water} workout{Workout} cycling{Cycling} food{Nutrition} health{Health} meditation{Meditation} mind{Mind} sleep{Sleep} wakeUp{Wake up early} journal{Journal} medication{Medication} reading{Reading} study{Study} languages{Languages} coding{Coding} music{Music} art{Art} savings{Savings} finances{Finances} cleaning{Cleaning} plants{Plants} home{Home} wellbeing{Well-being} other{Icon}}",
+  "todayCheckHint": "Tap the circle to check off",
+  "todayProgressValue": "{done}/{total}",
+  "todayProgressSemantics": "{total, plural, =1{Today's progress: {done} of 1 habit done} other{Today's progress: {done} of {total} habits done}}",
+  "todayProgressHeadlineNotStarted": "A new day to grow",
+  "todayProgressHeadlineInProgress": "You're almost there",
+  "todayProgressHeadlineComplete": "Day complete! You got 1% better today.",
+  "todayProgressRemaining": "{count, plural, =1{1 habit left to complete the day.} other{{count} habits left to complete the day.}}",
+  "todayProgressCompleteBody": "Every complete day makes your garden grow.",
+  "habitCheckInMark": "Mark as done: {name}",
+  "habitCheckInUnmark": "Unmark: {name}",
+  "habitStreakNone": "Start your streak today",
+  "habitStreakDays": "{count, plural, =1{1 day in a row} other{{count} days in a row}}",
+  "habitAtRiskLastChance": "{count, plural, =1{Streak at risk: do it today to keep your 1-day streak.} other{Streak at risk: do it today to keep your {count}-day streak.}}",
+  "habitAtRiskProtect": "{count, plural, =1{Streak at risk: you missed the last day. Do it today to protect your 1-day streak.} other{Streak at risk: you missed the last day. Do it today to protect your {count}-day streak.}}"
 }

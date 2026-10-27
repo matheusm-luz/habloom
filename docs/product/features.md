@@ -7,7 +7,7 @@ Product-level description of the MVP features. Each one becomes one or more spec
 - A habit has: name, icon (stroke icon from a curated set), frequency, optional reminder time, optional color accent.
 - Frequency: **daily** or **specific weekdays** (e.g. Mon/Wed/Fri).
 - On the Today screen the user marks a habit as done for today (toggle; can undo the same day).
-- Past days can be edited from the habit detail or Agenda (decision: allowed for the last 7 days; confirm in spec 002).
+- Past days can be edited from the habit detail or Agenda: today plus the previous 7 days, scheduled days only (decided in spec 002).
 - Habits can be archived (hidden, history kept) and deleted (soft delete).
 
 ## F2. Streak

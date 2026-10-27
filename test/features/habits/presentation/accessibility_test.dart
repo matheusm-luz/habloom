@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/core/db/app_database.dart';
+import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/widgets/flame_icon.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_icon_visuals.dart';
+import 'package:habloom/features/habits/presentation/widgets/check_toggle.dart';
+import 'package:habloom/features/habits/presentation/widgets/habit_card.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 
+import '../../../helpers/check_in_fixtures.dart';
 import '../../../helpers/habit_fixtures.dart';
 import '../../../helpers/pump_app.dart';
+import '../../../helpers/scrolling.dart';
 import '../../../helpers/test_database.dart';
 
 void main() {
@@ -58,13 +64,129 @@ void main() {
     );
     await seed(tester, 'Violão', archived: true);
     await pumpHabloomApp(tester, database: db);
-    await tester.tap(find.text('Outros dias (1)'));
-    await tester.tap(find.text('Arquivados (1)'));
-    await tester.pumpAndSettle();
+    // The progress card pushes the sections below the fold.
+    await revealAndTap(tester, find.text('Outros dias (1)'));
+    await revealAndTap(tester, find.text('Arquivados (1)'));
 
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     semantics.dispose();
+  });
+
+  group('check-ins on Today', () {
+    final thursday = LocalDate(2026, 10, 15);
+
+    /// "Ler" checked today, "Correr" unchecked and at risk (done on the two
+    /// days before yesterday), "Meditar" unchecked with no streak.
+    Future<void> seedBoard(WidgetTester tester) => tester.runAsync(() async {
+      final ler = await seedHabit(db, name: 'Ler');
+      final correr = await seedHabit(db, name: 'Correr');
+      await seedHabit(db, name: 'Meditar');
+      await seedCheckIns(db, ler, [thursday]);
+      await seedCheckIns(db, correr, [
+        thursday.minusDays(3),
+        thursday.minusDays(2),
+      ]);
+    });
+
+    Finder toggleOf(String name) => find.descendant(
+      of: find.ancestor(of: find.text(name), matching: find.byType(HabitCard)),
+      matching: find.byType(CheckToggle),
+    );
+
+    testWidgets('meets the tap target, label and contrast guidelines', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await seedBoard(tester);
+      await pumpHabloomApp(tester, database: db);
+      expect(
+        find.textContaining('Sequência em risco', skipOffstage: false),
+        findsOneWidget,
+      );
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+      await reveal(tester, find.text('Meditar'));
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      semantics.dispose();
+    });
+
+    testWidgets('the toggle announces its state before and after a tap', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await seedBoard(tester);
+      await pumpHabloomApp(tester, database: db);
+
+      expect(
+        tester.getSemantics(toggleOf('Ler')),
+        matchesSemantics(
+          label: 'Desmarcar: Ler',
+          isButton: true,
+          hasCheckedState: true,
+          isChecked: true,
+          hasTapAction: true,
+        ),
+      );
+      expect(
+        tester.getSemantics(toggleOf('Correr')),
+        matchesSemantics(
+          label: 'Marcar como feito: Correr',
+          isButton: true,
+          hasCheckedState: true,
+          hasTapAction: true,
+        ),
+      );
+
+      await reveal(tester, toggleOf('Correr'));
+      await tester.tap(toggleOf('Correr'));
+      await settle(tester);
+      expect(
+        tester.getSemantics(toggleOf('Correr')),
+        matchesSemantics(
+          label: 'Desmarcar: Correr',
+          isButton: true,
+          hasCheckedState: true,
+          isChecked: true,
+          hasTapAction: true,
+        ),
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('the progress card is announced', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await seedBoard(tester);
+      await pumpHabloomApp(tester, database: db);
+      expect(
+        find.bySemanticsLabel('Progresso do dia: 1 de 3 hábitos feitos'),
+        findsOneWidget,
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('the flame is not in the semantics tree', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await seedBoard(tester);
+      await pumpHabloomApp(tester, database: db);
+      final flames = find.byType(FlameIcon);
+      expect(flames, findsWidgets);
+      expect(
+        find.descendant(of: flames, matching: find.byType(ExcludeSemantics)),
+        findsNWidgets(flames.evaluate().length),
+      );
+      // "Ler" (1 day) reads its name and streak, nothing for the flame.
+      expect(
+        tester.getSemantics(find.text('Ler')).getSemanticsData().label,
+        'Ler\n1 dia seguido',
+      );
+      semantics.dispose();
+    });
   });
 
   testWidgets('the empty Today meets the guidelines', (tester) async {

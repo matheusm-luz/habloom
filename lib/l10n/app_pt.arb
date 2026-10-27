@@ -263,5 +263,117 @@
         "description": "The HabitIcon key, e.g. walk."
       }
     }
+  },
+  "todayCheckHint": "Toque no círculo para marcar",
+  "@todayCheckHint": {
+    "description": "Hint next to the \"Seus hábitos\" title on Today."
+  },
+  "todayProgressValue": "{done}/{total}",
+  "@todayProgressValue": {
+    "description": "Number in the center of the daily progress ring.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Habits checked today."
+      },
+      "total": {
+        "type": "int",
+        "description": "Habits scheduled today."
+      }
+    }
+  },
+  "todayProgressSemantics": "{total, plural, =1{Progresso do dia: {done} de 1 hábito feito} other{Progresso do dia: {done} de {total} hábitos feitos}}",
+  "@todayProgressSemantics": {
+    "description": "Screen reader label of the daily progress card. Plural on total; uses =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Habits checked today."
+      },
+      "total": {
+        "type": "int",
+        "description": "Habits scheduled today."
+      }
+    }
+  },
+  "todayProgressHeadlineNotStarted": "Um novo dia para crescer",
+  "@todayProgressHeadlineNotStarted": {
+    "description": "Daily progress card headline when no habit is checked yet."
+  },
+  "todayProgressHeadlineInProgress": "Você está quase lá",
+  "@todayProgressHeadlineInProgress": {
+    "description": "Daily progress card headline when some habits are checked."
+  },
+  "todayProgressHeadlineComplete": "Dia completo! Você ficou 1% melhor hoje.",
+  "@todayProgressHeadlineComplete": {
+    "description": "Daily progress card headline when every habit is checked."
+  },
+  "todayProgressRemaining": "{count, plural, =1{Falta 1 hábito para completar o dia.} other{Faltam {count} hábitos para completar o dia.}}",
+  "@todayProgressRemaining": {
+    "description": "Daily progress card subline while the day is not complete. Uses =1, never one.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Habits still to check today (1 or more)."
+      }
+    }
+  },
+  "todayProgressCompleteBody": "Cada dia completo faz seu jardim crescer.",
+  "@todayProgressCompleteBody": {
+    "description": "Daily progress card subline when the day is complete."
+  },
+  "habitCheckInMark": "Marcar como feito: {name}",
+  "@habitCheckInMark": {
+    "description": "Screen reader label of an unchecked check circle.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "The habit name."
+      }
+    }
+  },
+  "habitCheckInUnmark": "Desmarcar: {name}",
+  "@habitCheckInUnmark": {
+    "description": "Screen reader label of a checked check circle.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "The habit name."
+      }
+    }
+  },
+  "habitStreakNone": "Comece hoje sua sequência",
+  "@habitStreakNone": {
+    "description": "Streak label on a habit card when the streak is 0."
+  },
+  "habitStreakDays": "{count, plural, =1{1 dia seguido} other{{count} dias seguidos}}",
+  "@habitStreakDays": {
+    "description": "Streak label on a habit card, next to the flame. Uses =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "The current streak (1 or more)."
+      }
+    }
+  },
+  "habitAtRiskLastChance": "{count, plural, =1{Sequência em risco: faça hoje para não perder seu 1 dia.} other{Sequência em risco: faça hoje para não perder seus {count} dias.}}",
+  "@habitAtRiskLastChance": {
+    "description": "At-risk notice on a habit card when one more miss resets the streak. Uses =1, never one.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "The current streak."
+      }
+    }
+  },
+  "habitAtRiskProtect": "{count, plural, =1{Sequência em risco: você perdeu o último dia. Faça hoje para proteger seu 1 dia.} other{Sequência em risco: você perdeu o último dia. Faça hoje para proteger seus {count} dias.}}",
+  "@habitAtRiskProtect": {
+    "description": "At-risk notice on a habit card when more than one miss is still tolerated. Uses =1, never one.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "The current streak."
+      }
+    }
   }
 }

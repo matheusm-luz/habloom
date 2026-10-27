@@ -1,9 +1,13 @@
 import 'package:habloom/core/time/clock_provider.dart';
 import 'package:habloom/core/time/clock_ticker.dart';
 import 'package:habloom/core/time/today_provider.dart';
+// Today shows check-ins; reading another feature's `application/` is allowed
+// (AGENTS.md rule 4).
+import 'package:habloom/features/checkins/application/check_ins_providers.dart';
 import 'package:habloom/features/habits/application/habit_repository_provider.dart';
 import 'package:habloom/features/habits/domain/day_part.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
+import 'package:habloom/features/habits/domain/today_board.dart';
 import 'package:habloom/features/habits/domain/today_sections.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -21,6 +25,17 @@ Future<TodaySections> todaySections(Ref ref) async {
   final habits = await ref.watch(habitsProvider.future);
   final today = await ref.watch(todayProvider.future);
   return TodaySections.from(habits, today);
+}
+
+/// Today's sections with each scheduled habit's check-in state and streak,
+/// and the day's progress. Re-evaluated when habits, check-ins or the date
+/// change; while it refreshes, the previous value stays available.
+@riverpod
+Future<TodayBoard> todayBoard(Ref ref) async {
+  final sections = await ref.watch(todaySectionsProvider.future);
+  final completed = await ref.watch(completedDatesProvider.future);
+  final today = await ref.watch(todayProvider.future);
+  return TodayBoard.from(sections, completed, today);
 }
 
 /// The part of the day for the greeting, re-emitted at each boundary

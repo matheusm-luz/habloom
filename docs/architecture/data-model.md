@@ -39,13 +39,18 @@ Schedule changes: for MVP the current schedule applies to all history. If histor
 
 ### `check_ins`
 
+Added in schema v3 (spec 002). Besides the convention columns:
+
 | Column | Type | Notes |
 |---|---|---|
-| `habit_id` | TEXT FK → habits.id | |
-| `date` | TEXT | LocalDate `yyyy-MM-dd` |
-| `completed_at` | INTEGER | UTC instant of the tap |
+| `habit_id` | TEXT FK → habits.id | `REFERENCES habits (id)`; habits are never hard-deleted, so the FK never blocks |
+| `date` | TEXT | LocalDate `yyyy-MM-dd` the habit was done on |
+| `completed_at` | INTEGER | UTC millis of the latest tap; audit only |
 
-Unique index on (`habit_id`, `date`) among non-deleted rows. Un-checking soft-deletes the row; checking again restores or re-creates it.
+- Partial unique index `check_ins_live_habit_date ON check_ins (habit_id, date) WHERE deleted_at IS NULL`: at most one live row per (habit, date), while soft-deleted rows may pile up next to it. Its `habit_id` prefix also serves per-habit queries.
+- Foreign keys are enforced: `PRAGMA foreign_keys = ON` runs in `MigrationStrategy.beforeOpen` (SQLite leaves it off by default).
+- **Toggle rule** (`DriftCheckInRepository.toggle`, one transaction): if a live row exists, un-checking soft-deletes it (`deleted_at` and `updated_at` set). Otherwise checking **restores the most recently soft-deleted row** for (habit, date) (`deleted_at = NULL`, new `completed_at` and `updated_at`), and inserts a new row only when there is none. A check → uncheck → check cycle reuses one row.
+- Editable dates: today and the 7 days before, on scheduled days of the habit (`CheckInWindow`, enforced by `CheckInActions`).
 
 ### `app_settings`
 
@@ -56,7 +61,8 @@ Key/value table (`key` TEXT PK, `value` TEXT JSON): onboarding done, first weekd
 | Value | Computed from | Where |
 |---|---|---|
 | Streak, best streak, shield level, at-risk | habit schedule + check-ins + today | `features/streaks/domain/streak_calculator.dart` |
-| Daily progress, garden level | scheduled habits + check-ins for a date | `features/agenda/domain/` |
+| Daily progress | habits scheduled today + today's check-ins | `features/habits/domain/daily_progress.dart` (Today owns it for now; spec 004 may move it to `agenda/`) |
+| Garden level | scheduled habits + check-ins for a date | `features/agenda/domain/` |
 | Completion rates, weekly series, 6-week grid, insights | habits + check-ins over a range | `features/metrics/domain/` |
 
 ## Export format (JSON)

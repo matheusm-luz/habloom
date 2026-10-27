@@ -20,6 +20,11 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     required this.surfaceMuted,
     required this.logoPetal,
     required this.logoCenter,
+    required this.onPrimary,
+    required this.ringTrack,
+    required this.flameText,
+    required this.alertText,
+    required this.checkOutline,
   });
 
   static const light = HabloomColors(
@@ -37,6 +42,11 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     surfaceMuted: AppColors.surfaceMuted,
     logoPetal: AppColors.logoPetal,
     logoCenter: AppColors.logoCenter,
+    onPrimary: AppColors.onPrimary,
+    ringTrack: AppColors.ringTrack,
+    flameText: AppColors.flameText,
+    alertText: AppColors.alertText,
+    checkOutline: AppColors.checkOutline,
   );
 
   final Color background;
@@ -53,6 +63,11 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
   final Color surfaceMuted;
   final Color logoPetal;
   final Color logoCenter;
+  final Color onPrimary;
+  final Color ringTrack;
+  final Color flameText;
+  final Color alertText;
+  final Color checkOutline;
 
   @override
   HabloomColors copyWith({
@@ -70,6 +85,11 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     Color? surfaceMuted,
     Color? logoPetal,
     Color? logoCenter,
+    Color? onPrimary,
+    Color? ringTrack,
+    Color? flameText,
+    Color? alertText,
+    Color? checkOutline,
   }) => HabloomColors(
     background: background ?? this.background,
     textPrimary: textPrimary ?? this.textPrimary,
@@ -85,6 +105,11 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     surfaceMuted: surfaceMuted ?? this.surfaceMuted,
     logoPetal: logoPetal ?? this.logoPetal,
     logoCenter: logoCenter ?? this.logoCenter,
+    onPrimary: onPrimary ?? this.onPrimary,
+    ringTrack: ringTrack ?? this.ringTrack,
+    flameText: flameText ?? this.flameText,
+    alertText: alertText ?? this.alertText,
+    checkOutline: checkOutline ?? this.checkOutline,
   );
 
   @override
@@ -105,6 +130,11 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
       surfaceMuted: Color.lerp(surfaceMuted, other.surfaceMuted, t)!,
       logoPetal: Color.lerp(logoPetal, other.logoPetal, t)!,
       logoCenter: Color.lerp(logoCenter, other.logoCenter, t)!,
+      onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
+      ringTrack: Color.lerp(ringTrack, other.ringTrack, t)!,
+      flameText: Color.lerp(flameText, other.flameText, t)!,
+      alertText: Color.lerp(alertText, other.alertText, t)!,
+      checkOutline: Color.lerp(checkOutline, other.checkOutline, t)!,
     );
   }
 
@@ -124,10 +154,15 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
       other.outlineStrong == outlineStrong &&
       other.surfaceMuted == surfaceMuted &&
       other.logoPetal == logoPetal &&
-      other.logoCenter == logoCenter;
+      other.logoCenter == logoCenter &&
+      other.onPrimary == onPrimary &&
+      other.ringTrack == ringTrack &&
+      other.flameText == flameText &&
+      other.alertText == alertText &&
+      other.checkOutline == checkOutline;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     background,
     textPrimary,
     textSecondary,
@@ -142,7 +177,12 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     surfaceMuted,
     logoPetal,
     logoCenter,
-  );
+    onPrimary,
+    ringTrack,
+    flameText,
+    alertText,
+    checkOutline,
+  ]);
 }
 
 extension HabloomColorsContext on BuildContext {
