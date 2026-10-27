@@ -99,6 +99,55 @@ final class TodaySectionsProvider
 
 String _$todaySectionsHash() => r'3f71b84c605d443ba663c83971e4ec6af65fec3c';
 
+/// Today's sections with each scheduled habit's check-in state and streak,
+/// and the day's progress. Re-evaluated when habits, check-ins or the date
+/// change; while it refreshes, the previous value stays available.
+
+@ProviderFor(todayBoard)
+final todayBoardProvider = TodayBoardProvider._();
+
+/// Today's sections with each scheduled habit's check-in state and streak,
+/// and the day's progress. Re-evaluated when habits, check-ins or the date
+/// change; while it refreshes, the previous value stays available.
+
+final class TodayBoardProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<TodayBoard>,
+          TodayBoard,
+          FutureOr<TodayBoard>
+        >
+    with $FutureModifier<TodayBoard>, $FutureProvider<TodayBoard> {
+  /// Today's sections with each scheduled habit's check-in state and streak,
+  /// and the day's progress. Re-evaluated when habits, check-ins or the date
+  /// change; while it refreshes, the previous value stays available.
+  TodayBoardProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'todayBoardProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$todayBoardHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<TodayBoard> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<TodayBoard> create(Ref ref) {
+    return todayBoard(ref);
+  }
+}
+
+String _$todayBoardHash() => r'dce1cf14e2d5e8c673a130430634904fd8eabdc1';
+
 /// The part of the day for the greeting, re-emitted at each boundary
 /// (05:00, 12:00, 18:00, 00:00).
 
