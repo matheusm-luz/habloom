@@ -1,6 +1,6 @@
 # 003. Habit detail
 
-- **Status:** Approved
+- **Status:** Done
 - **Roadmap:** Phase 1, row 003 ([roadmap](../../product/roadmap.md)); features [F1. Daily habits](../../product/features.md#f1-daily-habits) (past-day editing), [F2. Streak](../../product/features.md#f2-streak), [F3. Shield rule](../../product/features.md#f3-shield-rule), [F4. Metrics](../../product/features.md#f4-metrics) (per-habit part)
 - **Related ADRs:** [0004](../../adr/0004-feature-first-architecture.md), [0006](../../adr/0006-local-date-checkins-and-derived-streaks.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -135,21 +135,21 @@ All touch targets ≥ 48×48 dp; stroke icons only (flame is the existing filled
 
 ## Acceptance criteria
 
-- [ ] AC1: Given a habit in "Seus hábitos", when the user taps the card (not the circle), then its detail opens; tapping the circle still toggles today's check-in without opening it.
-- [ ] AC2: Given the detail, when the user taps "Editar", changes the name and saves, then the detail shows the new name; archiving or deleting from there returns to Today.
-- [ ] AC3: Given a habit with streak 35 and best 41, then the streak card shows "35 dias" and "seguidos · recorde: 41 dias"; with streak 1 and best 1, "1 dia" and "… recorde: 1 dia"; with streak 0 and best 5, "Comece hoje sua sequência" and "Recorde: 5 dias" with no flame; with streak 0 and best 0, no record line.
-- [ ] AC4: Given streaks 1, 20, 21, 65 and 66, then the shield card shows the matching level, tolerated misses (1/1/2/2/3) and reset miss (2/2/3/3/4), with the matching tile highlighted; given streak 0, "Escudo inativo" and no tile highlighted.
-- [ ] AC5: Given a habit at risk, then the detail shows the same at-risk notice as its Today card; after checking in today, it disappears.
-- [ ] AC6 (domain, table-tested): completion rate counts scheduled days from the start date through yesterday plus today only when checked; ignores non-scheduled and future check-ins; shows "—" when no day is counted; rounds to a whole percent.
-- [ ] AC7 (domain): times done counts live check-ins on scheduled days up to today; days since start is inclusive (1 on the start date).
-- [ ] AC8 (domain): the 6-week grid has 42 dates, Monday-first rows, the last row containing today, and each cell in the right state (done, missed, pending, not scheduled), with today unchecked as pending, never missed.
-- [ ] AC9 (domain): the weekly chart has 8 Monday-start weeks ending with the current week, each with the count of done scheduled days, "complete" flags as defined, and weeks before the start date marked empty.
-- [ ] AC10: Given a scheduled date within the last 7 days without a check-in, when the user marks it from the detail, then a check-in exists for that date and the streak, stats, grid and chart update at once; unmarking soft-deletes it; Today reflects the change.
-- [ ] AC11: Dates outside the window (older than 7 days, future, before the start date, not scheduled) cannot be changed from the detail.
-- [ ] AC12: Given the app open on the detail at 23:59, when the clock passes midnight, then today's cell, the editable window and the streak follow the new date.
-- [ ] AC13: Every grid cell and chart bar has an accessible label with date and state/value; editable cells are buttons with targets 48 dp tall spanning the full column width (48×48 dp or more on screens 412 dp or wider); the back button is labelled "Voltar".
-- [ ] AC14: Given an archived habit's detail, then "Arquivado" is shown and no date can be changed.
-- [ ] AC15: All new strings exist in pt-BR and en-US with correct plural forms; no emoji; no raw colors in widgets.
+- [x] AC1: Given a habit in "Seus hábitos", when the user taps the card (not the circle), then its detail opens; tapping the circle still toggles today's check-in without opening it.
+- [x] AC2: Given the detail, when the user taps "Editar", changes the name and saves, then the detail shows the new name; archiving or deleting from there returns to Today.
+- [x] AC3: Given a habit with streak 35 and best 41, then the streak card shows "35 dias" and "seguidos · recorde: 41 dias"; with streak 1 and best 1, "1 dia" and "… recorde: 1 dia"; with streak 0 and best 5, "Comece hoje sua sequência" and "Recorde: 5 dias" with no flame; with streak 0 and best 0, no record line.
+- [x] AC4: Given streaks 1, 20, 21, 65 and 66, then the shield card shows the matching level, tolerated misses (1/1/2/2/3) and reset miss (2/2/3/3/4), with the matching tile highlighted; given streak 0, "Escudo inativo" and no tile highlighted.
+- [x] AC5: Given a habit at risk, then the detail shows the same at-risk notice as its Today card; after checking in today, it disappears.
+- [x] AC6 (domain, table-tested): completion rate counts scheduled days from the start date through yesterday plus today only when checked; ignores non-scheduled and future check-ins; shows "—" when no day is counted; rounds to a whole percent.
+- [x] AC7 (domain): times done counts live check-ins on scheduled days up to today; days since start is inclusive (1 on the start date).
+- [x] AC8 (domain): the 6-week grid has 42 dates, Monday-first rows, the last row containing today, and each cell in the right state (done, missed, pending, not scheduled), with today unchecked as pending, never missed.
+- [x] AC9 (domain): the weekly chart has 8 Monday-start weeks ending with the current week, each with the count of done scheduled days, "complete" flags as defined, and weeks before the start date marked empty.
+- [x] AC10: Given a scheduled date within the last 7 days without a check-in, when the user marks it from the detail, then a check-in exists for that date and the streak, stats, grid and chart update at once; unmarking soft-deletes it; Today reflects the change.
+- [x] AC11: Dates outside the window (older than 7 days, future, before the start date, not scheduled) cannot be changed from the detail.
+- [x] AC12: Given the app open on the detail at 23:59, when the clock passes midnight, then today's cell, the editable window and the streak follow the new date.
+- [x] AC13: Every grid cell and chart bar has an accessible label with date and state/value; editable cells are buttons with targets 48 dp tall spanning the full column width (48×48 dp or more on screens 412 dp or wider); the back button is labelled "Voltar".
+- [x] AC14: Given an archived habit's detail, then "Arquivado" is shown and no date can be changed.
+- [x] AC15: All new strings exist in pt-BR and en-US with correct plural forms; no emoji; no raw colors in widgets.
 
 ## Open questions
 
@@ -164,3 +164,5 @@ None. Resolved on 2026-10-27:
 
 - 2026-10-27: created; open questions OQ1–OQ4 resolved with the product owner; approved.
 - 2026-10-27: changes from the plan review: today pending keeps the current week's bar from being highlighted; the week label is "MM/dd" in en-US; a screen-reader label for weeks before the start date; grid cell targets are 48 dp tall and span the full column width, because 7 × 48 dp does not fit on 360 dp screens (UX item 7 and AC13 reworded).
+- 2026-10-27: `/verify 003`: quality gate green (622 tests), AC1–AC15 proven by automated tests. Status stays In progress until the emulator check (tasks T24) is confirmed.
+- 2026-10-28: emulator check (T24) confirmed by the product owner on a device. Status: Done.

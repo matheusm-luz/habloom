@@ -50,7 +50,7 @@ Added in schema v3 (spec 002). Besides the convention columns:
 - Partial unique index `check_ins_live_habit_date ON check_ins (habit_id, date) WHERE deleted_at IS NULL`: at most one live row per (habit, date), while soft-deleted rows may pile up next to it. Its `habit_id` prefix also serves per-habit queries.
 - Foreign keys are enforced: `PRAGMA foreign_keys = ON` runs in `MigrationStrategy.beforeOpen` (SQLite leaves it off by default).
 - **Toggle rule** (`DriftCheckInRepository.toggle`, one transaction): if a live row exists, un-checking soft-deletes it (`deleted_at` and `updated_at` set). Otherwise checking **restores the most recently soft-deleted row** for (habit, date) (`deleted_at = NULL`, new `completed_at` and `updated_at`), and inserts a new row only when there is none. A check → uncheck → check cycle reuses one row.
-- Editable dates: today and the 7 days before, on scheduled days of the habit (`CheckInWindow`, enforced by `CheckInActions`).
+- Editable dates: today and the 7 days before, on scheduled days of the habit, and only while the habit is not archived (`CheckInWindow.canEdit` / `editableDates`, enforced by `CheckInActions`).
 
 ### `app_settings`
 
@@ -63,7 +63,11 @@ Key/value table (`key` TEXT PK, `value` TEXT JSON): onboarding done, first weekd
 | Streak, best streak, shield level, at-risk | habit schedule + check-ins + today | `features/streaks/domain/streak_calculator.dart` |
 | Daily progress | habits scheduled today + today's check-ins | `features/habits/domain/daily_progress.dart` (Today owns it for now; spec 004 may move it to `agenda/`) |
 | Garden level | scheduled habits + check-ins for a date | `features/agenda/domain/` |
-| Completion rates, weekly series, 6-week grid, insights | habits + check-ins over a range | `features/metrics/domain/` |
+| Per-habit completion rate, times done, days since start | habit schedule + start date + check-ins + today | `features/metrics/domain/habit_stats.dart` |
+| 6-week grid (done / missed / pending / not scheduled) | habit schedule + start date + check-ins + today | `features/metrics/domain/recent_weeks_grid.dart` |
+| Done days per week (8 weeks) | habit schedule + start date + check-ins + today | `features/metrics/domain/weekly_done_series.dart` |
+| Habit detail aggregate | all of the above for one habit | `features/habits/domain/habit_detail.dart` |
+| Cross-habit rates, insights | habits + check-ins over a range | `features/metrics/domain/` (spec 005) |
 
 ## Export format (JSON)
 

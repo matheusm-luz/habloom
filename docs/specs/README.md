@@ -40,4 +40,4 @@ Templates: [_template/](_template/).
 | [000-project-setup](000-project-setup/spec.md) | Done |
 | [001-habits-and-today](001-habits-and-today/spec.md) | Done |
 | [002-checkins-streaks-shield](002-checkins-streaks-shield/spec.md) | Done |
-| [003-habit-detail](003-habit-detail/spec.md) | Approved |
+| [003-habit-detail](003-habit-detail/spec.md) | Done |

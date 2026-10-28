@@ -29,6 +29,8 @@ Light, warm and welcoming, built on a garden and growth metaphor. Stroke (outlin
 | `flameText` | `#9A430B` | Streak label "N dias seguidos" (6.60:1 on `surface`; `flameDeep` is 4.26:1, too low for small text) |
 | `alertText` | `#8A3D0A` | "Sequência em risco" text (6.89:1 on `alertBackground`) |
 | `checkOutline` | `#948A79` | Unchecked check circle border (3.40:1 on `surface`; the canvas's `#CFC6B5` is 1.69:1) |
+| `primaryText` | `#1F5C39` | Text in the highlighted shield level tile on Habit detail (6.75:1 on `primarySoft`; `primary` is 4.29:1) |
+| `barSoft` | `#9CC7AC` | Weekly chart bars of incomplete weeks (decorative: each value is printed and announced) |
 
 The canvas uses `#E3F0E6` for the progress card subline; it is 4.29:1 on `primary`, below 4.5:1, so the subline uses `onPrimary`.
 

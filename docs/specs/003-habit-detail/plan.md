@@ -93,7 +93,7 @@ Presentation state: only `_leaving` in `HabitDetailScreen`. There is no optimist
 
 ## l10n keys
 
-Each key has an `@key` description in `app_pt.arb`. Plurals use `=1` / `other`, never `one` (spec 002 note). Reused: `habitStreakNone`, `habitStreakDays`, `habitAtRiskLastChance`, `habitAtRiskProtect`, `habitArchivedSnackbar`, `scheduleEveryDay` / `weekdayShort` (via `scheduleSummary`), `weekdayLong`, `weekdayLetter`.
+Each key has an `@key` description in `app_pt.arb`. Plurals use `=1` / `other`, never `one` (spec 002 note). Keys whose count can be 0 (`habitDetailBarSemantics`, `habitDetailStatDoneLabel`) also have `=0`: gen-l10n turns `=1` into Intl's `one:` argument, and the pt CLDR `one` category also matches 0, so without `=0` a count of 0 would read "1 dia cumprido". Reused: `habitStreakNone`, `habitStreakDays`, `habitAtRiskLastChance`, `habitAtRiskProtect`, `habitArchivedSnackbar`, `scheduleEveryDay` / `weekdayShort` (via `scheduleSummary`), `weekdayLong`, `weekdayLetter`.
 
 | Key | pt-BR | en-US |
 |---|---|---|
@@ -172,3 +172,14 @@ Supporting tests:
 - **48×48 targets in a 7-column grid** (spec point 4). The plan's choice: each column is a full-width target with no gaps (the visual square sits inset inside it), and the column is 48 dp wide whenever the screen allows. A widget test at 360 dp checks for no overflow, and the AC13 test runs at 412 dp.
 - **The `habits/domain` → `metrics/domain` direction** limits spec 005. Mitigation: it is written down in this plan and in `overview.md`; spec 005 decides whether cross-habit metrics take per-habit inputs.
 - **Recompute cost** per emission: the streak walk plus 42 + 56 days per open detail. This is negligible next to Today's board.
+
+## Implementation notes
+
+Where the code differs from the tables above (2026-10-27):
+
+- `HabitIconTile`'s static `size` constant is now `defaultSize` (44), because the new optional `size` field takes the name; the icon is `size / 2`.
+- `HabitDetail` has no value equality: `TodayBoard` has none either, and list/set equality would need `package:collection` as a direct dependency.
+- The date helpers `longDate` (via `dateLong`) and `weekLabel` (via `habitDetailWeekDateFormat`) sit with the weekday helpers in `habits/presentation/habit_icon_visuals.dart`, shared by the grid and the chart.
+- The per-item widgets are public so tests can find them: `ShieldLevelTile`, `StatTile`, `RecentWeeksGridCell`, `WeeklyDoneBar`.
+- Leaving on a `null` emission only happens while the detail is the current route. When the habit is deleted from Edit, the stream can emit `null` while Edit is still on top; the detail then waits for Edit's `deleted` result instead of popping Edit by mistake.
+- Grid cells: the visual square is inset 3 dp inside each full-width, 48 dp tall target. The 8-week chart track is 96 dp for 7 days.
