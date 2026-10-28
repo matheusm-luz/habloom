@@ -10,7 +10,11 @@ void main() {
   // Thursday.
   final today = LocalDate(2026, 10, 15);
 
-  Habit habit(Schedule schedule, {LocalDate? startDate}) => Habit(
+  Habit habit(
+    Schedule schedule, {
+    LocalDate? startDate,
+    DateTime? archivedAt,
+  }) => Habit(
     id: 'h',
     name: 'Ler',
     icon: HabitIcon.defaultIcon,
@@ -19,10 +23,12 @@ void main() {
     sortOrder: 0,
     createdAt: instant,
     updatedAt: instant,
+    archivedAt: archivedAt,
   );
 
   final daily = habit(const DailySchedule());
   final monWedFri = habit(Schedule.fromWeekdays(const {1, 3, 5}));
+  final archived = habit(const DailySchedule(), archivedAt: instant);
   final startedYesterday = habit(
     const DailySchedule(),
     startDate: today.minusDays(1),
@@ -60,6 +66,8 @@ void main() {
       today.minusDays(8),
       false,
     ),
+    ('archived habit, today', archived, today, false),
+    ('archived habit, today - 1', archived, today.minusDays(1), false),
   ];
 
   for (final (description, h, date, expected) in cases) {
@@ -73,5 +81,35 @@ void main() {
 
   test('the window is 7 days', () {
     expect(CheckInWindow.days, 7);
+  });
+
+  group('editableDates', () {
+    Set<LocalDate> editable(Habit h) =>
+        CheckInWindow.editableDates(habit: h, today: today);
+
+    test('a daily habit: today - 7 … today', () {
+      expect(editable(daily), {
+        for (var i = 0; i <= 7; i++) today.minusDays(i),
+      });
+    });
+
+    test('Mon/Wed/Fri: only those weekdays in the window', () {
+      // Thu 2026-10-15: Fri 9, Mon 12, Wed 14.
+      expect(editable(monWedFri), {
+        LocalDate(2026, 10, 9),
+        LocalDate(2026, 10, 12),
+        LocalDate(2026, 10, 14),
+      });
+    });
+
+    test('a start date 3 days ago: 4 dates', () {
+      final h = habit(const DailySchedule(), startDate: today.minusDays(3));
+      expect(editable(h), hasLength(4));
+      expect(editable(h).contains(today.minusDays(4)), isFalse);
+    });
+
+    test('an archived habit: none', () {
+      expect(editable(archived), isEmpty);
+    });
   });
 }
