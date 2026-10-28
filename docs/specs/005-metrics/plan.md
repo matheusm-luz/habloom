@@ -203,3 +203,18 @@ Supporting tests:
 - **Chart label crowding.** 12 month labels at 360 dp leave about 26 dp each; "Fev" fits at `labelSmall`, and `FittedBox` scales down rather than overflowing. Covered by the 360 dp test.
 - **`habits/presentation` keeps growing** (three tabs). See spec point 1.
 - **Router change touches every branch.** Mitigation: the existing Today and Agenda router tests run in the same task as the router change.
+
+## Implementation notes
+
+Where the code differs from (or adds to) the plan above:
+
+- **`metricsCheckInsLabel`** uses `=0{check-ins} =1{check-in} other{check-ins}`, not only `=1` / `other`: gen-l10n maps `=1` to the CLDR `one` category, which in pt also matches 0, so "0 check-in" was shown. Same rule as the other plurals that can be 0.
+- **`metricsTrendChange`** works as one nested select + plural; no split was needed.
+- **`insightWeekdayPhrase(l10n, weekday)`** in `habit_icon_visuals.dart` maps the ISO weekday to `metricsInsightWeekday`, as `weekdayShortName` does. The insight card shows the body and the suggestion as two `Text`s (no string concatenation) inside one `MergeSemantics`.
+- **`ChartGeometry.pointXs(count, width)`** is public and shared by the painter and the label row, so each label is centred under its point (a `Stack` of `Positioned` labels as wide as the step between points, each in a `FittedBox`). `MetricsChartPainter` takes a `MetricsChartStyle` value (colors, label style, "100%" / "50%" strings), so `shouldRepaint` compares data and style. The "100%" / "50%" labels sit right-aligned above their guide lines.
+- **`MetricsLineChart`** wraps both the drawing and the labels row in the single `Semantics(label: summary, excludeSemantics: true)`, so the labels are not read twice.
+- **`MetricsHabitRowTile`** is `Semantics(container: true, button: true, onTap:, excludeSemantics: true)` around an `InkWell(excludeFromSemantics: true)`, like `GardenDayCell`: without `container`, a single row merged with the "Por hábito" header.
+- **`StatTile(semanticsLabel:)`** wraps the tile in `Semantics(container: true, excludeSemantics: true)`; `emphasized` sets the `Card` color to `primary` and a borderless `RoundedRectangleBorder(AppRadius.md)`.
+- **Selector segments** are `Semantics(role: tab, selected:, button: true)` around a transparent `Material` + `Ink` (`surface` fill and `outlineStrong` shadow when selected) + `InkWell`; the tab roles work, so the `inMutuallyExclusiveGroup` fallback was not needed.
+- **`MetricsPeriodController.select`** keeps the method form (passed as the selector's callback) with an `ignore: use_setters_to_change_properties`.
+- `core/widgets/placeholder_view.dart` and `placeholderComingSoon` are no longer used by any screen; they are left in place for a later clean-up.

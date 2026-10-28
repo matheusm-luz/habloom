@@ -1,6 +1,6 @@
 # 005. Metrics
 
-- **Status:** Approved
+- **Status:** Done
 - **Roadmap:** Phase 1, row 005 ([roadmap](../../product/roadmap.md)); feature [F4. Metrics](../../product/features.md#f4-metrics)
 - **Related ADRs:** [0004](../../adr/0004-feature-first-architecture.md), [0006](../../adr/0006-local-date-checkins-and-derived-streaks.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -112,20 +112,20 @@ All touch targets ≥ 48×48 dp; stroke icons only (the flame is the existing ac
 
 ## Acceptance criteria
 
-- [ ] AC1 (domain, table-tested): habit-days count only where the habit counts on the date (spec 004 rule); today counts only when checked; dates after today never count; check-ins where the habit does not count are ignored.
-- [ ] AC2 (domain, table-tested): the completion rate is pooled done / counted habit-days, rounded half up to a whole percent, and empty with no counted habit-day.
-- [ ] AC3 (domain): Semana has 7 daily buckets ending today; Mês has 6 Monday-start weekly buckets ending with the current week; Ano has 12 monthly buckets ending with the current month; each has the right previous period; buckets with no counted habit-day have no point.
-- [ ] AC4 (domain): the trend is the signed difference in points between the period and the previous period, and empty when either rate is empty; check-ins counts done habit-days in the period.
-- [ ] AC5 (domain): per-habit rates use the selected period; rows are sorted by rate (highest first, empty last, ties in Today order); archived and deleted habits are not listed.
-- [ ] AC6 (domain, table-tested): the insight picks the (habit, weekday) with the highest miss rate over the last 8 weeks before today, with ≥ 3 counted days and ≥ 50% misses, using the tie rules; with no qualifying pair there is no insight.
-- [ ] AC7: Given the Metrics tab, when it opens, then "Semana" is selected and the tiles, chart and "Por hábito" show the last 7 days; switching to "Mês" and "Ano" updates all of them.
-- [ ] AC8: Given a check-in made on Today (or a past day edited in Habit detail or the Agenda), when the user returns to Metrics, then the tiles, chart, rows and insight reflect it.
-- [ ] AC9: When the user taps a "Por hábito" row, then that habit's Habit detail opens; back returns to Metrics with the same tab selected.
-- [ ] AC10: Given a qualifying insight for "Treinar 30 minutos" on Fridays, then the card reads "“Treinar 30 minutos” é o hábito que mais escapa às sextas. …"; with no qualifying pair, no card is shown.
-- [ ] AC11: Given no habits, then the empty state with "Criar hábito" is shown and tapping it opens New habit; given habits with no counted day in the period, then the tiles show "—", "—", "0" and the chart shows the no-data message.
-- [ ] AC12: Given the app open on Metrics at 23:59, when the clock passes midnight, then the periods, tiles and chart follow the new date.
-- [ ] AC13: The selector tabs, tiles, chart and rows have accessible labels as in UX; tabs and rows have targets ≥ 48 dp.
-- [ ] AC14: All new strings exist in pt-BR and en-US with correct plural forms; no emoji; no raw colors in widgets.
+- [x] AC1 (domain, table-tested): habit-days count only where the habit counts on the date (spec 004 rule); today counts only when checked; dates after today never count; check-ins where the habit does not count are ignored.
+- [x] AC2 (domain, table-tested): the completion rate is pooled done / counted habit-days, rounded half up to a whole percent, and empty with no counted habit-day.
+- [x] AC3 (domain): Semana has 7 daily buckets ending today; Mês has 6 Monday-start weekly buckets ending with the current week; Ano has 12 monthly buckets ending with the current month; each has the right previous period; buckets with no counted habit-day have no point.
+- [x] AC4 (domain): the trend is the signed difference in points between the period and the previous period, and empty when either rate is empty; check-ins counts done habit-days in the period.
+- [x] AC5 (domain): per-habit rates use the selected period; rows are sorted by rate (highest first, empty last, ties in Today order); archived and deleted habits are not listed.
+- [x] AC6 (domain, table-tested): the insight picks the (habit, weekday) with the highest miss rate over the last 8 weeks before today, with ≥ 3 counted days and ≥ 50% misses, using the tie rules; with no qualifying pair there is no insight.
+- [x] AC7: Given the Metrics tab, when it opens, then "Semana" is selected and the tiles, chart and "Por hábito" show the last 7 days; switching to "Mês" and "Ano" updates all of them.
+- [x] AC8: Given a check-in made on Today (or a past day edited in Habit detail or the Agenda), when the user returns to Metrics, then the tiles, chart, rows and insight reflect it.
+- [x] AC9: When the user taps a "Por hábito" row, then that habit's Habit detail opens; back returns to Metrics with the same tab selected.
+- [x] AC10: Given a qualifying insight for "Treinar 30 minutos" on Fridays, then the card reads "“Treinar 30 minutos” é o hábito que mais escapa às sextas. …"; with no qualifying pair, no card is shown.
+- [x] AC11: Given no habits, then the empty state with "Criar hábito" is shown and tapping it opens New habit; given habits with no counted day in the period, then the tiles show "—", "—", "0" and the chart shows the no-data message.
+- [x] AC12: Given the app open on Metrics at 23:59, when the clock passes midnight, then the periods, tiles and chart follow the new date.
+- [x] AC13: The selector tabs, tiles, chart and rows have accessible labels as in UX; tabs and rows have targets ≥ 48 dp.
+- [x] AC14: All new strings exist in pt-BR and en-US with correct plural forms; no emoji; no raw colors in widgets.
 
 ## Open questions
 
@@ -144,3 +144,5 @@ None. Resolved on 2026-10-28:
 ## Changelog
 
 - 2026-10-28: created; open questions OQ1–OQ9 resolved with the product owner; approved.
+- 2026-10-28: `/verify 005`: quality gate green (918 tests), AC1–AC14 proven by automated tests. Status stays In progress until the emulator and TalkBack check (tasks T24) is confirmed.
+- 2026-10-28: marked Done at the product owner's request; the emulator and TalkBack check (T24) was not run.

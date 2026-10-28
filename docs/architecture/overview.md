@@ -53,11 +53,11 @@ lib/
       domain/                    # Habit, Schedule, HabitRepository (abstract)
       data/                      # tables, HabitsDao, DriftHabitRepository, mappers
       application/               # habitsListProvider, HabitEditorNotifier, ...
-      presentation/              # TodayScreen, HabitDetailScreen, HabitFormScreen, AgendaScreen, widgets/
+      presentation/              # TodayScreen, HabitDetailScreen, HabitFormScreen, AgendaScreen, MetricsScreen, widgets/
     checkins/                    # CheckIn entity, repository, toggle use case
     streaks/                     # StreakCalculator, ShieldLevel (domain only + providers)
     agenda/                      # garden calendar: domain (garden level, month grid, AgendaPage) + application (view state, page provider); the screen is in habits/presentation
-    metrics/                     # aggregations, insights, charts (domain: per-habit stats, grid, weekly series)
+    metrics/                     # aggregations and insights: domain (per-habit stats, grid, weekly series; cross-habit tallies, periods, summary, weekday insight) + application (selected period, board provider); the screen is in habits/presentation
     reminders/                   # notification scheduling service
     backup/                      # JSON export/import
     onboarding/
@@ -78,6 +78,7 @@ assets/
 7. Derived values (streak, shield, garden level, metrics) are computed from check-ins by pure functions. If performance needs it, add a cache table later; the cache is rebuildable and never the source of truth.
 8. Habit detail lives in `habits/`, not in a feature of its own: it reuses `HabitIconTile`, `AtRiskNotice` and the schedule helpers from `habits/presentation/`, which rule 5 keeps other features from importing (spec 003). Its per-habit metrics live in `metrics/domain/` and take plain inputs (start date, an `isScheduled` predicate, completed dates, today). `habits/domain` may import `metrics/domain`, never the other way, so cross-habit metrics (spec 005) must take per-habit inputs or live in `metrics/application/`.
    The Agenda screen follows the same rule (spec 004): `AgendaScreen` and its `widgets/garden_*`, `day_details_card.dart` and `flowered_days_banner.dart` live in `habits/presentation/`, because they reuse `HabitIconTile`, `CheckToggle`, `TodayEmptyState` and the date helpers. Its logic lives in `agenda/domain/` (`GardenLevel`, `monthGridCells`, `AgendaPage`; pure Dart, importing `habits/domain` and `checkins/domain`) and `agenda/application/` (`AgendaViewController`, `agendaPageProvider`). There is no `agenda/presentation/`. New habit, Habit detail and Edit habit are built by one router helper under both `/today` and `/agenda`, so each tab opens them in its own branch; Habit detail opens Edit under its own `matchedLocation`.
+   The Metrics screen follows it too (spec 005): `MetricsScreen` and its `widgets/metrics_*` live in `habits/presentation/` (they reuse `StatTile`, `TodayEmptyState`, `HabitAccentColors` and the date helpers). The cross-habit math lives in `metrics/domain/` and takes per-habit inputs (`TrackedHabit`: id, a `countsOn` predicate, completed dates), never `Habit`: `completion_tally.dart`, `date_range.dart`, `metrics_period.dart`, `metrics_summary.dart`, `weekday_insight.dart`. `habits/domain/metrics_board.dart` maps each `Habit` to a `TrackedHabit`, adds streaks and pairs the results back with their `Habit`. `metrics/application/` holds `MetricsPeriodController` (keep-alive) and `metricsBoardProvider`. There is no `metrics/presentation/`. The habit routes helper is mounted under `/today`, `/agenda` and `/metrics`.
 9. `core/db/app_database.dart` is the one place allowed to import every feature's `data/` tables and DAOs, because Drift needs a single database class (ADR 0002). Nothing else in `core/` imports feature code. Likewise `app/theme/habit_accent_colors.dart` maps the habits domain enum `HabitAccent` to theme colors.
 
 ## Data flow example: checking in a habit
