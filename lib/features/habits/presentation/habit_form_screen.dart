@@ -16,6 +16,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 enum HabitFormResult {
   /// The habit was archived. The opener shows the "Hábito arquivado" notice.
   archived,
+
+  /// The habit was deleted. An opener showing that habit leaves too.
+  deleted,
 }
 
 /// New habit (`habitId == null`) or Edit habit. Shown over the bottom bar.
@@ -125,7 +128,10 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
       ),
     );
     if ((confirmed ?? false) && mounted) {
-      await _runAndClose(() => _actions.delete(widget.habitId!));
+      await _runAndClose(
+        () => _actions.delete(widget.habitId!),
+        result: HabitFormResult.deleted,
+      );
     }
   }
 

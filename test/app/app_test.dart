@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:habloom/app/router.dart';
 import 'package:habloom/core/db/app_database_provider.dart';
 import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/clock_provider.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/features/habits/presentation/habit_detail_screen.dart';
+import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/today_screen.dart';
 
 import '../helpers/pump_app.dart';
@@ -26,5 +31,17 @@ void main() {
     final clock = container.read(clockProvider);
     expect(clock, isA<FixedClock>());
     expect(clock.today(), LocalDate(2026, 10, 15));
+  });
+
+  testWidgets('/today/habits/new opens New habit, not a detail', (
+    tester,
+  ) async {
+    final container = await pumpHabloomApp(tester);
+    unawaited(container.read(routerProvider).push(AppRoutes.newHabit));
+    await settle(tester);
+
+    expect(find.byType(HabitFormScreen), findsOneWidget);
+    expect(find.text('Novo hábito'), findsOneWidget);
+    expect(find.byType(HabitDetailScreen), findsNothing);
   });
 }

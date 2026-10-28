@@ -4,6 +4,7 @@ import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/time/local_date.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
+import 'package:habloom/features/habits/presentation/habit_detail_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_icon_visuals.dart';
 import 'package:habloom/features/habits/presentation/widgets/check_toggle.dart';
 import 'package:habloom/features/habits/presentation/widgets/daily_progress_card.dart';
@@ -14,6 +15,7 @@ import 'package:habloom/features/habits/presentation/widgets/habit_section.dart'
 
 import '../../../helpers/check_in_fixtures.dart';
 import '../../../helpers/fake_clock.dart';
+import '../../../helpers/habit_detail.dart';
 import '../../../helpers/habit_fixtures.dart';
 import '../../../helpers/haptics.dart';
 import '../../../helpers/pump_app.dart';
@@ -401,7 +403,52 @@ void main() {
       await pumpHabloomApp(tester, database: db);
       await tapToggle(tester, 'Ler');
       expect(find.text('Editar hábito'), findsNothing);
+      expect(find.byType(HabitDetailScreen), findsNothing);
       expect(find.byType(HabitCard), findsOneWidget);
+      expect(isChecked(tester, 'Ler'), isTrue);
+    });
+  });
+
+  group('spec 003 AC1: opening the detail', () {
+    String? openedId(WidgetTester tester) => tester
+        .widgetList<HabitDetailScreen>(find.byType(HabitDetailScreen))
+        .singleOrNull
+        ?.habitId;
+
+    testWidgets('tapping the card name opens its detail', (tester) async {
+      await seed(tester, 'Ler');
+      await seed(tester, 'Correr');
+      await pumpHabloomApp(tester, database: db);
+      final ler = tester.widget<HabitCard>(cardOf('Ler')).habit.id;
+      await openDetail(tester, 'Ler');
+      expect(openedId(tester), ler);
+      expect(find.text('Editar hábito'), findsNothing);
+    });
+
+    testWidgets('"Outros dias" and "Arquivados" rows open the detail', (
+      tester,
+    ) async {
+      await seed(tester, 'Correr', schedule: monWedFri);
+      await seed(tester, 'Violão', archived: true);
+      await pumpHabloomApp(tester, database: db);
+
+      Finder row(String name) => find.descendant(
+        of: find.byType(HabitSection),
+        matching: find.text(name),
+      );
+
+      await revealAndTap(tester, find.text('Outros dias (1)'));
+      await revealAndTap(tester, row('Correr'));
+      await settle(tester);
+      expect(find.byType(HabitDetailScreen), findsOneWidget);
+      expect(find.text('Seg, Qua, Sex'), findsOneWidget);
+      await tapBack(tester);
+
+      await revealAndTap(tester, find.text('Arquivados (1)'));
+      await revealAndTap(tester, row('Violão'));
+      await settle(tester);
+      expect(find.byType(HabitDetailScreen), findsOneWidget);
+      expect(find.text('Arquivado'), findsOneWidget);
     });
   });
 
