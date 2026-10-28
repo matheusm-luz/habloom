@@ -4,9 +4,11 @@ import 'package:habloom/core/time/today_provider.dart';
 // Today shows check-ins; reading another feature's `application/` is allowed
 // (AGENTS.md rule 4).
 import 'package:habloom/features/checkins/application/check_ins_providers.dart';
+import 'package:habloom/features/checkins/domain/check_in_window.dart';
 import 'package:habloom/features/habits/application/habit_repository_provider.dart';
 import 'package:habloom/features/habits/domain/day_part.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
+import 'package:habloom/features/habits/domain/habit_detail.dart';
 import 'package:habloom/features/habits/domain/today_board.dart';
 import 'package:habloom/features/habits/domain/today_sections.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -50,3 +52,20 @@ Stream<DayPart> dayPart(Ref ref) => clockTicks(
 @riverpod
 Stream<Habit?> habit(Ref ref, String id) =>
     ref.watch(habitRepositoryProvider).watchById(id);
+
+/// The Habit detail of [id] for today, or `null` once the habit is deleted
+/// or if it never existed. Re-evaluated when the habit, check-ins or the date
+/// change; while it refreshes, the previous value stays available.
+@riverpod
+Future<HabitDetail?> habitDetail(Ref ref, String id) async {
+  final habit = await ref.watch(habitProvider(id).future);
+  final completed = await ref.watch(completedDatesProvider.future);
+  final today = await ref.watch(todayProvider.future);
+  if (habit == null) return null;
+  return HabitDetail.from(
+    habit,
+    completed[id] ?? const {},
+    today,
+    editableDates: CheckInWindow.editableDates(habit: habit, today: today),
+  );
+}

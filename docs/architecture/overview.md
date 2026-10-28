@@ -53,12 +53,11 @@ lib/
       domain/                    # Habit, Schedule, HabitRepository (abstract)
       data/                      # tables, HabitsDao, DriftHabitRepository, mappers
       application/               # habitsListProvider, HabitEditorNotifier, ...
-      presentation/              # TodayScreen, NewHabitScreen, widgets/
+      presentation/              # TodayScreen, HabitDetailScreen, HabitFormScreen, widgets/
     checkins/                    # CheckIn entity, repository, toggle use case
-    streaks/                     # StreakCalculator, ShieldPolicy (domain only + providers)
-    habit_detail/
+    streaks/                     # StreakCalculator, ShieldLevel (domain only + providers)
     agenda/                      # garden calendar
-    metrics/                     # aggregations, insights, charts
+    metrics/                     # aggregations, insights, charts (domain: per-habit stats, grid, weekly series)
     reminders/                   # notification scheduling service
     backup/                      # JSON export/import
     onboarding/
@@ -77,7 +76,8 @@ assets/
 5. Cross-feature use goes through `domain/` types or `application/` providers, never through another feature's `data/` or `presentation/`.
 6. Time is injected: a `clockProvider` returns a `Clock`. Tests pin "today". Screens that show "today" watch `todayProvider` (`core/time/today_provider.dart`), which re-emits at each local midnight (`clockTicks` + `nextLocalMidnight`) and when the app resumes, so an app left open across midnight updates without a restart. Tests drive it with a `FakeClock`.
 7. Derived values (streak, shield, garden level, metrics) are computed from check-ins by pure functions. If performance needs it, add a cache table later; the cache is rebuildable and never the source of truth.
-8. `core/db/app_database.dart` is the one place allowed to import every feature's `data/` tables and DAOs, because Drift needs a single database class (ADR 0002). Nothing else in `core/` imports feature code. Likewise `app/theme/habit_accent_colors.dart` maps the habits domain enum `HabitAccent` to theme colors.
+8. Habit detail lives in `habits/`, not in a feature of its own: it reuses `HabitIconTile`, `AtRiskNotice` and the schedule helpers from `habits/presentation/`, which rule 5 keeps other features from importing (spec 003). Its per-habit metrics live in `metrics/domain/` and take plain inputs (start date, an `isScheduled` predicate, completed dates, today). `habits/domain` may import `metrics/domain`, never the other way, so cross-habit metrics (spec 005) must take per-habit inputs or live in `metrics/application/`.
+9. `core/db/app_database.dart` is the one place allowed to import every feature's `data/` tables and DAOs, because Drift needs a single database class (ADR 0002). Nothing else in `core/` imports feature code. Likewise `app/theme/habit_accent_colors.dart` maps the habits domain enum `HabitAccent` to theme colors.
 
 ## Data flow example: checking in a habit
 

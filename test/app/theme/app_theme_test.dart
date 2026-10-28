@@ -69,7 +69,7 @@ void main() {
       expect(AppColors.logoCenter, const Color(0xFFFFE08A));
     });
 
-    test('is registered on the theme with all 19 tokens', () {
+    test('is registered on the theme with all 21 tokens', () {
       final colors = theme.extension<HabloomColors>();
       expect(colors, isNotNull);
       expect(colors!.background, AppColors.background);
@@ -91,6 +91,26 @@ void main() {
       expect(colors.flameText, AppColors.flameText);
       expect(colors.alertText, AppColors.alertText);
       expect(colors.checkOutline, AppColors.checkOutline);
+      expect(colors.primaryText, AppColors.primaryText);
+      expect(colors.barSoft, AppColors.barSoft);
+    });
+
+    test('spec 003 tokens have the plan values', () {
+      expect(AppColors.primaryText, const Color(0xFF1F5C39));
+      expect(AppColors.barSoft, const Color(0xFF9CC7AC));
+    });
+
+    test('spec 003 tokens meet their contrast minimums', () {
+      expect(
+        contrastRatio(AppColors.primaryText, AppColors.primarySoft),
+        greaterThanOrEqualTo(4.5),
+        reason: 'primaryText on primarySoft',
+      );
+      expect(
+        contrastRatio(AppColors.primary, AppColors.surfaceMuted),
+        greaterThanOrEqualTo(3),
+        reason: 'done cell vs missed cell',
+      );
     });
 
     test('spec 002 tokens have the plan values', () {
@@ -134,8 +154,11 @@ void main() {
         flame: red,
         outline: red,
         ringTrack: red,
+        barSoft: red,
       );
       expect(copy.flame, red);
+      expect(copy.barSoft, red);
+      expect(copy.primaryText, HabloomColors.light.primaryText);
       expect(copy.outline, red);
       expect(copy.ringTrack, red);
       expect(copy.onPrimary, HabloomColors.light.onPrimary);
@@ -166,6 +189,8 @@ void main() {
         flameText: black,
         alertText: black,
         checkOutline: black,
+        primaryText: black,
+        barSoft: black,
       );
       final b = a.copyWith(
         background: white,
@@ -187,6 +212,8 @@ void main() {
         flameText: white,
         alertText: white,
         checkOutline: white,
+        primaryText: white,
+        barSoft: white,
       );
       expect(a.lerp(b, 0), a);
       expect(a.lerp(b, 1), b);
@@ -212,6 +239,8 @@ void main() {
         half.flameText,
         half.alertText,
         half.checkOutline,
+        half.primaryText,
+        half.barSoft,
       ]) {
         expect(color, mid);
       }

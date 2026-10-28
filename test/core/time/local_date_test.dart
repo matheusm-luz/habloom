@@ -96,6 +96,23 @@ void main() {
     }
   });
 
+  group('mondayOfWeek', () {
+    for (var day = 12; day <= 18; day++) {
+      final date = LocalDate(2026, 10, day);
+      test('$date is in the week of 2026-10-12', () {
+        expect(date.mondayOfWeek, LocalDate(2026, 10, 12));
+      });
+    }
+
+    test('crosses a year boundary', () {
+      expect(LocalDate(2027, 1, 1).mondayOfWeek, LocalDate(2026, 12, 28));
+    });
+
+    test('crosses a month boundary', () {
+      expect(LocalDate(2026, 3, 1).mondayOfWeek, LocalDate(2026, 2, 23));
+    });
+  });
+
   group('parse / format', () {
     test('round-trips with zero padding', () {
       final date = LocalDate(2026, 1, 5);

@@ -265,3 +265,97 @@ final class HabitFamily extends $Family
   @override
   String toString() => r'habitProvider';
 }
+
+/// The Habit detail of [id] for today, or `null` once the habit is deleted
+/// or if it never existed. Re-evaluated when the habit, check-ins or the date
+/// change; while it refreshes, the previous value stays available.
+
+@ProviderFor(habitDetail)
+final habitDetailProvider = HabitDetailFamily._();
+
+/// The Habit detail of [id] for today, or `null` once the habit is deleted
+/// or if it never existed. Re-evaluated when the habit, check-ins or the date
+/// change; while it refreshes, the previous value stays available.
+
+final class HabitDetailProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<HabitDetail?>,
+          HabitDetail?,
+          FutureOr<HabitDetail?>
+        >
+    with $FutureModifier<HabitDetail?>, $FutureProvider<HabitDetail?> {
+  /// The Habit detail of [id] for today, or `null` once the habit is deleted
+  /// or if it never existed. Re-evaluated when the habit, check-ins or the date
+  /// change; while it refreshes, the previous value stays available.
+  HabitDetailProvider._({
+    required HabitDetailFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'habitDetailProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$habitDetailHash();
+
+  @override
+  String toString() {
+    return r'habitDetailProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<HabitDetail?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<HabitDetail?> create(Ref ref) {
+    final argument = this.argument as String;
+    return habitDetail(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is HabitDetailProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$habitDetailHash() => r'c22bcfd616889ff181dca2356575c3484c8bb44d';
+
+/// The Habit detail of [id] for today, or `null` once the habit is deleted
+/// or if it never existed. Re-evaluated when the habit, check-ins or the date
+/// change; while it refreshes, the previous value stays available.
+
+final class HabitDetailFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<HabitDetail?>, String> {
+  HabitDetailFamily._()
+    : super(
+        retry: null,
+        name: r'habitDetailProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The Habit detail of [id] for today, or `null` once the habit is deleted
+  /// or if it never existed. Re-evaluated when the habit, check-ins or the date
+  /// change; while it refreshes, the previous value stays available.
+
+  HabitDetailProvider call(String id) =>
+      HabitDetailProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'habitDetailProvider';
+}

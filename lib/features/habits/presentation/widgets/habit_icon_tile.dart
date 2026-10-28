@@ -5,17 +5,23 @@ import 'package:habloom/app/theme/habloom_colors.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/presentation/habit_icon_visuals.dart';
 
-/// A habit's icon on its accent tint, 44x44. [muted] (archived habits) uses
+/// A habit's icon on its accent tint, [size] square (44 by default, the
+/// icon at half of it). [muted] (archived habits) uses
 /// the secondary text color on the muted surface instead. Decorative: the
 /// habit name next to it carries the meaning.
 class HabitIconTile extends StatelessWidget {
-  const new({required this.icon, this.muted = false, super.key});
+  const new({
+    required this.icon,
+    this.muted = false,
+    this.size = defaultSize,
+    super.key,
+  });
 
   final HabitIcon icon;
   final bool muted;
+  final double size;
 
-  static const double size = 44;
-  static const double _iconSize = 22;
+  static const double defaultSize = 44;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +37,7 @@ class HabitIconTile extends StatelessWidget {
           ),
           child: Icon(
             icon.iconData,
-            size: _iconSize,
+            size: size / 2,
             color: muted
                 ? colors.textSecondary
                 : accents.foreground(icon.accent),

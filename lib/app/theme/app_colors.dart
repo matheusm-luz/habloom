@@ -65,6 +65,14 @@ abstract final class AppColors {
   /// Unchecked check circle border (3.40:1 on [surface]).
   static const checkOutline = Color(0xFF948A79);
 
+  /// Text in the highlighted shield level tile (6.75:1 on [primarySoft];
+  /// [primary] is only 4.29:1).
+  static const primaryText = Color(0xFF1F5C39);
+
+  /// Weekly chart bars of incomplete weeks (decorative: each value is printed
+  /// and announced).
+  static const barSoft = Color(0xFF9CC7AC);
+
   // Habit accents (icon foreground on its tint). Icon-on-tint contrast is at
   // least 4.2:1 for every pair.
 

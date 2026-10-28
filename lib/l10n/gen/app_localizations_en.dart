@@ -329,4 +329,213 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get habitDetailBack => 'Back';
+
+  @override
+  String get habitDetailEdit => 'Edit';
+
+  @override
+  String get habitDetailArchived => 'Archived';
+
+  @override
+  String habitDetailStreakCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailStreakRecordLine(int best) {
+    String _temp0 = intl.Intl.pluralLogic(
+      best,
+      locale: localeName,
+      other: 'in a row · best: $best days',
+      one: 'in a row · best: 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailRecord(int best) {
+    String _temp0 = intl.Intl.pluralLogic(
+      best,
+      locale: localeName,
+      other: 'Best: $best days',
+      one: 'Best: 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailStreakSemantics(String streak, String record) {
+    return 'Streak: $streak. $record.';
+  }
+
+  @override
+  String habitDetailShieldActive(int level) {
+    return 'Shield level $level active';
+  }
+
+  @override
+  String get habitDetailShieldInactive => 'Shield inactive';
+
+  @override
+  String habitDetailShieldDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailShieldOrdinal(String size) {
+    String _temp0 = intl.Intl.selectLogic(size, {
+      '2': '2nd',
+      '3': '3rd',
+      '4': '4th',
+      'other': '${size}th',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailShieldBody(String days, String ordinal) {
+    return 'You can go up to $days without doing it. On the $ordinal missed day in a row, the flame goes out and the count goes back to zero.';
+  }
+
+  @override
+  String get habitDetailShieldInactiveBody =>
+      'Check in for the first time to turn on the shield.';
+
+  @override
+  String get habitDetailShieldRange1 => '1–20 days';
+
+  @override
+  String get habitDetailShieldRange2 => '21–65 days';
+
+  @override
+  String get habitDetailShieldRange3 => '66+ days';
+
+  @override
+  String get habitDetailShieldFormed => 'Habit formed';
+
+  @override
+  String habitDetailShieldResets(int misses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      misses,
+      locale: localeName,
+      other: 'resets after $misses misses',
+      one: 'resets after 1 miss',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDetailShieldCurrent => 'current level';
+
+  @override
+  String habitDetailStatPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get habitDetailStatEmpty => '—';
+
+  @override
+  String get habitDetailStatRateLabel => 'completion';
+
+  @override
+  String habitDetailStatDoneLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'times done',
+      one: 'time done',
+      zero: 'times done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailStatDaysLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days since start',
+      one: 'day since start',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDetailGridTitle => 'Last 6 weeks';
+
+  @override
+  String get habitDetailLegendDone => 'Done';
+
+  @override
+  String get habitDetailLegendMissed => 'Missed';
+
+  @override
+  String get habitDetailLegendNotScheduled => 'Not scheduled';
+
+  @override
+  String habitDetailCellState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'done': 'done',
+      'missed': 'missed',
+      'pending': 'pending',
+      'notScheduled': 'not scheduled',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String dateLong(String weekday, int day, String month) {
+    return '$weekday, $month $day';
+  }
+
+  @override
+  String habitDetailCellLabel(String date, String state) {
+    return '$date: $state';
+  }
+
+  @override
+  String get habitDetailCellMarkHint => 'Tap to mark';
+
+  @override
+  String get habitDetailCellUnmarkHint => 'Tap to unmark';
+
+  @override
+  String get habitDetailChartTitle => 'Days done per week';
+
+  @override
+  String get habitDetailWeekDateFormat => 'MM/dd';
+
+  @override
+  String habitDetailBarSemantics(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Week of $date: $count days done',
+      one: 'Week of $date: 1 day done',
+      zero: 'Week of $date: 0 days done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailBarBeforeStart(String date) {
+    return 'Week of $date: before start';
+  }
 }

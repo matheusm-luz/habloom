@@ -8,12 +8,14 @@ import 'package:habloom/core/db/app_database_provider.dart';
 import 'package:habloom/core/time/clock_provider.dart';
 import 'package:habloom/core/time/local_date.dart';
 import 'package:habloom/core/time/today_provider.dart';
+import 'package:habloom/features/checkins/application/check_in_actions.dart';
 import 'package:habloom/features/checkins/application/check_in_repository_provider.dart';
 import 'package:habloom/features/habits/application/habit_repository_provider.dart';
 import 'package:habloom/features/habits/application/habits_providers.dart';
 import 'package:habloom/features/habits/domain/daily_progress.dart';
 import 'package:habloom/features/habits/domain/day_part.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
+import 'package:habloom/features/habits/domain/habit_detail.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/features/habits/domain/today_board.dart';
@@ -234,6 +236,104 @@ void main() {
       final board = await next;
       expect(board.progress, const DailyProgress(done: 0, total: 1));
       expect(board.scheduled.single.streak.streak, 1);
+    });
+  });
+
+  group('habitDetailProvider', () {
+    LocalDate oct(int day) => LocalDate(2026, 10, day);
+
+    Future<HabitDetail?> detailWhere(
+      String id,
+      bool Function(HabitDetail? detail) test,
+    ) => waitForData(container, habitDetailProvider(id), test);
+
+    test('emits the detail of a seeded habit', () async {
+      final ler = await seedHabit(db, name: 'Ler');
+      await seedCheckIns(db, ler, [oct(13), oct(14)]);
+
+      final detail = await detailWhere(
+        ler.id,
+        (d) => d != null && d.stats.timesDone == 2,
+      );
+      expect(detail!.habit.name, 'Ler');
+      expect(detail.today, thursday);
+      expect(detail.doneToday, isFalse);
+      expect(detail.streak.streak, 2);
+      expect(detail.grid, hasLength(42));
+      expect(detail.weeks, hasLength(8));
+      expect(detail.editableDates, {
+        for (var i = 0; i <= 7; i++) thursday.minusDays(i),
+      });
+    });
+
+    test('is null for an unknown id', () async {
+      expect(await detailWhere('missing', (d) => d == null), isNull);
+    });
+
+    test('becomes null after the habit is deleted', () async {
+      final ler = await seedHabit(db, name: 'Ler');
+      await detailWhere(ler.id, (d) => d != null);
+
+      final deleted = detailWhere(ler.id, (d) => d == null);
+      await container.read(habitRepositoryProvider).softDelete(ler.id);
+      expect(await deleted, isNull);
+    });
+
+    test('AC10: emits again after a past-day toggle', () async {
+      final ler = await seedHabit(db, name: 'Ler');
+      await seedCheckIns(db, ler, [oct(13), oct(14)]);
+      await detailWhere(ler.id, (d) => d != null && d.stats.timesDone == 2);
+
+      final next = detailWhere(
+        ler.id,
+        (d) => d != null && d.stats.timesDone == 3,
+      );
+      await container
+          .read(checkInActionsProvider.notifier)
+          .toggle(ler, thursday.minusDays(3));
+      final detail = await next;
+      // 12, 13 and 14 October in a row.
+      expect(detail!.streak.streak, 3);
+      expect(detail.streak.best, 3);
+    });
+
+    test('emits the new name after a rename', () async {
+      final ler = await seedHabit(db, name: 'Ler');
+      await detailWhere(ler.id, (d) => d != null);
+
+      final next = detailWhere(ler.id, (d) => d?.habit.name == 'Ler mais');
+      await container
+          .read(habitRepositoryProvider)
+          .update(
+            ler.id,
+            name: 'Ler mais',
+            icon: ler.icon,
+            schedule: ler.schedule,
+          );
+      expect((await next)!.habit.name, 'Ler mais');
+    });
+
+    test('AC12: crossing midnight shifts today and the window', () async {
+      final ler = await seedHabit(db, name: 'Ler');
+      await seedCheckIn(db, ler, thursday);
+      await detailWhere(ler.id, (d) => d != null && d.doneToday);
+
+      final friday = thursday.plusDays(1);
+      final next = detailWhere(ler.id, (d) => d != null && d.today == friday);
+      todayController.add(friday);
+      final detail = await next;
+      expect(detail!.doneToday, isFalse);
+      expect(detail.streak.streak, 1);
+      expect(detail.editableDates, contains(friday));
+      expect(detail.editableDates, isNot(contains(oct(8))));
+      expect(detail.editableDates, contains(oct(9)));
+    });
+
+    test('an archived habit has no editable dates', () async {
+      final old = await seedHabit(db, name: 'Old', archived: true);
+      final detail = await detailWhere(old.id, (d) => d != null);
+      expect(detail!.readOnly, isTrue);
+      expect(detail.editableDates, isEmpty);
     });
   });
 

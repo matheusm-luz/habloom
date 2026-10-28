@@ -49,9 +49,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   void _openNew() => unawaited(context.push(AppRoutes.newHabit));
 
-  Future<void> _openEdit(Habit habit) async {
+  /// Opens the habit's detail. Archiving it from there (through Edit) comes
+  /// back as [HabitFormResult.archived].
+  Future<void> _openDetail(Habit habit) async {
     final result = await context.push<HabitFormResult>(
-      AppRoutes.editHabit(habit.id),
+      AppRoutes.habitDetail(habit.id),
     );
     if (result == HabitFormResult.archived && mounted) {
       _showArchivedNotice(habit.id);
@@ -230,7 +232,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   key: ValueKey(habit.id),
                   todayHabit: item,
                   index: index,
-                  onTap: () => unawaited(_openEdit(habit)),
+                  onTap: () => unawaited(_openDetail(habit)),
                   onToggle: () => _toggle(habit),
                   onMoveUp: index > 0
                       ? () => _reorder(scheduled, index, index - 1)
@@ -253,7 +255,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               expanded: _otherDaysExpanded,
               onToggle: () =>
                   setState(() => _otherDaysExpanded = !_otherDaysExpanded),
-              onTapHabit: (habit) => unawaited(_openEdit(habit)),
+              onTapHabit: (habit) => unawaited(_openDetail(habit)),
               showSchedule: true,
             ),
           ),
@@ -268,7 +270,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               expanded: _archivedExpanded,
               onToggle: () =>
                   setState(() => _archivedExpanded = !_archivedExpanded),
-              onTapHabit: (habit) => unawaited(_openEdit(habit)),
+              onTapHabit: (habit) => unawaited(_openDetail(habit)),
               muted: true,
             ),
           ),

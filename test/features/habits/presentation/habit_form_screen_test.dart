@@ -7,6 +7,7 @@ import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_card.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_section.dart';
 
+import '../../../helpers/habit_detail.dart';
 import '../../../helpers/habit_fixtures.dart';
 import '../../../helpers/pump_app.dart';
 import '../../../helpers/test_database.dart';
@@ -258,13 +259,13 @@ void main() {
       );
       await tester.tap(sectionRow(name));
       await settle(tester);
+      await tapEdit(tester);
     }
 
+    /// Opens the card's detail, then Edit habit from there.
     Future<void> openCard(WidgetTester tester, String name) async {
-      await tester.tap(
-        find.descendant(of: find.byType(HabitCard), matching: find.text(name)),
-      );
-      await settle(tester);
+      await openDetail(tester, name);
+      await tapEdit(tester);
     }
 
     String fieldText(WidgetTester tester) =>
@@ -303,6 +304,7 @@ void main() {
       await submit(tester, 'Salvar');
 
       expect(find.byType(HabitFormScreen), findsNothing);
+      await tapBack(tester);
       expect(cardNames(tester), ['Ler 10 páginas']);
       final card = tester.widget<HabitCard>(find.byType(HabitCard));
       expect(card.habit.icon, HabitIcon.study);
@@ -319,6 +321,7 @@ void main() {
 
       await tapInForm(tester, find.bySemanticsLabel('Quinta'));
       await submit(tester, 'Salvar');
+      await tapBack(tester);
 
       expect(find.byType(HabitCard), findsNothing);
       expect(find.text('Dia livre'), findsOneWidget);
@@ -386,6 +389,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(HabitFormScreen), findsNothing);
+        await tapBack(tester);
         expect(cardNames(tester), ['Ler']);
       });
 
@@ -411,7 +415,7 @@ void main() {
         expect(find.text('Descartar alterações?'), findsNothing);
         expect(find.byType(HabitFormScreen), findsNothing);
 
-        await openCard(tester, 'Ler');
+        await tapEdit(tester);
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         expect(find.text('Descartar alterações?'), findsNothing);
@@ -430,11 +434,10 @@ void main() {
   });
 
   group('Archive, restore, delete', () {
+    /// Opens the card's detail, then Edit habit from there.
     Future<void> openCard(WidgetTester tester, String name) async {
-      await tester.tap(
-        find.descendant(of: find.byType(HabitCard), matching: find.text(name)),
-      );
-      await settle(tester);
+      await openDetail(tester, name);
+      await tapEdit(tester);
     }
 
     /// Taps an action at the end of the form and waits for the DB write.
@@ -551,9 +554,11 @@ void main() {
         ),
       );
       await settle(tester);
+      await tapEdit(tester);
       await formAction(tester, 'Restaurar hábito');
 
       expect(find.byType(HabitFormScreen), findsNothing);
+      await tapBack(tester);
       expect(cardNames(tester), ['Ler']);
       final after = (await rows(tester)).single;
       expect(after.archivedAt, isNull);

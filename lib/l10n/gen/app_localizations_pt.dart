@@ -329,4 +329,213 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get habitDetailBack => 'Voltar';
+
+  @override
+  String get habitDetailEdit => 'Editar';
+
+  @override
+  String get habitDetailArchived => 'Arquivado';
+
+  @override
+  String habitDetailStreakCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailStreakRecordLine(int best) {
+    String _temp0 = intl.Intl.pluralLogic(
+      best,
+      locale: localeName,
+      other: 'seguidos · recorde: $best dias',
+      one: 'seguidos · recorde: 1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailRecord(int best) {
+    String _temp0 = intl.Intl.pluralLogic(
+      best,
+      locale: localeName,
+      other: 'Recorde: $best dias',
+      one: 'Recorde: 1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailStreakSemantics(String streak, String record) {
+    return 'Sequência: $streak. $record.';
+  }
+
+  @override
+  String habitDetailShieldActive(int level) {
+    return 'Escudo nível $level ativo';
+  }
+
+  @override
+  String get habitDetailShieldInactive => 'Escudo inativo';
+
+  @override
+  String habitDetailShieldDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailShieldOrdinal(String size) {
+    String _temp0 = intl.Intl.selectLogic(size, {
+      '2': '2º',
+      '3': '3º',
+      '4': '4º',
+      'other': '$sizeº',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailShieldBody(String days, String ordinal) {
+    return 'Você pode ficar até $days sem cumprir. No $ordinal dia seguido sem, a chama some e a contagem volta a zero.';
+  }
+
+  @override
+  String get habitDetailShieldInactiveBody =>
+      'Faça seu primeiro check-in para ativar o escudo.';
+
+  @override
+  String get habitDetailShieldRange1 => '1–20 dias';
+
+  @override
+  String get habitDetailShieldRange2 => '21–65 dias';
+
+  @override
+  String get habitDetailShieldRange3 => '66+ dias';
+
+  @override
+  String get habitDetailShieldFormed => 'Hábito formado';
+
+  @override
+  String habitDetailShieldResets(int misses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      misses,
+      locale: localeName,
+      other: 'zera com $misses faltas',
+      one: 'zera com 1 falta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDetailShieldCurrent => 'nível atual';
+
+  @override
+  String habitDetailStatPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get habitDetailStatEmpty => '—';
+
+  @override
+  String get habitDetailStatRateLabel => 'conclusão';
+
+  @override
+  String habitDetailStatDoneLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vezes feito',
+      one: 'vez feito',
+      zero: 'vezes feito',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailStatDaysLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dias desde o início',
+      one: 'dia desde o início',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDetailGridTitle => 'Últimas 6 semanas';
+
+  @override
+  String get habitDetailLegendDone => 'Cumprido';
+
+  @override
+  String get habitDetailLegendMissed => 'Não cumprido';
+
+  @override
+  String get habitDetailLegendNotScheduled => 'Não programado';
+
+  @override
+  String habitDetailCellState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'done': 'cumprido',
+      'missed': 'não cumprido',
+      'pending': 'pendente',
+      'notScheduled': 'não programado',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String dateLong(String weekday, int day, String month) {
+    return '$weekday, $day de $month';
+  }
+
+  @override
+  String habitDetailCellLabel(String date, String state) {
+    return '$date: $state';
+  }
+
+  @override
+  String get habitDetailCellMarkHint => 'Toque para marcar';
+
+  @override
+  String get habitDetailCellUnmarkHint => 'Toque para desmarcar';
+
+  @override
+  String get habitDetailChartTitle => 'Dias cumpridos por semana';
+
+  @override
+  String get habitDetailWeekDateFormat => 'dd/MM';
+
+  @override
+  String habitDetailBarSemantics(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Semana de $date: $count dias cumpridos',
+      one: 'Semana de $date: 1 dia cumprido',
+      zero: 'Semana de $date: 0 dias cumpridos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDetailBarBeforeStart(String date) {
+    return 'Semana de $date: antes do início';
+  }
 }

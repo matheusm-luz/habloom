@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
+import 'package:habloom/core/time/local_date.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 /// How a [HabitIcon] is drawn and named.
@@ -65,3 +67,16 @@ String scheduleSummary(Schedule schedule, AppLocalizations l10n) =>
         for (final day in schedule.weekdays) weekdayShortName(l10n, day),
       ].join(', '),
     };
+
+/// "Quarta, 15 de outubro" / "Wednesday, October 15".
+String longDate(AppLocalizations l10n, LocalDate date) => l10n.dateLong(
+  weekdayLongName(l10n, date.weekday),
+  date.day,
+  DateFormat.MMMM(l10n.localeName).format(DateTime(date.year, date.month)),
+);
+
+/// A week's label from its Monday: "13/10" / "10/13".
+String weekLabel(AppLocalizations l10n, LocalDate monday) => DateFormat(
+  l10n.habitDetailWeekDateFormat,
+  l10n.localeName,
+).format(DateTime(monday.year, monday.month, monday.day));

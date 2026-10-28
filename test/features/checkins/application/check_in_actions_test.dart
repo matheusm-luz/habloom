@@ -82,4 +82,18 @@ void main() {
       });
     }
   });
+
+  group('toggle on an archived habit throws and writes nothing', () {
+    for (final (description, offset) in [('today', 0), ('today - 1', 1)]) {
+      test(description, () async {
+        final archived = await seedHabit(db, name: 'Ler', archived: true);
+        final before = await db.select(db.checkIns).get();
+        await expectLater(
+          actions().toggle(archived, today.minusDays(offset)),
+          throwsA(isA<CheckInNotEditableException>()),
+        );
+        expect(await db.select(db.checkIns).get(), before);
+      });
+    }
+  });
 }
