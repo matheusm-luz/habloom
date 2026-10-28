@@ -25,6 +25,8 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     required this.flameText,
     required this.alertText,
     required this.checkOutline,
+    required this.primaryText,
+    required this.barSoft,
   });
 
   static const light = HabloomColors(
@@ -47,6 +49,8 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     flameText: AppColors.flameText,
     alertText: AppColors.alertText,
     checkOutline: AppColors.checkOutline,
+    primaryText: AppColors.primaryText,
+    barSoft: AppColors.barSoft,
   );
 
   final Color background;
@@ -68,6 +72,8 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
   final Color flameText;
   final Color alertText;
   final Color checkOutline;
+  final Color primaryText;
+  final Color barSoft;
 
   @override
   HabloomColors copyWith({
@@ -90,6 +96,8 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     Color? flameText,
     Color? alertText,
     Color? checkOutline,
+    Color? primaryText,
+    Color? barSoft,
   }) => HabloomColors(
     background: background ?? this.background,
     textPrimary: textPrimary ?? this.textPrimary,
@@ -110,6 +118,8 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     flameText: flameText ?? this.flameText,
     alertText: alertText ?? this.alertText,
     checkOutline: checkOutline ?? this.checkOutline,
+    primaryText: primaryText ?? this.primaryText,
+    barSoft: barSoft ?? this.barSoft,
   );
 
   @override
@@ -135,6 +145,8 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
       flameText: Color.lerp(flameText, other.flameText, t)!,
       alertText: Color.lerp(alertText, other.alertText, t)!,
       checkOutline: Color.lerp(checkOutline, other.checkOutline, t)!,
+      primaryText: Color.lerp(primaryText, other.primaryText, t)!,
+      barSoft: Color.lerp(barSoft, other.barSoft, t)!,
     );
   }
 
@@ -159,7 +171,9 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
       other.ringTrack == ringTrack &&
       other.flameText == flameText &&
       other.alertText == alertText &&
-      other.checkOutline == checkOutline;
+      other.checkOutline == checkOutline &&
+      other.primaryText == primaryText &&
+      other.barSoft == barSoft;
 
   @override
   int get hashCode => Object.hashAll([
@@ -182,6 +196,8 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     flameText,
     alertText,
     checkOutline,
+    primaryText,
+    barSoft,
   ]);
 }
 
