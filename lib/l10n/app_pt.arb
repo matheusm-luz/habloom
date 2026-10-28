@@ -815,5 +815,285 @@
         "description": "Month name from DateFormat.MMMM, e.g. 'outubro'."
       }
     }
+  },
+  "metricsSubtitle": "Seu progresso",
+  "@metricsSubtitle": {
+    "description": "Small line above the Metrics title."
+  },
+  "metricsPeriodSelectorLabel": "Período",
+  "@metricsPeriodSelectorLabel": {
+    "description": "Screen reader label of the Semana / Mês / Ano tab bar."
+  },
+  "metricsPeriodTab": "{period, select, week{Semana} month{Mês} year{Ano} other{Semana}}",
+  "@metricsPeriodTab": {
+    "description": "Period selector tab.",
+    "placeholders": {
+      "period": {
+        "type": "String",
+        "description": "week, month or year."
+      }
+    }
+  },
+  "metricsPeriodName": "{period, select, week{semana} month{mês} year{ano} other{semana}}",
+  "@metricsPeriodName": {
+    "description": "Lower-case period name inside the chart's screen reader summary.",
+    "placeholders": {
+      "period": {
+        "type": "String",
+        "description": "week, month or year."
+      }
+    }
+  },
+  "monthShort": "{month, select, m1{Jan} m2{Fev} m3{Mar} m4{Abr} m5{Mai} m6{Jun} m7{Jul} m8{Ago} m9{Set} m10{Out} m11{Nov} m12{Dez} other{?}}",
+  "@monthShort": {
+    "description": "Short month name under the Ano chart points. Not DateFormat.MMM, which gives 'out.' in pt.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "description": "m1 … m12."
+      }
+    }
+  },
+  "metricsAverageLabel": "média geral",
+  "@metricsAverageLabel": {
+    "description": "Label of the overall average tile."
+  },
+  "metricsAverageSemantics": "Média geral: {value}",
+  "@metricsAverageSemantics": {
+    "description": "Screen reader label of the overall average tile.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "description": "habitDetailStatPercent or habitDetailStatEmpty."
+      }
+    }
+  },
+  "metricsTrendUp": "+{points}",
+  "@metricsTrendUp": {
+    "description": "Trend tile value when the rate went up.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "description": "Percentage points, at least 1."
+      }
+    }
+  },
+  "metricsTrendDown": "−{points}",
+  "@metricsTrendDown": {
+    "description": "Trend tile value when the rate went down (a minus sign, not a hyphen).",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "description": "Percentage points, at least 1."
+      }
+    }
+  },
+  "metricsTrendFlat": "0",
+  "@metricsTrendFlat": {
+    "description": "Trend tile value when the rate did not change."
+  },
+  "metricsTrendLabel": "{period, select, week{pts vs. semana passada} month{pts vs. mês anterior} year{pts vs. ano anterior} other{pts vs. semana passada}}",
+  "@metricsTrendLabel": {
+    "description": "Label of the trend tile.",
+    "placeholders": {
+      "period": {
+        "type": "String",
+        "description": "week, month or year."
+      }
+    }
+  },
+  "metricsTrendChange": "{direction, select, up{{points, plural, =1{mais 1 ponto} other{mais {points} pontos}}} down{{points, plural, =1{menos 1 ponto} other{menos {points} pontos}}} other{sem variação}}",
+  "@metricsTrendChange": {
+    "description": "The change part of the trend tile's screen reader label.",
+    "placeholders": {
+      "direction": {
+        "type": "String",
+        "description": "up, down or flat."
+      },
+      "points": {
+        "type": "int",
+        "description": "Percentage points (0 when flat)."
+      }
+    }
+  },
+  "metricsTrendComparedTo": "{period, select, week{em relação à semana passada} month{em relação ao mês anterior} year{em relação ao ano anterior} other{em relação à semana passada}}",
+  "@metricsTrendComparedTo": {
+    "description": "The comparison part of the trend tile's screen reader label.",
+    "placeholders": {
+      "period": {
+        "type": "String",
+        "description": "week, month or year."
+      }
+    }
+  },
+  "metricsTrendSemantics": "Variação: {change} {comparedTo}",
+  "@metricsTrendSemantics": {
+    "description": "Screen reader label of the trend tile.",
+    "placeholders": {
+      "change": {
+        "type": "String",
+        "description": "metricsTrendChange."
+      },
+      "comparedTo": {
+        "type": "String",
+        "description": "metricsTrendComparedTo."
+      }
+    }
+  },
+  "metricsTrendSemanticsEmpty": "Variação: sem dados",
+  "@metricsTrendSemanticsEmpty": {
+    "description": "Screen reader label of the trend tile when either rate is empty."
+  },
+  "metricsCheckInsLabel": "{count, plural, =0{check-ins} =1{check-in} other{check-ins}}",
+  "@metricsCheckInsLabel": {
+    "description": "Label of the check-ins tile. Uses =0 and =1, never one (pt one also matches 0).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Check-ins in the period."
+      }
+    }
+  },
+  "metricsCheckInsSemantics": "{count, plural, =0{0 check-ins} =1{1 check-in} other{{count} check-ins}}",
+  "@metricsCheckInsSemantics": {
+    "description": "Screen reader label of the check-ins tile. Uses =0 and =1, never one (pt one also matches 0).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Check-ins in the period."
+      }
+    }
+  },
+  "metricsChartTitle": "Desempenho geral",
+  "@metricsChartTitle": {
+    "description": "Title of the line chart card."
+  },
+  "metricsChartCaption": "% de hábitos cumpridos",
+  "@metricsChartCaption": {
+    "description": "Caption of the line chart card."
+  },
+  "metricsChartPoint": "{label} {percent}%",
+  "@metricsChartPoint": {
+    "description": "One point of the chart's screen reader summary, e.g. 'Sex 20%'.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "description": "The point label."
+      },
+      "percent": {
+        "type": "int",
+        "description": "The point's rate."
+      }
+    }
+  },
+  "metricsChartPointEmpty": "{label} sem dados",
+  "@metricsChartPointEmpty": {
+    "description": "A chart point with no counted habit-day in the screen reader summary.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "description": "The point label."
+      }
+    }
+  },
+  "metricsChartSemantics": "Desempenho geral, {period}: {points}",
+  "@metricsChartSemantics": {
+    "description": "Screen reader summary of the chart.",
+    "placeholders": {
+      "period": {
+        "type": "String",
+        "description": "metricsPeriodName."
+      },
+      "points": {
+        "type": "String",
+        "description": "metricsChartPoint / metricsChartPointEmpty joined with ', '."
+      }
+    }
+  },
+  "metricsChartEmpty": "Seus dados aparecem aqui depois do primeiro dia.",
+  "@metricsChartEmpty": {
+    "description": "Chart card text when the period has no counted habit-day."
+  },
+  "metricsByHabitTitle": "Por hábito",
+  "@metricsByHabitTitle": {
+    "description": "Title of the per-habit card."
+  },
+  "metricsNoActiveHabits": "Nenhum hábito ativo.",
+  "@metricsNoActiveHabits": {
+    "description": "Per-habit card text with only archived habits."
+  },
+  "metricsHabitRate": "{percent}% de conclusão",
+  "@metricsHabitRate": {
+    "description": "Rate part of a per-habit row's screen reader label.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "description": "The habit's rate in the period."
+      }
+    }
+  },
+  "metricsHabitRateEmpty": "sem dados de conclusão",
+  "@metricsHabitRateEmpty": {
+    "description": "Rate part of a per-habit row's screen reader label with no counted day."
+  },
+  "metricsHabitStreak": "{count, plural, =0{sem sequência} =1{sequência de 1 dia} other{sequência de {count} dias}}",
+  "@metricsHabitStreak": {
+    "description": "Streak part of a per-habit row's screen reader label. Uses =0 and =1, never one.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Current streak."
+      }
+    }
+  },
+  "metricsHabitRowLabel": "{name}: {rate}, {streak}. Abrir detalhes.",
+  "@metricsHabitRowLabel": {
+    "description": "Screen reader label of a per-habit row.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "Habit name."
+      },
+      "rate": {
+        "type": "String",
+        "description": "metricsHabitRate or metricsHabitRateEmpty."
+      },
+      "streak": {
+        "type": "String",
+        "description": "metricsHabitStreak."
+      }
+    }
+  },
+  "metricsInsightTitle": "Ponto de atenção",
+  "@metricsInsightTitle": {
+    "description": "Title of the insight card."
+  },
+  "metricsInsightWeekday": "{day, select, mon{às segundas} tue{às terças} wed{às quartas} thu{às quintas} fri{às sextas} sat{aos sábados} sun{aos domingos} other{nesse dia}}",
+  "@metricsInsightWeekday": {
+    "description": "Weekday phrase of the insight body.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "ISO weekday key: mon, tue, wed, thu, fri, sat or sun."
+      }
+    }
+  },
+  "metricsInsightBody": "“{name}” é o hábito que mais escapa {onWeekday}.",
+  "@metricsInsightBody": {
+    "description": "Insight card body.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "Habit name."
+      },
+      "onWeekday": {
+        "type": "String",
+        "description": "metricsInsightWeekday."
+      }
+    }
+  },
+  "metricsInsightSuggestion": "Que tal planejar esse dia com mais carinho?",
+  "@metricsInsightSuggestion": {
+    "description": "Insight card closing line."
   }
 }

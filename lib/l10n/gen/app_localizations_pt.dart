@@ -650,4 +650,232 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get metricsSubtitle => 'Seu progresso';
+
+  @override
+  String get metricsPeriodSelectorLabel => 'Período';
+
+  @override
+  String metricsPeriodTab(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'Semana',
+      'month': 'Mês',
+      'year': 'Ano',
+      'other': 'Semana',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String metricsPeriodName(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'semana',
+      'month': 'mês',
+      'year': 'ano',
+      'other': 'semana',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String monthShort(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      'm1': 'Jan',
+      'm2': 'Fev',
+      'm3': 'Mar',
+      'm4': 'Abr',
+      'm5': 'Mai',
+      'm6': 'Jun',
+      'm7': 'Jul',
+      'm8': 'Ago',
+      'm9': 'Set',
+      'm10': 'Out',
+      'm11': 'Nov',
+      'm12': 'Dez',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get metricsAverageLabel => 'média geral';
+
+  @override
+  String metricsAverageSemantics(String value) {
+    return 'Média geral: $value';
+  }
+
+  @override
+  String metricsTrendUp(int points) {
+    return '+$points';
+  }
+
+  @override
+  String metricsTrendDown(int points) {
+    return '−$points';
+  }
+
+  @override
+  String get metricsTrendFlat => '0';
+
+  @override
+  String metricsTrendLabel(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'pts vs. semana passada',
+      'month': 'pts vs. mês anterior',
+      'year': 'pts vs. ano anterior',
+      'other': 'pts vs. semana passada',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String metricsTrendChange(String direction, int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'mais $points pontos',
+      one: 'mais 1 ponto',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'menos $points pontos',
+      one: 'menos 1 ponto',
+    );
+    String _temp2 = intl.Intl.selectLogic(direction, {
+      'up': '$_temp0',
+      'down': '$_temp1',
+      'other': 'sem variação',
+    });
+    return '$_temp2';
+  }
+
+  @override
+  String metricsTrendComparedTo(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'em relação à semana passada',
+      'month': 'em relação ao mês anterior',
+      'year': 'em relação ao ano anterior',
+      'other': 'em relação à semana passada',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String metricsTrendSemantics(String change, String comparedTo) {
+    return 'Variação: $change $comparedTo';
+  }
+
+  @override
+  String get metricsTrendSemanticsEmpty => 'Variação: sem dados';
+
+  @override
+  String metricsCheckInsLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'check-ins',
+      one: 'check-in',
+      zero: 'check-ins',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String metricsCheckInsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count check-ins',
+      one: '1 check-in',
+      zero: '0 check-ins',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get metricsChartTitle => 'Desempenho geral';
+
+  @override
+  String get metricsChartCaption => '% de hábitos cumpridos';
+
+  @override
+  String metricsChartPoint(String label, int percent) {
+    return '$label $percent%';
+  }
+
+  @override
+  String metricsChartPointEmpty(String label) {
+    return '$label sem dados';
+  }
+
+  @override
+  String metricsChartSemantics(String period, String points) {
+    return 'Desempenho geral, $period: $points';
+  }
+
+  @override
+  String get metricsChartEmpty =>
+      'Seus dados aparecem aqui depois do primeiro dia.';
+
+  @override
+  String get metricsByHabitTitle => 'Por hábito';
+
+  @override
+  String get metricsNoActiveHabits => 'Nenhum hábito ativo.';
+
+  @override
+  String metricsHabitRate(int percent) {
+    return '$percent% de conclusão';
+  }
+
+  @override
+  String get metricsHabitRateEmpty => 'sem dados de conclusão';
+
+  @override
+  String metricsHabitStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sequência de $count dias',
+      one: 'sequência de 1 dia',
+      zero: 'sem sequência',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String metricsHabitRowLabel(String name, String rate, String streak) {
+    return '$name: $rate, $streak. Abrir detalhes.';
+  }
+
+  @override
+  String get metricsInsightTitle => 'Ponto de atenção';
+
+  @override
+  String metricsInsightWeekday(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'mon': 'às segundas',
+      'tue': 'às terças',
+      'wed': 'às quartas',
+      'thu': 'às quintas',
+      'fri': 'às sextas',
+      'sat': 'aos sábados',
+      'sun': 'aos domingos',
+      'other': 'nesse dia',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String metricsInsightBody(String name, String onWeekday) {
+    return '“$name” é o hábito que mais escapa $onWeekday.';
+  }
+
+  @override
+  String get metricsInsightSuggestion =>
+      'Que tal planejar esse dia com mais carinho?';
 }

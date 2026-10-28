@@ -4,8 +4,8 @@ import 'package:habloom/app/home_shell.dart';
 import 'package:habloom/features/habits/presentation/agenda_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_detail_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
+import 'package:habloom/features/habits/presentation/metrics_screen.dart';
 import 'package:habloom/features/habits/presentation/today_screen.dart';
-import 'package:habloom/features/metrics/presentation/metrics_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'router.g.dart';
@@ -29,10 +29,17 @@ abstract final class AppRoutes {
 
   /// Habit detail opened from the Agenda branch. Edit opens under it.
   static String agendaHabitDetail(String habitId) => '/agenda/habits/$habitId';
+
+  /// New habit opened from the Metrics branch.
+  static const metricsNewHabit = '/metrics/habits/new';
+
+  /// Habit detail opened from the Metrics branch. Edit opens under it.
+  static String metricsHabitDetail(String habitId) =>
+      '/metrics/habits/$habitId';
 }
 
 /// New habit, Habit detail and Edit habit, on the root navigator (they cover
-/// the bottom bar). Mounted under both `/today` and `/agenda`, so each tab
+/// the bottom bar). Mounted under `/today`, `/agenda` and `/metrics`, so each tab
 /// opens them in its own branch and keeps its state underneath.
 List<RouteBase> _habitRoutes() => [
   GoRoute(
@@ -101,6 +108,7 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: AppRoutes.metrics,
                 builder: (context, state) => const MetricsScreen(),
+                routes: _habitRoutes(),
               ),
             ],
           ),
