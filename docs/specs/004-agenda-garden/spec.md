@@ -1,6 +1,6 @@
 # 004. Agenda: garden calendar
 
-- **Status:** Approved
+- **Status:** In progress
 - **Roadmap:** Phase 1, row 004 ([roadmap](../../product/roadmap.md)); features [F5. Garden agenda](../../product/features.md#f5-garden-agenda), [F1. Daily habits](../../product/features.md#f1-daily-habits) (past-day editing)
 - **Related ADRs:** [0004](../../adr/0004-feature-first-architecture.md), [0006](../../adr/0006-local-date-checkins-and-derived-streaks.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -131,23 +131,23 @@ All touch targets ≥ 48×48 dp; stroke icons only (the flower is the existing a
 
 ## Acceptance criteria
 
-- [ ] AC1 (domain, table-tested): garden level is `soil` for 0 of N and 0 of 0, `sprout` for 1 of 3 and 2 of 5, `leaves` for 1 of 2, 3 of 5 and 4 of 5, `flower` for N of N (N ≥ 1).
-- [ ] AC2 (domain): a habit counts on a date only if it is not deleted, the date is a scheduled day on or after its start date, and it is not archived or the date is before its archive date; check-ins where it does not count are ignored.
-- [ ] AC3 (domain): for today, done/total equals the Today progress; unchecked habits today are pending, not missed; future dates have no level.
-- [ ] AC4 (domain): a month grid is Monday first, has one cell per date of the month plus empty leading/trailing cells, and the flowered-days count includes only `flower` dates up to today.
-- [ ] AC5: Given the Agenda tab, when it opens, then the current month is shown with today selected and outlined, and each past date shows the look of its level.
-- [ ] AC6: Given a first habit started in August and today in October, then the user can go back to August and not before, and not forward past October; the buttons are disabled at the ends. With no habits, both are disabled.
-- [ ] AC7: Given a past date with 3 of 5 habits done, when the user taps it, then the day details show the weekday and date, "3 de 5" and the five habits, done ones checked and missed ones muted.
-- [ ] AC8: Given yesterday with a scheduled habit unchecked, when the user taps its circle in the day details, then a check-in exists for that date, the count, the cell's level and the banner update at once, and Today and Habit detail reflect it; tapping again soft-deletes it.
-- [ ] AC9: Dates older than 7 days, future dates, and archived habits cannot be changed from the Agenda (their circles are not buttons).
-- [ ] AC10: Given a future date of the current month, when the user taps it, then the day details list the habits scheduled that day with "N programados" and nothing can be marked.
-- [ ] AC11: Given a habit archived on the 10th, then it counts on scheduled dates before the 10th (shown with "Arquivado", read-only) and not from the 10th on; after restoring it, it counts on all its scheduled dates.
-- [ ] AC12: When the user taps the name area of a row, then that habit's Habit detail opens; back returns to the Agenda with the same month and day selected.
-- [ ] AC13: Given a month with 7 `flower` dates up to today, then the banner reads "7 dias floridos em <mês>"; with 1, "1 dia florido em <mês>"; with 0, "Nenhum dia florido em <mês> ainda".
-- [ ] AC14: Given the app open on the Agenda at 23:59, when the clock passes midnight, then today's outline, the editable window and today's level follow the new date.
-- [ ] AC15: Given no habits, then the empty state with "Criar hábito" is shown and tapping it opens New habit.
-- [ ] AC16: Every date cell has an accessible label with the date, progress and level (or scheduled count), and a target at least 48 dp tall spanning its column; month buttons are labelled "Mês anterior" / "Próximo mês"; editable circles have 48×48 dp targets and the Today labels.
-- [ ] AC17: All new strings exist in pt-BR and en-US with correct plural forms; no emoji; no raw colors in widgets.
+- [x] AC1 (domain, table-tested): garden level is `soil` for 0 of N and 0 of 0, `sprout` for 1 of 3 and 2 of 5, `leaves` for 1 of 2, 3 of 5 and 4 of 5, `flower` for N of N (N ≥ 1).
+- [x] AC2 (domain): a habit counts on a date only if it is not deleted, the date is a scheduled day on or after its start date, and it is not archived or the date is before its archive date; check-ins where it does not count are ignored.
+- [x] AC3 (domain): for today, done/total equals the Today progress; unchecked habits today are pending, not missed; future dates have no level.
+- [x] AC4 (domain): a month grid is Monday first, has one cell per date of the month plus empty leading/trailing cells, and the flowered-days count includes only `flower` dates up to today.
+- [x] AC5: Given the Agenda tab, when it opens, then the current month is shown with today selected and outlined, and each past date shows the look of its level.
+- [x] AC6: Given a first habit started in August and today in October, then the user can go back to August and not before, and not forward past October; the buttons are disabled at the ends. With no habits, both are disabled.
+- [x] AC7: Given a past date with 3 of 5 habits done, when the user taps it, then the day details show the weekday and date, "3 de 5" and the five habits, done ones checked and missed ones muted.
+- [x] AC8: Given yesterday with a scheduled habit unchecked, when the user taps its circle in the day details, then a check-in exists for that date, the count, the cell's level and the banner update at once, and Today and Habit detail reflect it; tapping again soft-deletes it.
+- [x] AC9: Dates older than 7 days, future dates, and archived habits cannot be changed from the Agenda (their circles are not buttons).
+- [x] AC10: Given a future date of the current month, when the user taps it, then the day details list the habits scheduled that day with "N programados" and nothing can be marked.
+- [x] AC11: Given a habit archived on the 10th, then it counts on scheduled dates before the 10th (shown with "Arquivado", read-only) and not from the 10th on; after restoring it, it counts on all its scheduled dates.
+- [x] AC12: When the user taps the name area of a row, then that habit's Habit detail opens; back returns to the Agenda with the same month and day selected.
+- [x] AC13: Given a month with 7 `flower` dates up to today, then the banner reads "7 dias floridos em <mês>"; with 1, "1 dia florido em <mês>"; with 0, "Nenhum dia florido em <mês> ainda".
+- [x] AC14: Given the app open on the Agenda at 23:59, when the clock passes midnight, then today's outline, the editable window and today's level follow the new date.
+- [x] AC15: Given no habits, then the empty state with "Criar hábito" is shown and tapping it opens New habit.
+- [x] AC16: Every date cell has an accessible label with the date, progress and level (or scheduled count), and a target at least 48 dp tall spanning its column; month buttons are labelled "Mês anterior" / "Próximo mês"; editable circles have 48×48 dp targets and the Today labels.
+- [x] AC17: All new strings exist in pt-BR and en-US with correct plural forms; no emoji; no raw colors in widgets.
 
 ## Open questions
 
@@ -164,3 +164,4 @@ None. Resolved on 2026-10-28:
 ## Changelog
 
 - 2026-10-28: created; open questions OQ1–OQ7 resolved with the product owner; approved.
+- 2026-10-28: `/verify 004`: quality gate green (775 tests), AC1–AC17 proven by automated tests. Status stays In progress until the emulator check (tasks T24) is confirmed.

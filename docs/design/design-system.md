@@ -31,6 +31,11 @@ Light, warm and welcoming, built on a garden and growth metaphor. Stroke (outlin
 | `checkOutline` | `#948A79` | Unchecked check circle border (3.40:1 on `surface`; the canvas's `#CFC6B5` is 1.69:1) |
 | `primaryText` | `#1F5C39` | Text in the highlighted shield level tile on Habit detail (6.75:1 on `primarySoft`; `primary` is 4.29:1) |
 | `barSoft` | `#9CC7AC` | Weekly chart bars of incomplete weeks (decorative: each value is printed and announced) |
+| `gardenSoil` | `#F1ECE2` | Agenda `soil` tile and legend swatch; number `textSecondary` (4.74:1) |
+| `gardenSprout` | `#DCEBDF` | Agenda `sprout` tile; number and sprout icon `primaryText` (6.42:1) |
+| `gardenLeaves` | `#A9D0B5` | Agenda `leaves` tile; number and leaf icon `primaryText` (4.67:1) |
+
+Garden calendar (Agenda): the `flower` tile is `primary` with an `onPrimary` number and the flower accent (`FlowerIcon`, the logo's flower); a future date has no fill, a 1 dp `outline` border and a `textSecondary` number. Today's ring (2 dp dashed `primary`) and the selected ring (2 dp solid `textPrimary`, which wins) are drawn **outside** the tile with a 2 dp gap, on the card's `surface`, so they stay visible on a `flower` day. Adjacent tints are close (soil vs sprout 1.05:1), so levels are also told apart by the icon (none / sprout / leaf / flower), the legend and each cell's label.
 
 The canvas uses `#E3F0E6` for the progress card subline; it is 4.29:1 on `primary`, below 4.5:1, so the subline uses `onPrimary`.
 

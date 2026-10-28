@@ -232,3 +232,14 @@ Supporting tests:
 - **Today and selected rings outside the tile** take 4 dp of each cell. At 360 dp the column is about 43 dp, so the tile is about 35 dp wide and 44 dp tall, which still fits the number and a 20 dp icon. A widget test at 360 dp checks for no overflow.
 - **`habits/presentation` keeps growing** (Today, Habit detail, now Agenda). See spec point 1; spec 005 is the natural moment for an ADR if Metrics needs the same widgets.
 - **Spec 003 tests that open Edit** go through the changed `_openEdit`. Mitigation: run the full suite in the same task as the router change.
+
+## Implementation notes
+
+Where the code differs from (or adds to) the plan above:
+
+- **`AgendaViewController.show(YearMonth)`** is public. The month buttons call `show(page.month ± 1)`, stepping from the page's clamped month, so a view month left outside the range (the oldest habit deleted) never needs extra taps. `showPreviousMonth` / `showNextMonth` stay and call it. `select(date)` also shows the date's month.
+- **Haptic.** `CheckToggle` already gives the light haptic, so the screen's `_toggle(habit, date)` only calls `checkInActions.toggle` and swallows `CheckInNotEditableException` (one `lightImpact` per tap, as on Today).
+- **`CheckCircle(muted: true)`** uses an `outlineStrong` border: the decorative circle of future rows (spec point 4).
+- **`GardenTile`** (public, in `garden_day_cell.dart`) draws a level's look and is shared by the calendar cell and the legend swatches.
+- **Month buttons** are `IconButton`s whose tooltip is their accessible name (semantics `tooltip`, which `labeledTapTargetGuideline` accepts).
+- The `GardenDayCell` today ring is a `CustomPaint` foreground painter (`_DashedRingPainter`); the selected ring is a foreground `DecoratedBox` border.
