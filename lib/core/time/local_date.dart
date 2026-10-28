@@ -68,6 +68,9 @@ final class LocalDate implements Comparable<LocalDate> {
   /// ISO weekday: Monday is 1 and Sunday is 7, matching `DateTime.monday`.
   int get weekday => _utc.weekday;
 
+  /// The Monday of this date's week (weeks run Monday to Sunday).
+  LocalDate get mondayOfWeek => minusDays(weekday - DateTime.monday);
+
   LocalDate plusDays(int days) =>
       LocalDate._fromUtc(DateTime.utc(year, month, day + days));
 
