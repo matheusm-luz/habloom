@@ -5,7 +5,7 @@ import 'package:habloom/app/router.dart';
 import 'package:habloom/app/theme/app_colors.dart';
 import 'package:habloom/app/theme/app_typography.dart';
 import 'package:habloom/core/widgets/placeholder_view.dart';
-import 'package:habloom/features/agenda/presentation/agenda_screen.dart';
+import 'package:habloom/features/habits/presentation/agenda_screen.dart';
 import 'package:habloom/features/habits/presentation/today_screen.dart';
 import 'package:habloom/features/metrics/presentation/metrics_screen.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -91,12 +91,13 @@ void main() {
 
   testWidgets('screen title uses Bricolage Grotesque', (tester) async {
     await pumpHabloomApp(tester);
-    // Today is a real screen since spec 001; Agenda is still a placeholder.
-    await _tapTab(tester, 'Agenda');
+    // Today and Agenda are real screens (specs 001, 004); Metrics is still
+    // a placeholder.
+    await _tapTab(tester, 'Métricas');
 
     final title = find.descendant(
       of: find.byType(PlaceholderView),
-      matching: find.text('Agenda'),
+      matching: find.text('Métricas'),
     );
     final rendered = tester.widget<RichText>(
       find.descendant(of: title, matching: find.byType(RichText)),

@@ -15,7 +15,7 @@ Each MVP item is one spec in [docs/specs/](../specs/). Order matters: later spec
 | 001-habits-and-today | Habit entity + DB tables, create/edit/archive habit (New habit screen), Today list | 000 |
 | 002-checkins-streaks-shield | Check-in toggle, streak + shield engine (pure Dart), at-risk state, progress ring | 001 |
 | 003-habit-detail | Detail screen: streak, best, shield, per-habit stats and charts | 002 |
-| 004-agenda-garden | Monthly garden calendar, day details sheet | 002 |
+| 004-agenda-garden | Monthly garden calendar, day details card | 002 |
 | 005-metrics | Overall charts (week/month/year), per-habit rates, 6-week grid, insights | 002 |
 | 006-reminders | Local notifications per habit, permissions | 001 |
 | 007-backup | Auto Backup config, JSON export/import | 002 |

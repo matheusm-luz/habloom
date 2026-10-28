@@ -6,8 +6,8 @@ enum DayProgressState { notStarted, inProgress, complete }
 /// Today's progress: habits in "Seus hábitos" with a check-in today
 /// ([done]) out of the habits in "Seus hábitos" ([total]).
 ///
-/// Lives in `habits/domain` while Today owns it; spec 004 (Agenda) may move
-/// it.
+/// Lives in `habits/domain`; the Agenda (spec 004) reuses it for the
+/// progress of every date.
 @immutable
 final class DailyProgress {
   const new({required this.done, required this.total});

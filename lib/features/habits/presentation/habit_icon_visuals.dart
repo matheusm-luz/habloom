@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/year_month.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
@@ -72,8 +73,16 @@ String scheduleSummary(Schedule schedule, AppLocalizations l10n) =>
 String longDate(AppLocalizations l10n, LocalDate date) => l10n.dateLong(
   weekdayLongName(l10n, date.weekday),
   date.day,
-  DateFormat.MMMM(l10n.localeName).format(DateTime(date.year, date.month)),
+  monthName(l10n, YearMonth.of(date)),
 );
+
+/// "15 de outubro" / "October 15".
+String dayMonth(AppLocalizations l10n, LocalDate date) =>
+    l10n.agendaDayMonth(date.day, monthName(l10n, YearMonth.of(date)));
+
+/// The month's name as used inside a sentence: "outubro" / "October".
+String monthName(AppLocalizations l10n, YearMonth month) =>
+    DateFormat.MMMM(l10n.localeName).format(DateTime(month.year, month.month));
 
 /// A week's label from its Monday: "13/10" / "10/13".
 String weekLabel(AppLocalizations l10n, LocalDate monday) => DateFormat(

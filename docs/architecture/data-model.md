@@ -61,8 +61,9 @@ Key/value table (`key` TEXT PK, `value` TEXT JSON): onboarding done, first weekd
 | Value | Computed from | Where |
 |---|---|---|
 | Streak, best streak, shield level, at-risk | habit schedule + check-ins + today | `features/streaks/domain/streak_calculator.dart` |
-| Daily progress | habits scheduled today + today's check-ins | `features/habits/domain/daily_progress.dart` (Today owns it for now; spec 004 may move it to `agenda/`) |
-| Garden level | scheduled habits + check-ins for a date | `features/agenda/domain/` |
+| Daily progress | habits scheduled today + today's check-ins | `features/habits/domain/daily_progress.dart` (stays there; the Agenda reuses it for every date) |
+| Garden level | done / total of the habits that count on a date (`Habit.countsOn`) | `features/agenda/domain/garden_level.dart` |
+| Per-date progress, flowered days, day details | habits + check-ins + today, for one month | `features/agenda/domain/agenda_page.dart` |
 | Per-habit completion rate, times done, days since start | habit schedule + start date + check-ins + today | `features/metrics/domain/habit_stats.dart` |
 | 6-week grid (done / missed / pending / not scheduled) | habit schedule + start date + check-ins + today | `features/metrics/domain/recent_weeks_grid.dart` |
 | Done days per week (8 weeks) | habit schedule + start date + check-ins + today | `features/metrics/domain/weekly_done_series.dart` |

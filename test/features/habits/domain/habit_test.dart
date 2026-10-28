@@ -43,6 +43,51 @@ void main() {
     });
   });
 
+  group('archivedOn', () {
+    test('is null for an active habit', () {
+      expect(habit().archivedOn, isNull);
+    });
+
+    test('is the local date of archivedAt', () {
+      final archivedAt = DateTime(2026, 10, 20, 9).toUtc();
+      expect(habit(archivedAt: archivedAt).archivedOn, LocalDate(2026, 10, 20));
+    });
+
+    test('does not shift late in the local day', () {
+      final archivedAt = DateTime(2026, 10, 20, 23, 50).toUtc();
+      expect(habit(archivedAt: archivedAt).archivedOn, LocalDate(2026, 10, 20));
+    });
+  });
+
+  group('countsOn', () {
+    // Archived on Wednesday 2026-10-21.
+    final archived = habit(archivedAt: DateTime(2026, 10, 21, 9).toUtc());
+
+    test('is false before the start date', () {
+      expect(habit().countsOn(LocalDate(2026, 10, 12)), isFalse);
+    });
+
+    test('is false on an unscheduled weekday', () {
+      expect(habit().countsOn(LocalDate(2026, 10, 15)), isFalse);
+    });
+
+    test('is true on a scheduled day before the archive date', () {
+      expect(archived.countsOn(LocalDate(2026, 10, 19)), isTrue);
+    });
+
+    test('is false on the archive date and after', () {
+      expect(archived.countsOn(LocalDate(2026, 10, 21)), isFalse);
+      expect(archived.countsOn(LocalDate(2026, 10, 23)), isFalse);
+    });
+
+    test('an active habit counts on every scheduled day from its start', () {
+      for (var i = 0; i < 28; i++) {
+        final date = LocalDate(2026, 10, 14).plusDays(i);
+        expect(habit().countsOn(date), habit().isScheduledOn(date));
+      }
+    });
+  });
+
   test('equality is by value', () {
     expect(habit(), habit());
     expect(habit().copyWith(name: 'Correr'), isNot(habit()));

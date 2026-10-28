@@ -709,6 +709,108 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Semana de {date}: antes do início'**
   String habitDetailBarBeforeStart(String date);
+
+  /// Small muted line above the month title on the Agenda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu jardim de hábitos'**
+  String get agendaSubtitle;
+
+  /// Tooltip and screen reader label of the previous month button.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mês anterior'**
+  String get agendaPreviousMonth;
+
+  /// Tooltip and screen reader label of the next month button.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo mês'**
+  String get agendaNextMonth;
+
+  /// Legend label of a garden level.
+  ///
+  /// In pt, this message translates to:
+  /// **'{level, select, soil{Terra} sprout{Broto} leaves{Folhas} flower{Flor} other{}}'**
+  String agendaLevelLegend(String level);
+
+  /// Garden level inside a sentence (cell screen reader label).
+  ///
+  /// In pt, this message translates to:
+  /// **'{level, select, soil{terra} sprout{broto} leaves{folhas} flower{flor} other{}}'**
+  String agendaLevelName(String level);
+
+  /// Day and month, e.g. '15 de outubro'.
+  ///
+  /// In pt, this message translates to:
+  /// **'{day} de {month}'**
+  String agendaDayMonth(int day, String month);
+
+  /// Prefix for today's date, e.g. 'Hoje, 15 de outubro'.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hoje, {date}'**
+  String agendaToday(String date);
+
+  /// Screen reader label of a past or today garden cell, e.g. 'Quarta, 14 de outubro: 3 de 5 hábitos, folhas'. Uses =1, never one; total is at least 1.
+  ///
+  /// In pt, this message translates to:
+  /// **'{total, plural, =1{{date}: {done} de 1 hábito, {level}} other{{date}: {done} de {total} hábitos, {level}}}'**
+  String agendaCellProgress(String date, int done, int total, String level);
+
+  /// Screen reader label of a garden cell with no habit counted.
+  ///
+  /// In pt, this message translates to:
+  /// **'{date}: nenhum hábito programado'**
+  String agendaCellNoHabits(String date);
+
+  /// Screen reader label of a future garden cell. Uses =1, never one; count is at least 1.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{{date}: 1 hábito programado} other{{date}: {count} hábitos programados}}'**
+  String agendaCellScheduled(String date, int count);
+
+  /// Done count in the day details, e.g. '3 de 5'.
+  ///
+  /// In pt, this message translates to:
+  /// **'{done} de {total}'**
+  String agendaDayCount(int done, int total);
+
+  /// Scheduled count of a future date in the day details. Uses =1, never one; count is at least 1.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 programado} other{{count} programados}}'**
+  String agendaDayScheduled(int count);
+
+  /// Hint under the day details title when a row can be toggled.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no círculo para marcar'**
+  String get agendaTapCircleHint;
+
+  /// Day details text when no date is selected.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em um dia para ver seus hábitos.'**
+  String get agendaSelectDayHint;
+
+  /// Day details text for a date with no habit counted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum hábito programado neste dia.'**
+  String get agendaNoHabitsOnDay;
+
+  /// Screen reader label of a read-only day details circle, e.g. 'Ler: cumprido'.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name}: {state}'**
+  String agendaRowStateLabel(String name, String state);
+
+  /// Flowered-days banner. Uses =0 and =1, never one (pt one also matches 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nenhum dia florido em {month} ainda} =1{1 dia florido em {month}} other{{count} dias floridos em {month}}}'**
+  String agendaFloweredDays(int count, String month);
 }
 
 class _AppLocalizationsDelegate

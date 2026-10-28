@@ -73,6 +73,15 @@ abstract final class AppColors {
   /// and announced).
   static const barSoft = Color(0xFF9CC7AC);
 
+  /// Agenda `soil` garden tile; its number is [textSecondary] (4.74:1).
+  static const gardenSoil = Color(0xFFF1ECE2);
+
+  /// Agenda `sprout` garden tile; number and icon [primaryText] (6.42:1).
+  static const gardenSprout = Color(0xFFDCEBDF);
+
+  /// Agenda `leaves` garden tile; number and icon [primaryText] (4.67:1).
+  static const gardenLeaves = Color(0xFFA9D0B5);
+
   // Habit accents (icon foreground on its tint). Icon-on-tint contrast is at
   // least 4.2:1 for every pair.
 

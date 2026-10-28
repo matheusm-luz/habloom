@@ -538,4 +538,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String habitDetailBarBeforeStart(String date) {
     return 'Week of $date: before start';
   }
+
+  @override
+  String get agendaSubtitle => 'Your habit garden';
+
+  @override
+  String get agendaPreviousMonth => 'Previous month';
+
+  @override
+  String get agendaNextMonth => 'Next month';
+
+  @override
+  String agendaLevelLegend(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'soil': 'Soil',
+      'sprout': 'Sprout',
+      'leaves': 'Leaves',
+      'flower': 'Flower',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agendaLevelName(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'soil': 'soil',
+      'sprout': 'sprout',
+      'leaves': 'leaves',
+      'flower': 'flower',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agendaDayMonth(int day, String month) {
+    return '$month $day';
+  }
+
+  @override
+  String agendaToday(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String agendaCellProgress(String date, int done, int total, String level) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$date: $done of $total habits, $level',
+      one: '$date: $done of 1 habit, $level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agendaCellNoHabits(String date) {
+    return '$date: no habits scheduled';
+  }
+
+  @override
+  String agendaCellScheduled(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$date: $count habits scheduled',
+      one: '$date: 1 habit scheduled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agendaDayCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String agendaDayScheduled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scheduled',
+      one: '1 scheduled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agendaTapCircleHint => 'Tap the circle to mark';
+
+  @override
+  String get agendaSelectDayHint => 'Tap a day to see your habits.';
+
+  @override
+  String get agendaNoHabitsOnDay => 'No habits scheduled on this day.';
+
+  @override
+  String agendaRowStateLabel(String name, String state) {
+    return '$name: $state';
+  }
+
+  @override
+  String agendaFloweredDays(int count, String month) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in bloom in $month',
+      one: '1 day in bloom in $month',
+      zero: 'No days in bloom in $month yet',
+    );
+    return '$_temp0';
+  }
 }

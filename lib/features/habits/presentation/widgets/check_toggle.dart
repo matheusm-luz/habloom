@@ -12,8 +12,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 /// circle. Screen readers get a toggle button ("Marcar como feito: Ler" /
 /// "Desmarcar: Ler") with its checked state.
 ///
-/// A tap gives a light haptic, then calls [onToggle]. The change animates,
-/// unless the platform asks to disable animations.
+/// A tap gives a light haptic, then calls [onToggle]. The circle itself is
+/// a [CheckCircle].
 class CheckToggle extends StatelessWidget {
   const new({
     required this.checked,
@@ -26,11 +26,6 @@ class CheckToggle extends StatelessWidget {
   final String habitName;
   final VoidCallback onToggle;
 
-  static const double _circleSize = 44;
-  static const double _borderWidth = 2;
-  static const double _iconSize = 22;
-  static const Duration _duration = Duration(milliseconds: 200);
-
   void _handleTap() {
     unawaited(HapticFeedback.lightImpact());
     onToggle();
@@ -39,8 +34,6 @@ class CheckToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final colors = context.habloomColors;
-    final animate = !MediaQuery.disableAnimationsOf(context);
     return Semantics(
       container: true,
       button: true,
@@ -56,30 +49,50 @@ class CheckToggle extends StatelessWidget {
           child: InkResponse(
             onTap: _handleTap,
             radius: AppSizes.minTouchTarget / 2,
-            child: AnimatedContainer(
-              duration: animate ? _duration : Duration.zero,
-              curve: Curves.easeOut,
-              width: _circleSize,
-              height: _circleSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: checked ? colors.primary : colors.surface,
-                border: Border.all(
-                  color: checked ? colors.primary : colors.checkOutline,
-                  width: _borderWidth,
-                ),
-              ),
-              child: checked
-                  ? Icon(
-                      LucideIcons.check,
-                      size: _iconSize,
-                      color: colors.onPrimary,
-                    )
-                  : null,
-            ),
+            child: CheckCircle(checked: checked),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The 44 dp check circle without a target or semantics: an outline when
+/// not done ([muted]: the lighter `outlineStrong` outline of a state that
+/// does not apply yet), filled primary with a check mark when done. The
+/// change animates, unless the platform asks to disable animations.
+class CheckCircle extends StatelessWidget {
+  const new({required this.checked, this.muted = false, super.key});
+
+  final bool checked;
+  final bool muted;
+
+  static const double _circleSize = 44;
+  static const double _borderWidth = 2;
+  static const double _iconSize = 22;
+  static const Duration _duration = Duration(milliseconds: 200);
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.habloomColors;
+    final animate = !MediaQuery.disableAnimationsOf(context);
+    final outline = muted ? colors.outlineStrong : colors.checkOutline;
+    return AnimatedContainer(
+      duration: animate ? _duration : Duration.zero,
+      curve: Curves.easeOut,
+      width: _circleSize,
+      height: _circleSize,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: checked ? colors.primary : colors.surface,
+        border: Border.all(
+          color: checked ? colors.primary : outline,
+          width: _borderWidth,
+        ),
+      ),
+      child: checked
+          ? Icon(LucideIcons.check, size: _iconSize, color: colors.onPrimary)
+          : null,
     );
   }
 }
