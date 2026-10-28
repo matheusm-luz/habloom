@@ -89,9 +89,9 @@ Terms follow the [glossary](../../product/glossary.md). Streak, best streak, shi
 
 - 8 bars, one per calendar week (Monday–Sunday), the last bar is the current week.
 - Each bar's value is the number of done scheduled days in that week; its height is relative to 7.
-- A bar is highlighted when all of that week's scheduled days are done (current week: when all its scheduled days up to today are done and at least one is done).
+- A bar is highlighted when all of that week's scheduled days are done (current week: when all its scheduled days up to and including today are done and at least one is done; so today, if scheduled and unchecked, keeps the bar from being highlighted).
 - Weeks entirely before the start date show an empty bar with no value.
-- Label under each bar: the week's Monday as "dd/MM".
+- Label under each bar: the week's Monday as "dd/MM" (en-US: "MM/dd").
 
 ### Past-day editing
 
@@ -123,8 +123,8 @@ Screen, top to bottom (scrolls as one column):
    - Body, inactive: "Faça seu primeiro check-in para ativar o escudo."
    - Three tiles: "1–20 dias · zera com 2 faltas", "21–65 dias · zera com 3 faltas", "66+ dias · Hábito formado · zera com 4 faltas"; the current one highlighted (and announced as "nível atual").
 6. **Stat tiles** (3 across): "92%" / "conclusão", "118" / "vezes feito", "128" / "dias desde o início".
-7. **"Últimas 6 semanas"** card: weekday header "S T Q Q S S D", the grid, legend "Cumprido", "Não cumprido", "Não programado". Each cell has an accessible label with the full date and state, e.g. "Quarta, 15 de outubro: cumprido". Editable cells are buttons with 48×48 dp targets (the grid can grow to fit) and add "Toque para marcar" / "Toque para desmarcar".
-8. **"Dias cumpridos por semana"** card: 8 bars with the value above and "dd/MM" below. Screen readers get one summary per bar, e.g. "Semana de 13/10: 5 dias cumpridos".
+7. **"Últimas 6 semanas"** card: weekday header "S T Q Q S S D", the grid, legend "Cumprido", "Não cumprido", "Não programado". Each cell has an accessible label with the full date and state, e.g. "Quarta, 15 de outubro: cumprido". Editable cells are buttons whose targets are 48 dp tall and span the full column width, with no gaps between targets (the visual square is inset). That gives 48 dp or more on screens 412 dp or wider, and about 42 dp on a 360 dp screen, where 7 × 48 dp does not fit. They add "Toque para marcar" / "Toque para desmarcar".
+8. **"Dias cumpridos por semana"** card: 8 bars with the value above and "dd/MM" below. Screen readers get one summary per bar, e.g. "Semana de 13/10: 5 dias cumpridos"; a week before the start date reads "Semana de 13/10: antes do início".
 
 States:
 - **New habit (created today):** streak 0 card, inactive shield, rate "—" (or "100%" once checked today), "1" day since start, grid and chart mostly not scheduled.
@@ -147,7 +147,7 @@ All touch targets ≥ 48×48 dp; stroke icons only (flame is the existing filled
 - [ ] AC10: Given a scheduled date within the last 7 days without a check-in, when the user marks it from the detail, then a check-in exists for that date and the streak, stats, grid and chart update at once; unmarking soft-deletes it; Today reflects the change.
 - [ ] AC11: Dates outside the window (older than 7 days, future, before the start date, not scheduled) cannot be changed from the detail.
 - [ ] AC12: Given the app open on the detail at 23:59, when the clock passes midnight, then today's cell, the editable window and the streak follow the new date.
-- [ ] AC13: Every grid cell and chart bar has an accessible label with date and state/value; editable cells are buttons with 48×48 dp targets; the back button is labelled "Voltar".
+- [ ] AC13: Every grid cell and chart bar has an accessible label with date and state/value; editable cells are buttons with targets 48 dp tall spanning the full column width (48×48 dp or more on screens 412 dp or wider); the back button is labelled "Voltar".
 - [ ] AC14: Given an archived habit's detail, then "Arquivado" is shown and no date can be changed.
 - [ ] AC15: All new strings exist in pt-BR and en-US with correct plural forms; no emoji; no raw colors in widgets.
 
@@ -163,3 +163,4 @@ None. Resolved on 2026-10-27:
 ## Changelog
 
 - 2026-10-27: created; open questions OQ1–OQ4 resolved with the product owner; approved.
+- 2026-10-27: changes from the plan review: today pending keeps the current week's bar from being highlighted; the week label is "MM/dd" in en-US; a screen-reader label for weeks before the start date; grid cell targets are 48 dp tall and span the full column width, because 7 × 48 dp does not fit on 360 dp screens (UX item 7 and AC13 reworded).
