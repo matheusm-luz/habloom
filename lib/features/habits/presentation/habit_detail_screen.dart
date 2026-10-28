@@ -84,8 +84,10 @@ class _HabitDetailScreenState extends ConsumerState<HabitDetailScreen> {
   }
 
   Future<void> _openEdit() async {
+    // Under this detail's own path, so Edit stays in the tab's branch
+    // (`/today/...` or `/agenda/...`).
     final result = await context.push<HabitFormResult>(
-      AppRoutes.editHabit(widget.habitId),
+      '${GoRouterState.of(context).matchedLocation}/edit',
     );
     if (result == HabitFormResult.archived ||
         result == HabitFormResult.deleted) {

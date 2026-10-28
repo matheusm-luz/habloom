@@ -27,6 +27,9 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     required this.checkOutline,
     required this.primaryText,
     required this.barSoft,
+    required this.gardenSoil,
+    required this.gardenSprout,
+    required this.gardenLeaves,
   });
 
   static const light = HabloomColors(
@@ -51,6 +54,9 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     checkOutline: AppColors.checkOutline,
     primaryText: AppColors.primaryText,
     barSoft: AppColors.barSoft,
+    gardenSoil: AppColors.gardenSoil,
+    gardenSprout: AppColors.gardenSprout,
+    gardenLeaves: AppColors.gardenLeaves,
   );
 
   final Color background;
@@ -74,6 +80,9 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
   final Color checkOutline;
   final Color primaryText;
   final Color barSoft;
+  final Color gardenSoil;
+  final Color gardenSprout;
+  final Color gardenLeaves;
 
   @override
   HabloomColors copyWith({
@@ -98,6 +107,9 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     Color? checkOutline,
     Color? primaryText,
     Color? barSoft,
+    Color? gardenSoil,
+    Color? gardenSprout,
+    Color? gardenLeaves,
   }) => HabloomColors(
     background: background ?? this.background,
     textPrimary: textPrimary ?? this.textPrimary,
@@ -120,6 +132,9 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     checkOutline: checkOutline ?? this.checkOutline,
     primaryText: primaryText ?? this.primaryText,
     barSoft: barSoft ?? this.barSoft,
+    gardenSoil: gardenSoil ?? this.gardenSoil,
+    gardenSprout: gardenSprout ?? this.gardenSprout,
+    gardenLeaves: gardenLeaves ?? this.gardenLeaves,
   );
 
   @override
@@ -147,6 +162,9 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
       checkOutline: Color.lerp(checkOutline, other.checkOutline, t)!,
       primaryText: Color.lerp(primaryText, other.primaryText, t)!,
       barSoft: Color.lerp(barSoft, other.barSoft, t)!,
+      gardenSoil: Color.lerp(gardenSoil, other.gardenSoil, t)!,
+      gardenSprout: Color.lerp(gardenSprout, other.gardenSprout, t)!,
+      gardenLeaves: Color.lerp(gardenLeaves, other.gardenLeaves, t)!,
     );
   }
 
@@ -173,7 +191,10 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
       other.alertText == alertText &&
       other.checkOutline == checkOutline &&
       other.primaryText == primaryText &&
-      other.barSoft == barSoft;
+      other.barSoft == barSoft &&
+      other.gardenSoil == gardenSoil &&
+      other.gardenSprout == gardenSprout &&
+      other.gardenLeaves == gardenLeaves;
 
   @override
   int get hashCode => Object.hashAll([
@@ -198,6 +219,9 @@ class HabloomColors extends ThemeExtension<HabloomColors> {
     checkOutline,
     primaryText,
     barSoft,
+    gardenSoil,
+    gardenSprout,
+    gardenLeaves,
   ]);
 }
 

@@ -1,9 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/year_month.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/features/habits/presentation/habit_icon_visuals.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() {
   final pt = lookupAppLocalizations(const Locale('pt'));
@@ -54,6 +57,25 @@ void main() {
       final schedule = Schedule.fromWeekdays(const {5, 1, 3});
       expect(scheduleSummary(schedule, pt), 'Seg, Qua, Sex');
       expect(scheduleSummary(schedule, en), 'Mon, Wed, Fri');
+    });
+  });
+
+  group('dates', () {
+    setUpAll(initializeDateFormatting);
+
+    test('longDate', () {
+      expect(longDate(pt, LocalDate(2026, 10, 14)), 'Quarta, 14 de outubro');
+      expect(longDate(en, LocalDate(2026, 10, 14)), 'Wednesday, October 14');
+    });
+
+    test('dayMonth', () {
+      expect(dayMonth(pt, LocalDate(2026, 10, 15)), '15 de outubro');
+      expect(dayMonth(en, LocalDate(2026, 10, 15)), 'October 15');
+    });
+
+    test('monthName', () {
+      expect(monthName(pt, YearMonth(2026, 10)), 'outubro');
+      expect(monthName(en, YearMonth(2026, 10)), 'October');
     });
   });
 }

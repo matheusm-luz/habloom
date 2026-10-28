@@ -69,7 +69,7 @@ void main() {
       expect(AppColors.logoCenter, const Color(0xFFFFE08A));
     });
 
-    test('is registered on the theme with all 21 tokens', () {
+    test('is registered on the theme with all 24 tokens', () {
       final colors = theme.extension<HabloomColors>();
       expect(colors, isNotNull);
       expect(colors!.background, AppColors.background);
@@ -93,6 +93,43 @@ void main() {
       expect(colors.checkOutline, AppColors.checkOutline);
       expect(colors.primaryText, AppColors.primaryText);
       expect(colors.barSoft, AppColors.barSoft);
+      expect(colors.gardenSoil, AppColors.gardenSoil);
+      expect(colors.gardenSprout, AppColors.gardenSprout);
+      expect(colors.gardenLeaves, AppColors.gardenLeaves);
+    });
+
+    test('spec 004 garden tokens have the plan values', () {
+      expect(AppColors.gardenSoil, const Color(0xFFF1ECE2));
+      expect(AppColors.gardenSprout, const Color(0xFFDCEBDF));
+      expect(AppColors.gardenLeaves, const Color(0xFFA9D0B5));
+    });
+
+    test('spec 004 garden tokens meet their contrast minimums', () {
+      final pairs = <(String, Color, Color)>[
+        (
+          'textSecondary on gardenSoil',
+          AppColors.textSecondary,
+          AppColors.gardenSoil,
+        ),
+        (
+          'primaryText on gardenSprout',
+          AppColors.primaryText,
+          AppColors.gardenSprout,
+        ),
+        (
+          'primaryText on gardenLeaves',
+          AppColors.primaryText,
+          AppColors.gardenLeaves,
+        ),
+        ('onPrimary on primary', AppColors.onPrimary, AppColors.primary),
+      ];
+      for (final (name, foreground, background) in pairs) {
+        expect(
+          contrastRatio(foreground, background),
+          greaterThanOrEqualTo(4.5),
+          reason: name,
+        );
+      }
     });
 
     test('spec 003 tokens have the plan values', () {
@@ -155,8 +192,13 @@ void main() {
         outline: red,
         ringTrack: red,
         barSoft: red,
+        gardenSoil: red,
+        gardenLeaves: red,
       );
       expect(copy.flame, red);
+      expect(copy.gardenSoil, red);
+      expect(copy.gardenLeaves, red);
+      expect(copy.gardenSprout, HabloomColors.light.gardenSprout);
       expect(copy.barSoft, red);
       expect(copy.primaryText, HabloomColors.light.primaryText);
       expect(copy.outline, red);
@@ -191,6 +233,9 @@ void main() {
         checkOutline: black,
         primaryText: black,
         barSoft: black,
+        gardenSoil: black,
+        gardenSprout: black,
+        gardenLeaves: black,
       );
       final b = a.copyWith(
         background: white,
@@ -214,6 +259,9 @@ void main() {
         checkOutline: white,
         primaryText: white,
         barSoft: white,
+        gardenSoil: white,
+        gardenSprout: white,
+        gardenLeaves: white,
       );
       expect(a.lerp(b, 0), a);
       expect(a.lerp(b, 1), b);
@@ -241,6 +289,9 @@ void main() {
         half.checkOutline,
         half.primaryText,
         half.barSoft,
+        half.gardenSoil,
+        half.gardenSprout,
+        half.gardenLeaves,
       ]) {
         expect(color, mid);
       }

@@ -7,6 +7,7 @@ import 'package:habloom/l10n/gen/app_localizations.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../helpers/haptics.dart';
+import '../../../../helpers/pump_widget.dart';
 
 void main() {
   var toggles = 0;
@@ -122,5 +123,56 @@ void main() {
     );
     expect((mid.decoration as BoxDecoration).color, isNot(AppColors.primary));
     await tester.pumpAndSettle();
+  });
+
+  group('CheckCircle', () {
+    BoxDecoration decoration(WidgetTester tester) =>
+        tester
+                .widget<AnimatedContainer>(
+                  find.descendant(
+                    of: find.byType(CheckCircle),
+                    matching: find.byType(AnimatedContainer),
+                  ),
+                )
+                .decoration!
+            as BoxDecoration;
+
+    testWidgets('checked: filled primary with the check icon', (tester) async {
+      await pumpLocalized(tester, const CheckCircle(checked: true));
+      expect(find.byIcon(LucideIcons.check), findsOneWidget);
+      expect(decoration(tester).color, AppColors.primary);
+    });
+
+    testWidgets('unchecked: the empty outline', (tester) async {
+      await pumpLocalized(tester, const CheckCircle(checked: false));
+      expect(find.byIcon(LucideIcons.check), findsNothing);
+      expect(decoration(tester).color, AppColors.surface);
+      expect(
+        (decoration(tester).border! as Border).top.color,
+        AppColors.checkOutline,
+      );
+    });
+
+    testWidgets('muted: the lighter outline', (tester) async {
+      await pumpLocalized(
+        tester,
+        const CheckCircle(checked: false, muted: true),
+      );
+      expect(
+        (decoration(tester).border! as Border).top.color,
+        AppColors.outlineStrong,
+      );
+    });
+
+    testWidgets('CheckToggle wraps it', (tester) async {
+      await tester.pumpWidget(app(checked: true));
+      expect(
+        find.descendant(
+          of: find.byType(CheckToggle),
+          matching: find.byType(CheckCircle),
+        ),
+        findsOneWidget,
+      );
+    });
   });
 }

@@ -28,6 +28,20 @@ abstract class Habit with _$Habit {
 
   bool get isArchived => archivedAt != null;
 
+  /// The local date the habit was archived on, or `null` if it is active.
+  /// Converted with `toLocal()`, as `Clock.today()` does.
+  LocalDate? get archivedOn => switch (archivedAt) {
+    final instant? => LocalDate.fromDateTime(instant.toLocal()),
+    null => null,
+  };
+
+  /// Whether the habit counts on [date] (Agenda progress): a scheduled day
+  /// before the date it was archived on, if any.
+  bool countsOn(LocalDate date) {
+    final archived = archivedOn;
+    return isScheduledOn(date) && (archived == null || date.isBefore(archived));
+  }
+
   /// Whether the habit is expected on [date]: on or after [startDate] and on
   /// one of the schedule's weekdays. Archiving is not considered here.
   bool isScheduledOn(LocalDate date) =>

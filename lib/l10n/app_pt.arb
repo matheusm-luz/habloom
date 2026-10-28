@@ -649,5 +649,171 @@
         "description": "The week's Monday, formatted with habitDetailWeekDateFormat."
       }
     }
+  },
+  "agendaSubtitle": "Seu jardim de hábitos",
+  "@agendaSubtitle": {
+    "description": "Small muted line above the month title on the Agenda."
+  },
+  "agendaPreviousMonth": "Mês anterior",
+  "@agendaPreviousMonth": {
+    "description": "Tooltip and screen reader label of the previous month button."
+  },
+  "agendaNextMonth": "Próximo mês",
+  "@agendaNextMonth": {
+    "description": "Tooltip and screen reader label of the next month button."
+  },
+  "agendaLevelLegend": "{level, select, soil{Terra} sprout{Broto} leaves{Folhas} flower{Flor} other{}}",
+  "@agendaLevelLegend": {
+    "description": "Legend label of a garden level.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "GardenLevel name: soil, sprout, leaves or flower."
+      }
+    }
+  },
+  "agendaLevelName": "{level, select, soil{terra} sprout{broto} leaves{folhas} flower{flor} other{}}",
+  "@agendaLevelName": {
+    "description": "Garden level inside a sentence (cell screen reader label).",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "GardenLevel name: soil, sprout, leaves or flower."
+      }
+    }
+  },
+  "agendaDayMonth": "{day} de {month}",
+  "@agendaDayMonth": {
+    "description": "Day and month, e.g. '15 de outubro'.",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "description": "Day of the month."
+      },
+      "month": {
+        "type": "String",
+        "description": "Month name from DateFormat.MMMM, e.g. 'outubro'."
+      }
+    }
+  },
+  "agendaToday": "Hoje, {date}",
+  "@agendaToday": {
+    "description": "Prefix for today's date, e.g. 'Hoje, 15 de outubro'.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "agendaDayMonth or dateLong."
+      }
+    }
+  },
+  "agendaCellProgress": "{total, plural, =1{{date}: {done} de 1 hábito, {level}} other{{date}: {done} de {total} hábitos, {level}}}",
+  "@agendaCellProgress": {
+    "description": "Screen reader label of a past or today garden cell, e.g. 'Quarta, 14 de outubro: 3 de 5 hábitos, folhas'. Uses =1, never one; total is at least 1.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "dateLong, prefixed with agendaToday for today."
+      },
+      "done": {
+        "type": "int",
+        "description": "Habits done on the date."
+      },
+      "total": {
+        "type": "int",
+        "description": "Habits counted on the date (at least 1)."
+      },
+      "level": {
+        "type": "String",
+        "description": "agendaLevelName."
+      }
+    }
+  },
+  "agendaCellNoHabits": "{date}: nenhum hábito programado",
+  "@agendaCellNoHabits": {
+    "description": "Screen reader label of a garden cell with no habit counted.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "dateLong, prefixed with agendaToday for today."
+      }
+    }
+  },
+  "agendaCellScheduled": "{count, plural, =1{{date}: 1 hábito programado} other{{date}: {count} hábitos programados}}",
+  "@agendaCellScheduled": {
+    "description": "Screen reader label of a future garden cell. Uses =1, never one; count is at least 1.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "dateLong."
+      },
+      "count": {
+        "type": "int",
+        "description": "Habits scheduled on the date (at least 1)."
+      }
+    }
+  },
+  "agendaDayCount": "{done} de {total}",
+  "@agendaDayCount": {
+    "description": "Done count in the day details, e.g. '3 de 5'.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Habits done on the date."
+      },
+      "total": {
+        "type": "int",
+        "description": "Habits counted on the date."
+      }
+    }
+  },
+  "agendaDayScheduled": "{count, plural, =1{1 programado} other{{count} programados}}",
+  "@agendaDayScheduled": {
+    "description": "Scheduled count of a future date in the day details. Uses =1, never one; count is at least 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Habits scheduled on the date (at least 1)."
+      }
+    }
+  },
+  "agendaTapCircleHint": "Toque no círculo para marcar",
+  "@agendaTapCircleHint": {
+    "description": "Hint under the day details title when a row can be toggled."
+  },
+  "agendaSelectDayHint": "Toque em um dia para ver seus hábitos.",
+  "@agendaSelectDayHint": {
+    "description": "Day details text when no date is selected."
+  },
+  "agendaNoHabitsOnDay": "Nenhum hábito programado neste dia.",
+  "@agendaNoHabitsOnDay": {
+    "description": "Day details text for a date with no habit counted."
+  },
+  "agendaRowStateLabel": "{name}: {state}",
+  "@agendaRowStateLabel": {
+    "description": "Screen reader label of a read-only day details circle, e.g. 'Ler: cumprido'.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "Habit name."
+      },
+      "state": {
+        "type": "String",
+        "description": "habitDetailCellState."
+      }
+    }
+  },
+  "agendaFloweredDays": "{count, plural, =0{Nenhum dia florido em {month} ainda} =1{1 dia florido em {month}} other{{count} dias floridos em {month}}}",
+  "@agendaFloweredDays": {
+    "description": "Flowered-days banner. Uses =0 and =1, never one (pt one also matches 0).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Flower dates of the month up to today."
+      },
+      "month": {
+        "type": "String",
+        "description": "Month name from DateFormat.MMMM, e.g. 'outubro'."
+      }
+    }
   }
 }

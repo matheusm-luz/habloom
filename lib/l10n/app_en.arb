@@ -101,5 +101,22 @@
   "habitDetailChartTitle": "Days done per week",
   "habitDetailWeekDateFormat": "MM/dd",
   "habitDetailBarSemantics": "{count, plural, =0{Week of {date}: 0 days done} =1{Week of {date}: 1 day done} other{Week of {date}: {count} days done}}",
-  "habitDetailBarBeforeStart": "Week of {date}: before start"
+  "habitDetailBarBeforeStart": "Week of {date}: before start",
+  "agendaSubtitle": "Your habit garden",
+  "agendaPreviousMonth": "Previous month",
+  "agendaNextMonth": "Next month",
+  "agendaLevelLegend": "{level, select, soil{Soil} sprout{Sprout} leaves{Leaves} flower{Flower} other{}}",
+  "agendaLevelName": "{level, select, soil{soil} sprout{sprout} leaves{leaves} flower{flower} other{}}",
+  "agendaDayMonth": "{month} {day}",
+  "agendaToday": "Today, {date}",
+  "agendaCellProgress": "{total, plural, =1{{date}: {done} of 1 habit, {level}} other{{date}: {done} of {total} habits, {level}}}",
+  "agendaCellNoHabits": "{date}: no habits scheduled",
+  "agendaCellScheduled": "{count, plural, =1{{date}: 1 habit scheduled} other{{date}: {count} habits scheduled}}",
+  "agendaDayCount": "{done} of {total}",
+  "agendaDayScheduled": "{count, plural, =1{1 scheduled} other{{count} scheduled}}",
+  "agendaTapCircleHint": "Tap the circle to mark",
+  "agendaSelectDayHint": "Tap a day to see your habits.",
+  "agendaNoHabitsOnDay": "No habits scheduled on this day.",
+  "agendaRowStateLabel": "{name}: {state}",
+  "agendaFloweredDays": "{count, plural, =0{No days in bloom in {month} yet} =1{1 day in bloom in {month}} other{{count} days in bloom in {month}}}"
 }

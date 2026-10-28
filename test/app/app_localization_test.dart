@@ -29,8 +29,9 @@ void main() {
 
   testWidgets('placeholder text follows the locale', (tester) async {
     await pumpHabloomApp(tester, deviceLocale: const Locale('en', 'US'));
-    // Today is a real screen since spec 001; Agenda is still a placeholder.
-    await tester.tap(find.text('Agenda'));
+    // Today and Agenda are real screens (specs 001, 004); Metrics is still
+    // a placeholder.
+    await tester.tap(_navLabel('Metrics'));
     await tester.pumpAndSettle();
     expect(find.text('Coming soon.'), findsOneWidget);
     expect(find.text('Em breve por aqui.'), findsNothing);
@@ -272,6 +273,118 @@ void main() {
     test('habitDetailWeekDateFormat', () {
       expect(pt.habitDetailWeekDateFormat, 'dd/MM');
       expect(en.habitDetailWeekDateFormat, 'MM/dd');
+    });
+  });
+
+  group('spec 004 agenda strings', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    test('agendaCellProgress', () {
+      expect(
+        pt.agendaCellProgress('Quarta, 14 de outubro', 1, 1, 'flor'),
+        'Quarta, 14 de outubro: 1 de 1 hábito, flor',
+      );
+      expect(
+        pt.agendaCellProgress('Quarta, 14 de outubro', 3, 5, 'folhas'),
+        'Quarta, 14 de outubro: 3 de 5 hábitos, folhas',
+      );
+      expect(
+        en.agendaCellProgress('Wednesday, October 14', 0, 1, 'soil'),
+        'Wednesday, October 14: 0 of 1 habit, soil',
+      );
+      expect(
+        en.agendaCellProgress('Wednesday, October 14', 3, 5, 'leaves'),
+        'Wednesday, October 14: 3 of 5 habits, leaves',
+      );
+    });
+
+    test('agendaCellScheduled and agendaCellNoHabits', () {
+      expect(pt.agendaCellScheduled('D', 1), 'D: 1 hábito programado');
+      expect(pt.agendaCellScheduled('D', 4), 'D: 4 hábitos programados');
+      expect(en.agendaCellScheduled('D', 1), 'D: 1 habit scheduled');
+      expect(en.agendaCellScheduled('D', 4), 'D: 4 habits scheduled');
+      expect(pt.agendaCellNoHabits('D'), 'D: nenhum hábito programado');
+      expect(en.agendaCellNoHabits('D'), 'D: no habits scheduled');
+    });
+
+    test('agendaDayScheduled', () {
+      expect(
+        [pt.agendaDayScheduled(1), pt.agendaDayScheduled(3)],
+        ['1 programado', '3 programados'],
+      );
+      expect(
+        [en.agendaDayScheduled(1), en.agendaDayScheduled(3)],
+        ['1 scheduled', '3 scheduled'],
+      );
+    });
+
+    test('agendaFloweredDays', () {
+      expect(
+        [
+          for (final n in [0, 1, 7]) pt.agendaFloweredDays(n, 'outubro'),
+        ],
+        [
+          'Nenhum dia florido em outubro ainda',
+          '1 dia florido em outubro',
+          '7 dias floridos em outubro',
+        ],
+      );
+      expect(
+        [
+          for (final n in [0, 1, 7]) en.agendaFloweredDays(n, 'October'),
+        ],
+        [
+          'No days in bloom in October yet',
+          '1 day in bloom in October',
+          '7 days in bloom in October',
+        ],
+      );
+    });
+
+    test('no singular noun with a plural count', () {
+      for (final l in [pt, en]) {
+        for (final text in [
+          l.agendaCellProgress('D', 1, 1, ''),
+          l.agendaCellScheduled('D', 1),
+          l.agendaDayScheduled(1),
+          l.agendaFloweredDays(0, 'm'),
+          l.agendaFloweredDays(1, 'm'),
+        ]) {
+          expect(text, isNot(contains('1 dias')));
+          expect(text, isNot(contains('0 dia ')));
+          expect(text, isNot(contains('1 days')));
+          expect(text, isNot(contains('1 hábitos')));
+          expect(text, isNot(contains('1 habits')));
+        }
+      }
+    });
+
+    test('agendaLevelLegend and agendaLevelName', () {
+      const levels = ['soil', 'sprout', 'leaves', 'flower'];
+      expect(
+        [for (final l in levels) pt.agendaLevelLegend(l)],
+        ['Terra', 'Broto', 'Folhas', 'Flor'],
+      );
+      expect(
+        [for (final l in levels) en.agendaLevelLegend(l)],
+        ['Soil', 'Sprout', 'Leaves', 'Flower'],
+      );
+      expect(
+        [for (final l in levels) pt.agendaLevelName(l)],
+        ['terra', 'broto', 'folhas', 'flor'],
+      );
+      expect(
+        [for (final l in levels) en.agendaLevelName(l)],
+        ['soil', 'sprout', 'leaves', 'flower'],
+      );
+    });
+
+    test('agendaDayMonth and agendaToday', () {
+      expect(pt.agendaDayMonth(15, 'outubro'), '15 de outubro');
+      expect(en.agendaDayMonth(15, 'October'), 'October 15');
+      expect(pt.agendaToday('15 de outubro'), 'Hoje, 15 de outubro');
+      expect(en.agendaToday('October 15'), 'Today, October 15');
     });
   });
 }
