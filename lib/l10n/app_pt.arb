@@ -375,5 +375,279 @@
         "description": "The current streak."
       }
     }
+  },
+  "habitDetailBack": "Voltar",
+  "@habitDetailBack": {
+    "description": "Screen reader label of the back button on Habit detail."
+  },
+  "habitDetailEdit": "Editar",
+  "@habitDetailEdit": {
+    "description": "Button on Habit detail that opens Edit habit."
+  },
+  "habitDetailArchived": "Arquivado",
+  "@habitDetailArchived": {
+    "description": "Shown under the habit name on Habit detail when the habit is archived."
+  },
+  "habitDetailStreakCount": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@habitDetailStreakCount": {
+    "description": "Big streak number on the Habit detail streak card. Uses =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "The current streak (1 or more)."
+      }
+    }
+  },
+  "habitDetailStreakRecordLine": "{best, plural, =1{seguidos · recorde: 1 dia} other{seguidos · recorde: {best} dias}}",
+  "@habitDetailStreakRecordLine": {
+    "description": "Line under the streak number on the Habit detail streak card. Uses =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "best": {
+        "type": "int",
+        "description": "The best streak."
+      }
+    }
+  },
+  "habitDetailRecord": "{best, plural, =1{Recorde: 1 dia} other{Recorde: {best} dias}}",
+  "@habitDetailRecord": {
+    "description": "Best streak on the Habit detail streak card when the streak is 0, and in its screen reader label. Uses =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "best": {
+        "type": "int",
+        "description": "The best streak (1 or more)."
+      }
+    }
+  },
+  "habitDetailStreakSemantics": "Sequência: {streak}. {record}.",
+  "@habitDetailStreakSemantics": {
+    "description": "Screen reader label of the Habit detail streak card, e.g. 'Sequência: 35 dias seguidos. Recorde: 41 dias.'.",
+    "placeholders": {
+      "streak": {
+        "type": "String",
+        "description": "habitStreakDays, e.g. '35 dias seguidos'."
+      },
+      "record": {
+        "type": "String",
+        "description": "habitDetailRecord, e.g. 'Recorde: 41 dias'."
+      }
+    }
+  },
+  "habitDetailShieldActive": "Escudo nível {level} ativo",
+  "@habitDetailShieldActive": {
+    "description": "Shield card title while the streak is 1 or more.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Shield level: 1 (1–20 days), 2 (21–65) or 3 (66+)."
+      }
+    }
+  },
+  "habitDetailShieldInactive": "Escudo inativo",
+  "@habitDetailShieldInactive": {
+    "description": "Shield card title when the streak is 0."
+  },
+  "habitDetailShieldDays": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@habitDetailShieldDays": {
+    "description": "Bold part of the shield card body: how many consecutive misses are tolerated. Uses =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Tolerated misses."
+      }
+    }
+  },
+  "habitDetailShieldOrdinal": "{size, select, 2{2º} 3{3º} 4{4º} other{{size}º}}",
+  "@habitDetailShieldOrdinal": {
+    "description": "Ordinal of the miss that resets the streak, in the shield card body.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Shield size as a string: '2', '3' or '4'."
+      }
+    }
+  },
+  "habitDetailShieldBody": "Você pode ficar até {days} sem cumprir. No {ordinal} dia seguido sem, a chama some e a contagem volta a zero.",
+  "@habitDetailShieldBody": {
+    "description": "Shield card body while the shield is active.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "description": "habitDetailShieldDays, shown in bold."
+      },
+      "ordinal": {
+        "type": "String",
+        "description": "habitDetailShieldOrdinal."
+      }
+    }
+  },
+  "habitDetailShieldInactiveBody": "Faça seu primeiro check-in para ativar o escudo.",
+  "@habitDetailShieldInactiveBody": {
+    "description": "Shield card body when the streak is 0."
+  },
+  "habitDetailShieldRange1": "1–20 dias",
+  "@habitDetailShieldRange1": {
+    "description": "Shield level 1 tile: streak range."
+  },
+  "habitDetailShieldRange2": "21–65 dias",
+  "@habitDetailShieldRange2": {
+    "description": "Shield level 2 tile: streak range."
+  },
+  "habitDetailShieldRange3": "66+ dias",
+  "@habitDetailShieldRange3": {
+    "description": "Shield level 3 tile: streak range."
+  },
+  "habitDetailShieldFormed": "Hábito formado",
+  "@habitDetailShieldFormed": {
+    "description": "Shield level 3 tile: extra line."
+  },
+  "habitDetailShieldResets": "{misses, plural, =1{zera com 1 falta} other{zera com {misses} faltas}}",
+  "@habitDetailShieldResets": {
+    "description": "Shield level tile: on which miss the streak resets. Uses =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "misses": {
+        "type": "int",
+        "description": "The shield size."
+      }
+    }
+  },
+  "habitDetailShieldCurrent": "nível atual",
+  "@habitDetailShieldCurrent": {
+    "description": "Screen reader suffix of the highlighted shield level tile."
+  },
+  "habitDetailStatPercent": "{percent}%",
+  "@habitDetailStatPercent": {
+    "description": "Completion rate tile value.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "description": "Whole percent."
+      }
+    }
+  },
+  "habitDetailStatEmpty": "—",
+  "@habitDetailStatEmpty": {
+    "description": "Completion rate tile value when no day is counted yet."
+  },
+  "habitDetailStatRateLabel": "conclusão",
+  "@habitDetailStatRateLabel": {
+    "description": "Completion rate tile label."
+  },
+  "habitDetailStatDoneLabel": "{count, plural, =0{vezes feito} =1{vez feito} other{vezes feito}}",
+  "@habitDetailStatDoneLabel": {
+    "description": "Times done tile label, under the number. Uses =1, never one. Has =0 too: gen-l10n turns =1 into Intl's `one`, which in pt also matches 0.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Times done."
+      }
+    }
+  },
+  "habitDetailStatDaysLabel": "{count, plural, =1{dia desde o início} other{dias desde o início}}",
+  "@habitDetailStatDaysLabel": {
+    "description": "Days since start tile label, under the number. Uses =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Days since the start date, inclusive."
+      }
+    }
+  },
+  "habitDetailGridTitle": "Últimas 6 semanas",
+  "@habitDetailGridTitle": {
+    "description": "Title of the recent weeks grid card."
+  },
+  "habitDetailLegendDone": "Cumprido",
+  "@habitDetailLegendDone": {
+    "description": "Grid legend: done day."
+  },
+  "habitDetailLegendMissed": "Não cumprido",
+  "@habitDetailLegendMissed": {
+    "description": "Grid legend: missed day."
+  },
+  "habitDetailLegendNotScheduled": "Não programado",
+  "@habitDetailLegendNotScheduled": {
+    "description": "Grid legend: not scheduled day."
+  },
+  "habitDetailCellState": "{state, select, done{cumprido} missed{não cumprido} pending{pendente} notScheduled{não programado} other{}}",
+  "@habitDetailCellState": {
+    "description": "State part of a grid cell's screen reader label.",
+    "placeholders": {
+      "state": {
+        "type": "String",
+        "description": "DayCellState name: done, missed, pending or notScheduled."
+      }
+    }
+  },
+  "dateLong": "{weekday}, {day} de {month}",
+  "@dateLong": {
+    "description": "Long date, e.g. 'Quarta, 15 de outubro'.",
+    "placeholders": {
+      "weekday": {
+        "type": "String",
+        "description": "Weekday name from weekdayLong."
+      },
+      "day": {
+        "type": "int",
+        "description": "Day of the month."
+      },
+      "month": {
+        "type": "String",
+        "description": "Month name from DateFormat.MMMM, e.g. 'outubro'."
+      }
+    }
+  },
+  "habitDetailCellLabel": "{date}: {state}",
+  "@habitDetailCellLabel": {
+    "description": "Screen reader label of a grid cell, e.g. 'Quarta, 15 de outubro: cumprido'.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "dateLong."
+      },
+      "state": {
+        "type": "String",
+        "description": "habitDetailCellState."
+      }
+    }
+  },
+  "habitDetailCellMarkHint": "Toque para marcar",
+  "@habitDetailCellMarkHint": {
+    "description": "Screen reader hint of an editable grid cell that is not done."
+  },
+  "habitDetailCellUnmarkHint": "Toque para desmarcar",
+  "@habitDetailCellUnmarkHint": {
+    "description": "Screen reader hint of an editable grid cell that is done."
+  },
+  "habitDetailChartTitle": "Dias cumpridos por semana",
+  "@habitDetailChartTitle": {
+    "description": "Title of the weekly chart card."
+  },
+  "habitDetailWeekDateFormat": "dd/MM",
+  "@habitDetailWeekDateFormat": {
+    "description": "intl DateFormat pattern of the week label under each chart bar (the week's Monday). Not shown as is."
+  },
+  "habitDetailBarSemantics": "{count, plural, =0{Semana de {date}: 0 dias cumpridos} =1{Semana de {date}: 1 dia cumprido} other{Semana de {date}: {count} dias cumpridos}}",
+  "@habitDetailBarSemantics": {
+    "description": "Screen reader label of a chart bar. Uses =1, never one. Has =0 too: gen-l10n turns =1 into Intl's `one`, which in pt also matches 0.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The week's Monday, formatted with habitDetailWeekDateFormat."
+      },
+      "count": {
+        "type": "int",
+        "description": "Done days in the week."
+      }
+    }
+  },
+  "habitDetailBarBeforeStart": "Semana de {date}: antes do início",
+  "@habitDetailBarBeforeStart": {
+    "description": "Screen reader label of a chart bar for a week before the start date.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The week's Monday, formatted with habitDetailWeekDateFormat."
+      }
+    }
   }
 }

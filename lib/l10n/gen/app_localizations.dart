@@ -487,6 +487,228 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{count, plural, =1{Sequência em risco: você perdeu o último dia. Faça hoje para proteger seu 1 dia.} other{Sequência em risco: você perdeu o último dia. Faça hoje para proteger seus {count} dias.}}'**
   String habitAtRiskProtect(int count);
+
+  /// Screen reader label of the back button on Habit detail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get habitDetailBack;
+
+  /// Button on Habit detail that opens Edit habit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar'**
+  String get habitDetailEdit;
+
+  /// Shown under the habit name on Habit detail when the habit is archived.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivado'**
+  String get habitDetailArchived;
+
+  /// Big streak number on the Habit detail streak card. Uses =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 dia} other{{count} dias}}'**
+  String habitDetailStreakCount(int count);
+
+  /// Line under the streak number on the Habit detail streak card. Uses =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{best, plural, =1{seguidos · recorde: 1 dia} other{seguidos · recorde: {best} dias}}'**
+  String habitDetailStreakRecordLine(int best);
+
+  /// Best streak on the Habit detail streak card when the streak is 0, and in its screen reader label. Uses =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{best, plural, =1{Recorde: 1 dia} other{Recorde: {best} dias}}'**
+  String habitDetailRecord(int best);
+
+  /// Screen reader label of the Habit detail streak card, e.g. 'Sequência: 35 dias seguidos. Recorde: 41 dias.'.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sequência: {streak}. {record}.'**
+  String habitDetailStreakSemantics(String streak, String record);
+
+  /// Shield card title while the streak is 1 or more.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escudo nível {level} ativo'**
+  String habitDetailShieldActive(int level);
+
+  /// Shield card title when the streak is 0.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escudo inativo'**
+  String get habitDetailShieldInactive;
+
+  /// Bold part of the shield card body: how many consecutive misses are tolerated. Uses =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 dia} other{{count} dias}}'**
+  String habitDetailShieldDays(int count);
+
+  /// Ordinal of the miss that resets the streak, in the shield card body.
+  ///
+  /// In pt, this message translates to:
+  /// **'{size, select, 2{2º} 3{3º} 4{4º} other{{size}º}}'**
+  String habitDetailShieldOrdinal(String size);
+
+  /// Shield card body while the shield is active.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você pode ficar até {days} sem cumprir. No {ordinal} dia seguido sem, a chama some e a contagem volta a zero.'**
+  String habitDetailShieldBody(String days, String ordinal);
+
+  /// Shield card body when the streak is 0.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faça seu primeiro check-in para ativar o escudo.'**
+  String get habitDetailShieldInactiveBody;
+
+  /// Shield level 1 tile: streak range.
+  ///
+  /// In pt, this message translates to:
+  /// **'1–20 dias'**
+  String get habitDetailShieldRange1;
+
+  /// Shield level 2 tile: streak range.
+  ///
+  /// In pt, this message translates to:
+  /// **'21–65 dias'**
+  String get habitDetailShieldRange2;
+
+  /// Shield level 3 tile: streak range.
+  ///
+  /// In pt, this message translates to:
+  /// **'66+ dias'**
+  String get habitDetailShieldRange3;
+
+  /// Shield level 3 tile: extra line.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hábito formado'**
+  String get habitDetailShieldFormed;
+
+  /// Shield level tile: on which miss the streak resets. Uses =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{misses, plural, =1{zera com 1 falta} other{zera com {misses} faltas}}'**
+  String habitDetailShieldResets(int misses);
+
+  /// Screen reader suffix of the highlighted shield level tile.
+  ///
+  /// In pt, this message translates to:
+  /// **'nível atual'**
+  String get habitDetailShieldCurrent;
+
+  /// Completion rate tile value.
+  ///
+  /// In pt, this message translates to:
+  /// **'{percent}%'**
+  String habitDetailStatPercent(int percent);
+
+  /// Completion rate tile value when no day is counted yet.
+  ///
+  /// In pt, this message translates to:
+  /// **'—'**
+  String get habitDetailStatEmpty;
+
+  /// Completion rate tile label.
+  ///
+  /// In pt, this message translates to:
+  /// **'conclusão'**
+  String get habitDetailStatRateLabel;
+
+  /// Times done tile label, under the number. Uses =1, never one. Has =0 too: gen-l10n turns =1 into Intl's `one`, which in pt also matches 0.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{vezes feito} =1{vez feito} other{vezes feito}}'**
+  String habitDetailStatDoneLabel(int count);
+
+  /// Days since start tile label, under the number. Uses =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{dia desde o início} other{dias desde o início}}'**
+  String habitDetailStatDaysLabel(int count);
+
+  /// Title of the recent weeks grid card.
+  ///
+  /// In pt, this message translates to:
+  /// **'Últimas 6 semanas'**
+  String get habitDetailGridTitle;
+
+  /// Grid legend: done day.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cumprido'**
+  String get habitDetailLegendDone;
+
+  /// Grid legend: missed day.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não cumprido'**
+  String get habitDetailLegendMissed;
+
+  /// Grid legend: not scheduled day.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não programado'**
+  String get habitDetailLegendNotScheduled;
+
+  /// State part of a grid cell's screen reader label.
+  ///
+  /// In pt, this message translates to:
+  /// **'{state, select, done{cumprido} missed{não cumprido} pending{pendente} notScheduled{não programado} other{}}'**
+  String habitDetailCellState(String state);
+
+  /// Long date, e.g. 'Quarta, 15 de outubro'.
+  ///
+  /// In pt, this message translates to:
+  /// **'{weekday}, {day} de {month}'**
+  String dateLong(String weekday, int day, String month);
+
+  /// Screen reader label of a grid cell, e.g. 'Quarta, 15 de outubro: cumprido'.
+  ///
+  /// In pt, this message translates to:
+  /// **'{date}: {state}'**
+  String habitDetailCellLabel(String date, String state);
+
+  /// Screen reader hint of an editable grid cell that is not done.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para marcar'**
+  String get habitDetailCellMarkHint;
+
+  /// Screen reader hint of an editable grid cell that is done.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para desmarcar'**
+  String get habitDetailCellUnmarkHint;
+
+  /// Title of the weekly chart card.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dias cumpridos por semana'**
+  String get habitDetailChartTitle;
+
+  /// intl DateFormat pattern of the week label under each chart bar (the week's Monday). Not shown as is.
+  ///
+  /// In pt, this message translates to:
+  /// **'dd/MM'**
+  String get habitDetailWeekDateFormat;
+
+  /// Screen reader label of a chart bar. Uses =1, never one. Has =0 too: gen-l10n turns =1 into Intl's `one`, which in pt also matches 0.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Semana de {date}: 0 dias cumpridos} =1{Semana de {date}: 1 dia cumprido} other{Semana de {date}: {count} dias cumpridos}}'**
+  String habitDetailBarSemantics(String date, int count);
+
+  /// Screen reader label of a chart bar for a week before the start date.
+  ///
+  /// In pt, this message translates to:
+  /// **'Semana de {date}: antes do início'**
+  String habitDetailBarBeforeStart(String date);
 }
 
 class _AppLocalizationsDelegate
