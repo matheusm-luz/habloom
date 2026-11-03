@@ -30,10 +30,11 @@ Added in schema v2 (spec 001). Besides the convention columns:
 | `start_date` | TEXT | LocalDate; days before it are not scheduled |
 | `sort_order` | INTEGER | One global order over all non-deleted habits (active and archived); rewritten as `0..n-1` on reorder |
 | `archived_at` | INTEGER NULL | UTC millis; archived (hidden from Today, history kept) |
+| `reminder_time` | TEXT NULL | Local wall-clock reminder time `HH:mm` (24 h, zero-padded), `LocalTimeConverter`; `NULL` = no reminder. Added in schema v4 (spec 006); habits from v3 read `NULL` |
 
 Timestamps are `IntColumn` + `UtcMillisConverter` (Drift's `DateTimeColumn` would store seconds).
 
-Not added yet: `color_key` (the accent comes from the icon, spec 001 OQ3) and `reminder_time` (`HH:mm` local, comes with spec 006 in its own migration).
+Not added yet: `color_key` (the accent comes from the icon, spec 001 OQ3).
 
 Schedule changes: for MVP the current schedule applies to all history. If historical accuracy is needed later, add a `habit_schedule_versions` table (ADR required).
 
@@ -50,6 +51,7 @@ Added in schema v3 (spec 002). Besides the convention columns:
 - Partial unique index `check_ins_live_habit_date ON check_ins (habit_id, date) WHERE deleted_at IS NULL`: at most one live row per (habit, date), while soft-deleted rows may pile up next to it. Its `habit_id` prefix also serves per-habit queries.
 - Foreign keys are enforced: `PRAGMA foreign_keys = ON` runs in `MigrationStrategy.beforeOpen` (SQLite leaves it off by default).
 - **Toggle rule** (`DriftCheckInRepository.toggle`, one transaction): if a live row exists, un-checking soft-deletes it (`deleted_at` and `updated_at` set). Otherwise checking **restores the most recently soft-deleted row** for (habit, date) (`deleted_at = NULL`, new `completed_at` and `updated_at`), and inserts a new row only when there is none. A check → uncheck → check cycle reuses one row.
+- **Mark done rule** (`DriftCheckInRepository.markDone`, one transaction, used by the reminder action, spec 006): idempotent. With a live row it writes nothing and returns `false`; otherwise it restores or inserts exactly as the toggle does and returns `true`. It never un-checks.
 - Editable dates: today and the 7 days before, on scheduled days of the habit, and only while the habit is not archived (`CheckInWindow.canEdit` / `editableDates`, enforced by `CheckInActions`).
 
 ### `app_settings`
@@ -69,6 +71,7 @@ Key/value table (`key` TEXT PK, `value` TEXT JSON): onboarding done, first weekd
 | Done days per week (8 weeks) | habit schedule + start date + check-ins + today | `features/metrics/domain/weekly_done_series.dart` |
 | Habit detail aggregate | all of the above for one habit | `features/habits/domain/habit_detail.dart` |
 | Cross-habit rates, insights | per-habit `countsOn` + check-ins + today, over the Semana / Mês / Ano buckets (rates) and the 56 days before today (insight) | `features/metrics/domain/{completion_tally,metrics_period,metrics_summary,weekday_insight}.dart` |
+| Planned reminders (one per habit and date, normal / at-risk body) | habits (reminder, schedule, start date, archive) + check-ins + now, over today … today + 13, at most 300 | `features/reminders/domain/reminder_planner.dart`; the OS notifications are reconciled to it by `reminder_reconciliation.dart`, never stored in the DB |
 | Metrics tab aggregate | all non-deleted habits + check-ins + today + selected period (rows and insight: active habits only) | `features/habits/domain/metrics_board.dart` |
 
 ## Export format (JSON)
@@ -85,3 +88,5 @@ Key/value table (`key` TEXT PK, `value` TEXT JSON): onboarding done, first weekd
 ```
 
 Import merges by `id` using `updated_at` (last write wins), the same rule planned for Phase 2 sync.
+
+Habits carry an optional `reminderTime` (`"HH:mm"` or `null`) from schema v4 on (spec 006). Scheduled notifications are not exported: the app plans them again from the habits on start.
