@@ -14,6 +14,7 @@ import 'package:habloom/features/habits/presentation/today_screen.dart';
 import '../helpers/agenda.dart';
 import '../helpers/habit_detail.dart';
 import '../helpers/habit_fixtures.dart';
+import '../helpers/metrics.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/test_database.dart';
 
@@ -106,5 +107,43 @@ void main() {
 
     await tapEdit(tester);
     expect(location(tester, HabitFormScreen), AppRoutes.editHabit(habit.id));
+  });
+
+  testWidgets('/metrics/habits/new opens New habit, not a detail', (
+    tester,
+  ) async {
+    final container = await pumpHabloomApp(tester);
+    await openMetrics(tester);
+    unawaited(container.read(routerProvider).push(AppRoutes.metricsNewHabit));
+    await settle(tester);
+
+    expect(find.byType(HabitFormScreen), findsOneWidget);
+    expect(find.text('Novo hábito'), findsOneWidget);
+    expect(find.byType(HabitDetailScreen), findsNothing);
+    expect(location(tester, HabitFormScreen), '/metrics/habits/new');
+  });
+
+  testWidgets('/metrics/habits/:id opens Habit detail; Edit stays under it', (
+    tester,
+  ) async {
+    final db = createTestDatabase();
+    final habit = (await tester.runAsync(() => seedHabit(db, name: 'Ler')))!;
+    final container = await pumpHabloomApp(tester, database: db);
+    await openMetrics(tester);
+    unawaited(
+      container
+          .read(routerProvider)
+          .push(AppRoutes.metricsHabitDetail(habit.id)),
+    );
+    await settle(tester);
+
+    expect(find.byType(HabitDetailScreen), findsOneWidget);
+    expect(location(tester, HabitDetailScreen), '/metrics/habits/${habit.id}');
+
+    await tapEdit(tester);
+    expect(
+      location(tester, HabitFormScreen),
+      '/metrics/habits/${habit.id}/edit',
+    );
   });
 }

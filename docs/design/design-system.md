@@ -37,6 +37,8 @@ Light, warm and welcoming, built on a garden and growth metaphor. Stroke (outlin
 
 Garden calendar (Agenda): the `flower` tile is `primary` with an `onPrimary` number and the flower accent (`FlowerIcon`, the logo's flower); a future date has no fill, a 1 dp `outline` border and a `textSecondary` number. Today's ring (2 dp dashed `primary`) and the selected ring (2 dp solid `textPrimary`, which wins) are drawn **outside** the tile with a 2 dp gap, on the card's `surface`, so they stay visible on a `flower` day. Adjacent tints are close (soil vs sprout 1.05:1), so levels are also told apart by the icon (none / sprout / leaf / flower), the legend and each cell's label.
 
+Metrics (spec 005): the period selector is a `surfaceMuted` track (`AppRadius.md`, 4 dp padding) with the selected segment on `surface` with a soft `outlineStrong` shadow and `textPrimary` text, the others `textSecondary`. The "média geral" tile is `primary` with `onPrimary` value and label (the canvas label `#E3F0E6` is 4.29:1, below 4.5:1). The "Desempenho geral" chart draws 1 dp `gardenSoil` guide lines at 50% and 100% with `textSecondary` labels, an `outlineStrong` baseline (the canvas `#E2DACB`), a `primarySoft` area and a 3 dp `primary` line, `surface` dots with a 2.5 dp `primary` stroke, and the last point as a larger filled `primary` dot; a day or bucket with no counted habit-day is a gap. "Por hábito" bars are a 10 dp `gardenSoil` track with the habit's accent `foreground` fill. The "Ponto de atenção" card is `alertBackground` (`AppRadius.lg`) with the `circleAlert` stroke icon and all text in `alertText`.
+
 The canvas uses `#E3F0E6` for the progress card subline; it is 4.29:1 on `primary`, below 4.5:1, so the subline uses `onPrimary`.
 
 ### Habit accents

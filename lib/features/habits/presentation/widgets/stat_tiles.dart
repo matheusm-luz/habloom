@@ -48,44 +48,70 @@ class StatTiles extends StatelessWidget {
 }
 
 /// A big [value] over its [label], read as one node.
+///
+/// [emphasized] fills the tile with `primary` and draws the text in
+/// `onPrimary`. [semanticsLabel], when set, replaces the merged text as the
+/// tile's only label.
 class StatTile extends StatelessWidget {
-  const new({required this.value, required this.label, super.key});
+  const new({
+    required this.value,
+    required this.label,
+    this.emphasized = false,
+    this.semanticsLabel,
+    super.key,
+  });
 
   final String value;
   final String label;
+  final bool emphasized;
+  final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.habloomColors;
     final textTheme = Theme.of(context).textTheme;
-    return MergeSemantics(
-      child: Card(
-        margin: EdgeInsets.zero,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.md,
-          ),
-          child: Column(
-            children: [
-              Text(
-                value,
-                style: textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+    final tile = Card(
+      margin: EdgeInsets.zero,
+      color: emphasized ? colors.primary : null,
+      shape: emphasized
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.md),
+            )
+          : null,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.md,
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: emphasized ? colors.onPrimary : null,
               ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: textTheme.bodySmall?.copyWith(
-                  color: colors.textSecondary,
-                ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: textTheme.bodySmall?.copyWith(
+                color: emphasized ? colors.onPrimary : colors.textSecondary,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
+    return switch (semanticsLabel) {
+      final label? => Semantics(
+        container: true,
+        label: label,
+        excludeSemantics: true,
+        child: tile,
+      ),
+      null => MergeSemantics(child: tile),
+    };
   }
 }

@@ -1,5 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:habloom/app/theme/app_colors.dart';
 import 'package:habloom/features/habits/presentation/widgets/stat_tiles.dart';
 import 'package:habloom/features/metrics/domain/habit_stats.dart';
 
@@ -73,5 +74,51 @@ void main() {
         tester.getSize(find.byWidget(tile)).width,
     };
     expect(widths, hasLength(1));
+  });
+
+  group('StatTile', () {
+    Color? textColor(WidgetTester tester, String text) =>
+        tester.widget<Text>(find.text(text)).style?.color;
+
+    testWidgets('emphasized fills with primary, without a border', (
+      tester,
+    ) async {
+      await pumpLocalized(
+        tester,
+        const StatTile(value: '92%', label: 'média geral', emphasized: true),
+      );
+      final card = tester.widget<Card>(find.byType(Card));
+      expect(card.color, AppColors.primary);
+      expect((card.shape! as RoundedRectangleBorder).side, BorderSide.none);
+      expect(textColor(tester, '92%'), AppColors.onPrimary);
+      expect(textColor(tester, 'média geral'), AppColors.onPrimary);
+    });
+
+    testWidgets('defaults keep the card theme and muted label', (tester) async {
+      await pumpLocalized(
+        tester,
+        const StatTile(value: '22', label: 'check-ins'),
+      );
+      final card = tester.widget<Card>(find.byType(Card));
+      expect(card.color, isNull);
+      expect(card.shape, isNull);
+      expect(textColor(tester, 'check-ins'), AppColors.textSecondary);
+      expect(find.bySemanticsLabel('22\ncheck-ins'), findsOneWidget);
+    });
+
+    testWidgets('semanticsLabel replaces the merged text', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpLocalized(
+        tester,
+        const StatTile(
+          value: '92%',
+          label: 'média geral',
+          semanticsLabel: 'Média geral: 92%',
+        ),
+      );
+      expect(find.bySemanticsLabel('Média geral: 92%'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('média geral')), findsNothing);
+      handle.dispose();
+    });
   });
 }

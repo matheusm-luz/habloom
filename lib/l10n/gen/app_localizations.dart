@@ -811,6 +811,204 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{count, plural, =0{Nenhum dia florido em {month} ainda} =1{1 dia florido em {month}} other{{count} dias floridos em {month}}}'**
   String agendaFloweredDays(int count, String month);
+
+  /// Small line above the Metrics title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu progresso'**
+  String get metricsSubtitle;
+
+  /// Screen reader label of the Semana / Mês / Ano tab bar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Período'**
+  String get metricsPeriodSelectorLabel;
+
+  /// Period selector tab.
+  ///
+  /// In pt, this message translates to:
+  /// **'{period, select, week{Semana} month{Mês} year{Ano} other{Semana}}'**
+  String metricsPeriodTab(String period);
+
+  /// Lower-case period name inside the chart's screen reader summary.
+  ///
+  /// In pt, this message translates to:
+  /// **'{period, select, week{semana} month{mês} year{ano} other{semana}}'**
+  String metricsPeriodName(String period);
+
+  /// Short month name under the Ano chart points. Not DateFormat.MMM, which gives 'out.' in pt.
+  ///
+  /// In pt, this message translates to:
+  /// **'{month, select, m1{Jan} m2{Fev} m3{Mar} m4{Abr} m5{Mai} m6{Jun} m7{Jul} m8{Ago} m9{Set} m10{Out} m11{Nov} m12{Dez} other{?}}'**
+  String monthShort(String month);
+
+  /// Label of the overall average tile.
+  ///
+  /// In pt, this message translates to:
+  /// **'média geral'**
+  String get metricsAverageLabel;
+
+  /// Screen reader label of the overall average tile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Média geral: {value}'**
+  String metricsAverageSemantics(String value);
+
+  /// Trend tile value when the rate went up.
+  ///
+  /// In pt, this message translates to:
+  /// **'+{points}'**
+  String metricsTrendUp(int points);
+
+  /// Trend tile value when the rate went down (a minus sign, not a hyphen).
+  ///
+  /// In pt, this message translates to:
+  /// **'−{points}'**
+  String metricsTrendDown(int points);
+
+  /// Trend tile value when the rate did not change.
+  ///
+  /// In pt, this message translates to:
+  /// **'0'**
+  String get metricsTrendFlat;
+
+  /// Label of the trend tile.
+  ///
+  /// In pt, this message translates to:
+  /// **'{period, select, week{pts vs. semana passada} month{pts vs. mês anterior} year{pts vs. ano anterior} other{pts vs. semana passada}}'**
+  String metricsTrendLabel(String period);
+
+  /// The change part of the trend tile's screen reader label.
+  ///
+  /// In pt, this message translates to:
+  /// **'{direction, select, up{{points, plural, =1{mais 1 ponto} other{mais {points} pontos}}} down{{points, plural, =1{menos 1 ponto} other{menos {points} pontos}}} other{sem variação}}'**
+  String metricsTrendChange(String direction, int points);
+
+  /// The comparison part of the trend tile's screen reader label.
+  ///
+  /// In pt, this message translates to:
+  /// **'{period, select, week{em relação à semana passada} month{em relação ao mês anterior} year{em relação ao ano anterior} other{em relação à semana passada}}'**
+  String metricsTrendComparedTo(String period);
+
+  /// Screen reader label of the trend tile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Variação: {change} {comparedTo}'**
+  String metricsTrendSemantics(String change, String comparedTo);
+
+  /// Screen reader label of the trend tile when either rate is empty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Variação: sem dados'**
+  String get metricsTrendSemanticsEmpty;
+
+  /// Label of the check-ins tile. Uses =0 and =1, never one (pt one also matches 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{check-ins} =1{check-in} other{check-ins}}'**
+  String metricsCheckInsLabel(int count);
+
+  /// Screen reader label of the check-ins tile. Uses =0 and =1, never one (pt one also matches 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{0 check-ins} =1{1 check-in} other{{count} check-ins}}'**
+  String metricsCheckInsSemantics(int count);
+
+  /// Title of the line chart card.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desempenho geral'**
+  String get metricsChartTitle;
+
+  /// Caption of the line chart card.
+  ///
+  /// In pt, this message translates to:
+  /// **'% de hábitos cumpridos'**
+  String get metricsChartCaption;
+
+  /// One point of the chart's screen reader summary, e.g. 'Sex 20%'.
+  ///
+  /// In pt, this message translates to:
+  /// **'{label} {percent}%'**
+  String metricsChartPoint(String label, int percent);
+
+  /// A chart point with no counted habit-day in the screen reader summary.
+  ///
+  /// In pt, this message translates to:
+  /// **'{label} sem dados'**
+  String metricsChartPointEmpty(String label);
+
+  /// Screen reader summary of the chart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desempenho geral, {period}: {points}'**
+  String metricsChartSemantics(String period, String points);
+
+  /// Chart card text when the period has no counted habit-day.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus dados aparecem aqui depois do primeiro dia.'**
+  String get metricsChartEmpty;
+
+  /// Title of the per-habit card.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por hábito'**
+  String get metricsByHabitTitle;
+
+  /// Per-habit card text with only archived habits.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum hábito ativo.'**
+  String get metricsNoActiveHabits;
+
+  /// Rate part of a per-habit row's screen reader label.
+  ///
+  /// In pt, this message translates to:
+  /// **'{percent}% de conclusão'**
+  String metricsHabitRate(int percent);
+
+  /// Rate part of a per-habit row's screen reader label with no counted day.
+  ///
+  /// In pt, this message translates to:
+  /// **'sem dados de conclusão'**
+  String get metricsHabitRateEmpty;
+
+  /// Streak part of a per-habit row's screen reader label. Uses =0 and =1, never one.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{sem sequência} =1{sequência de 1 dia} other{sequência de {count} dias}}'**
+  String metricsHabitStreak(int count);
+
+  /// Screen reader label of a per-habit row.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name}: {rate}, {streak}. Abrir detalhes.'**
+  String metricsHabitRowLabel(String name, String rate, String streak);
+
+  /// Title of the insight card.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ponto de atenção'**
+  String get metricsInsightTitle;
+
+  /// Weekday phrase of the insight body.
+  ///
+  /// In pt, this message translates to:
+  /// **'{day, select, mon{às segundas} tue{às terças} wed{às quartas} thu{às quintas} fri{às sextas} sat{aos sábados} sun{aos domingos} other{nesse dia}}'**
+  String metricsInsightWeekday(String day);
+
+  /// Insight card body.
+  ///
+  /// In pt, this message translates to:
+  /// **'“{name}” é o hábito que mais escapa {onWeekday}.'**
+  String metricsInsightBody(String name, String onWeekday);
+
+  /// Insight card closing line.
+  ///
+  /// In pt, this message translates to:
+  /// **'Que tal planejar esse dia com mais carinho?'**
+  String get metricsInsightSuggestion;
 }
 
 class _AppLocalizationsDelegate

@@ -42,3 +42,4 @@ Templates: [_template/](_template/).
 | [002-checkins-streaks-shield](002-checkins-streaks-shield/spec.md) | Done |
 | [003-habit-detail](003-habit-detail/spec.md) | Done |
 | [004-agenda-garden](004-agenda-garden/spec.md) | In progress |
+| [005-metrics](005-metrics/spec.md) | Done |

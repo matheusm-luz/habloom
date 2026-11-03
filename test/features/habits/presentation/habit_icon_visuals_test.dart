@@ -5,6 +5,8 @@ import 'package:habloom/core/time/year_month.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/features/habits/presentation/habit_icon_visuals.dart';
+import 'package:habloom/features/metrics/domain/date_range.dart';
+import 'package:habloom/features/metrics/domain/metrics_period.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -76,6 +78,40 @@ void main() {
     test('monthName', () {
       expect(monthName(pt, YearMonth(2026, 10)), 'outubro');
       expect(monthName(en, YearMonth(2026, 10)), 'October');
+    });
+  });
+
+  group('metrics labels', () {
+    setUpAll(initializeDateFormatting);
+
+    test('monthShortName', () {
+      expect(monthShortName(pt, 5), 'Mai');
+      expect(monthShortName(en, 5), 'May');
+      expect(monthShortName(pt, 10), 'Out');
+      expect(monthShortName(en, 10), 'Oct');
+    });
+
+    test('metricsPointLabel', () {
+      final friday = LocalDate(2026, 10, 9);
+      final week = DateRange(LocalDate(2026, 9, 7), LocalDate(2026, 9, 13));
+      final october = DateRange(
+        LocalDate(2026, 10, 1),
+        LocalDate(2026, 10, 31),
+      );
+      for (final (l10n, labels) in [
+        (pt, ['Sex', '07/09', 'Out']),
+        (en, ['Fri', '09/07', 'Oct']),
+      ]) {
+        expect([
+          metricsPointLabel(
+            l10n,
+            MetricsPeriod.week,
+            DateRange(friday, friday),
+          ),
+          metricsPointLabel(l10n, MetricsPeriod.month, week),
+          metricsPointLabel(l10n, MetricsPeriod.year, october),
+        ], labels);
+      }
     });
   });
 }

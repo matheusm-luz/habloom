@@ -68,7 +68,8 @@ Key/value table (`key` TEXT PK, `value` TEXT JSON): onboarding done, first weekd
 | 6-week grid (done / missed / pending / not scheduled) | habit schedule + start date + check-ins + today | `features/metrics/domain/recent_weeks_grid.dart` |
 | Done days per week (8 weeks) | habit schedule + start date + check-ins + today | `features/metrics/domain/weekly_done_series.dart` |
 | Habit detail aggregate | all of the above for one habit | `features/habits/domain/habit_detail.dart` |
-| Cross-habit rates, insights | habits + check-ins over a range | `features/metrics/domain/` (spec 005) |
+| Cross-habit rates, insights | per-habit `countsOn` + check-ins + today, over the Semana / Mês / Ano buckets (rates) and the 56 days before today (insight) | `features/metrics/domain/{completion_tally,metrics_period,metrics_summary,weekday_insight}.dart` |
+| Metrics tab aggregate | all non-deleted habits + check-ins + today + selected period (rows and insight: active habits only) | `features/habits/domain/metrics_board.dart` |
 
 ## Export format (JSON)
 

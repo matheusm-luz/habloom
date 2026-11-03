@@ -3,6 +3,8 @@ import 'package:habloom/core/time/local_date.dart';
 import 'package:habloom/core/time/year_month.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
+import 'package:habloom/features/metrics/domain/date_range.dart';
+import 'package:habloom/features/metrics/domain/metrics_period.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -60,6 +62,10 @@ String weekdayShortName(AppLocalizations l10n, int isoWeekday) =>
 String weekdayLetter(AppLocalizations l10n, int isoWeekday) =>
     l10n.weekdayLetter(_weekdayKey(isoWeekday));
 
+/// "às sextas" / "on Fridays", for the Metrics insight.
+String insightWeekdayPhrase(AppLocalizations l10n, int isoWeekday) =>
+    l10n.metricsInsightWeekday(_weekdayKey(isoWeekday));
+
 /// "Todos os dias", or the short weekday names, e.g. "Seg, Qua, Sex".
 String scheduleSummary(Schedule schedule, AppLocalizations l10n) =>
     switch (schedule) {
@@ -89,3 +95,21 @@ String weekLabel(AppLocalizations l10n, LocalDate monday) => DateFormat(
   l10n.habitDetailWeekDateFormat,
   l10n.localeName,
 ).format(DateTime(monday.year, monday.month, monday.day));
+
+/// A month's short name for chart labels: "Mai" / "May".
+String monthShortName(AppLocalizations l10n, int month) {
+  RangeError.checkValueInInterval(month, 1, 12, 'month');
+  return l10n.monthShort('m$month');
+}
+
+/// The label under a Metrics chart point: the weekday ("Sex"), the week's
+/// Monday ("07/09") or the month ("Out").
+String metricsPointLabel(
+  AppLocalizations l10n,
+  MetricsPeriod period,
+  DateRange bucket,
+) => switch (period) {
+  MetricsPeriod.week => weekdayShortName(l10n, bucket.first.weekday),
+  MetricsPeriod.month => weekLabel(l10n, bucket.first),
+  MetricsPeriod.year => monthShortName(l10n, bucket.first.month),
+};

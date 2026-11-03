@@ -27,14 +27,12 @@ void main() {
     });
   }
 
-  testWidgets('placeholder text follows the locale', (tester) async {
+  testWidgets('Metrics text follows the locale', (tester) async {
     await pumpHabloomApp(tester, deviceLocale: const Locale('en', 'US'));
-    // Today and Agenda are real screens (specs 001, 004); Metrics is still
-    // a placeholder.
     await tester.tap(_navLabel('Metrics'));
     await tester.pumpAndSettle();
-    expect(find.text('Coming soon.'), findsOneWidget);
-    expect(find.text('Em breve por aqui.'), findsNothing);
+    expect(find.text('Your progress'), findsOneWidget);
+    expect(find.text('Seu progresso'), findsNothing);
   });
 
   group('spec 002 plurals', () {
@@ -385,6 +383,138 @@ void main() {
       expect(en.agendaDayMonth(15, 'October'), 'October 15');
       expect(pt.agendaToday('15 de outubro'), 'Hoje, 15 de outubro');
       expect(en.agendaToday('October 15'), 'Today, October 15');
+    });
+  });
+
+  group('spec 005 strings', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    const periods = ['week', 'month', 'year'];
+    const counts = [0, 1, 3];
+
+    test('metricsCheckInsSemantics and metricsCheckInsLabel', () {
+      for (final l10n in [pt, en]) {
+        expect(
+          [for (final n in counts) l10n.metricsCheckInsSemantics(n)],
+          ['0 check-ins', '1 check-in', '3 check-ins'],
+        );
+        expect(l10n.metricsCheckInsLabel(0), 'check-ins');
+        expect(l10n.metricsCheckInsLabel(1), 'check-in');
+        expect(l10n.metricsCheckInsLabel(22), 'check-ins');
+      }
+    });
+
+    test('metricsHabitStreak', () {
+      expect(
+        [for (final n in counts) pt.metricsHabitStreak(n)],
+        ['sem sequência', 'sequência de 1 dia', 'sequência de 3 dias'],
+      );
+      expect(
+        [for (final n in counts) en.metricsHabitStreak(n)],
+        ['no streak', '1-day streak', '3-day streak'],
+      );
+    });
+
+    test('metricsTrendChange', () {
+      expect(pt.metricsTrendChange('up', 1), 'mais 1 ponto');
+      expect(pt.metricsTrendChange('up', 3), 'mais 3 pontos');
+      expect(pt.metricsTrendChange('down', 1), 'menos 1 ponto');
+      expect(pt.metricsTrendChange('down', 3), 'menos 3 pontos');
+      expect(pt.metricsTrendChange('flat', 0), 'sem variação');
+      expect(en.metricsTrendChange('up', 1), 'up 1 point');
+      expect(en.metricsTrendChange('up', 3), 'up 3 points');
+      expect(en.metricsTrendChange('down', 1), 'down 1 point');
+      expect(en.metricsTrendChange('down', 3), 'down 3 points');
+      expect(en.metricsTrendChange('flat', 0), 'no change');
+    });
+
+    test('period strings', () {
+      expect(
+        [for (final p in periods) pt.metricsPeriodTab(p)],
+        ['Semana', 'Mês', 'Ano'],
+      );
+      expect(
+        [for (final p in periods) en.metricsPeriodTab(p)],
+        ['Week', 'Month', 'Year'],
+      );
+      expect(
+        [for (final p in periods) pt.metricsPeriodName(p)],
+        ['semana', 'mês', 'ano'],
+      );
+      expect(
+        [for (final p in periods) pt.metricsTrendLabel(p)],
+        [
+          'pts vs. semana passada',
+          'pts vs. mês anterior',
+          'pts vs. ano anterior',
+        ],
+      );
+      expect(
+        [for (final p in periods) en.metricsTrendLabel(p)],
+        [
+          'pts vs. last week',
+          'pts vs. previous month',
+          'pts vs. previous year',
+        ],
+      );
+      expect(
+        [for (final p in periods) pt.metricsTrendComparedTo(p)],
+        [
+          'em relação à semana passada',
+          'em relação ao mês anterior',
+          'em relação ao ano anterior',
+        ],
+      );
+      expect(
+        [for (final p in periods) en.metricsTrendComparedTo(p)],
+        [
+          'compared with last week',
+          'compared with the previous month',
+          'compared with the previous year',
+        ],
+      );
+    });
+
+    test('monthShort', () {
+      expect(
+        [for (var m = 1; m <= 12; m++) pt.monthShort('m$m')],
+        [
+          'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', //
+          'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
+        ],
+      );
+      expect(
+        [for (var m = 1; m <= 12; m++) en.monthShort('m$m')],
+        [
+          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
+          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+        ],
+      );
+    });
+
+    test('metricsInsightWeekday and metricsInsightBody', () {
+      const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+      expect(
+        [for (final d in days) pt.metricsInsightWeekday(d)],
+        [
+          'às segundas',
+          'às terças',
+          'às quartas',
+          'às quintas',
+          'às sextas',
+          'aos sábados',
+          'aos domingos',
+        ],
+      );
+      expect(en.metricsInsightWeekday('fri'), 'on Fridays');
+      expect(
+        pt.metricsInsightBody('Treinar 30 minutos', 'às sextas'),
+        '“Treinar 30 minutos” é o hábito que mais escapa às sextas.',
+      );
+      expect(
+        en.metricsInsightBody('Treinar 30 minutos', 'on Fridays'),
+        '“Treinar 30 minutos” is the habit you miss most on Fridays.',
+      );
     });
   });
 }
