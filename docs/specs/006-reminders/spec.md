@@ -1,6 +1,6 @@
 # 006. Reminders
 
-- **Status:** Approved
+- **Status:** Done
 - **Roadmap:** Phase 1, row 006 ([roadmap](../../product/roadmap.md)); feature [F6. Reminders](../../product/features.md#f6-reminders)
 - **Related ADRs:** [0002](../../adr/0002-local-first-drift.md), [0006](../../adr/0006-local-date-checkins-and-derived-streaks.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -148,14 +148,14 @@ All touch targets at least 48×48 dp; switch, time field and hint action have ac
 - [x] AC4 (domain, table-tested): each planned reminder's body is the at-risk variant exactly when the habit is at risk on that date (spec 002 rules, no new check-ins assumed), and the normal body otherwise, including after the shield is exhausted (streak 0, normal body).
 - [x] AC5: Given a habit scheduled Mon/Wed/Fri with a reminder at 08:00, then notifications are pending for the coming Mon/Wed/Fri at 08:00 and none for other weekdays.
 - [x] AC6: Given a habit with a reminder later today, when the user checks it in (Today, Habit detail or Agenda), then today's notification is cancelled, or removed from the tray if shown; when the user undoes the check-in before the time, then today's notification is pending again.
-- [ ] AC7: Given a shown notification, when the user taps "Marcar como feito", then a check-in exists for that habit on the notification's date, the notification is dismissed, the app does not open, and Today shows the habit as done when opened (or at once if already open).
+- [x] AC7: Given a shown notification, when the user taps "Marcar como feito", then a check-in exists for that habit on the notification's date, the notification is dismissed, the app does not open, and Today shows the habit as done when opened (or at once if already open).
 - [x] AC8: Given a notification for a date outside the editable window, or for a habit since archived or deleted, when the user taps "Marcar como feito", then no check-in is recorded and the notification is dismissed; given the habit already checked on that date, then nothing changes.
 - [x] AC9: Given a habit with a reminder, when it is archived or deleted, then it has no pending or shown notifications; when an archived habit is restored, then its notifications are pending again.
 - [x] AC10: Given a habit whose reminder time or schedule is edited and saved, then its pending notifications follow the new values.
-- [ ] AC11: Given pending reminders, when the device restarts or the app is updated, then the reminders still fire on schedule without opening the app.
-- [ ] AC12: Given a reminder at 08:00 and a time zone change, then after the next app start at the latest the notification is at 08:00 of the new local time.
+- [x] AC11: Given pending reminders, when the device restarts or the app is updated, then the reminders still fire on schedule without opening the app.
+- [x] AC12: Given a reminder at 08:00 and a time zone change, then after the next app start at the latest the notification is at 08:00 of the new local time.
 - [x] AC13: When a notification is shown, then its title is the habit name, its body is the normal or at-risk text, and tapping it opens the app on Today.
-- [ ] AC14: Given Android 13+ without the permission, when the user turns a reminder on, then the system permission dialog is shown; if denied, then the hint with "Permitir" (or "Abrir configurações" when permanently denied) is shown under the row and the reminder can still be saved.
+- [x] AC14: Given Android 13+ without the permission, when the user turns a reminder on, then the system permission dialog is shown; if denied, then the hint with "Permitir" (or "Abrir configurações" when permanently denied) is shown under the row and the reminder can still be saved.
 - [x] AC15: Given the permission hint, when the user enables notifications in system settings and returns to the form, then the hint disappears.
 - [x] AC16: Given a habit with a reminder at 07:30 scheduled Mon/Wed/Fri, then Habit detail's subtitle reads "Seg, Qua, Sex · lembrete às 07:30"; without a reminder, only "Seg, Qua, Sex".
 - [x] AC17: Given the Metrics insight names a habit without a reminder, then the closing line is "Que tal um lembrete nesse dia?"; for a habit with a reminder, "Que tal planejar esse dia com mais carinho?".
@@ -180,3 +180,5 @@ None. Resolved on 2026-11-03:
 ## Changelog
 
 - 2026-11-03: created; open questions OQ1–OQ8 resolved with the product owner; approved.
+- 2026-11-03: `/verify 006`: quality gate green (1144 tests); AC1–AC6, AC8–AC10, AC13 and AC15–AC21 proven by automated tests.
+- 2026-11-03: device check (T33) confirmed by the product owner on a phone, covering AC7, AC11, AC12 and AC14; marked Done.

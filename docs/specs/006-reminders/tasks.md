@@ -152,7 +152,7 @@ Default test clock: 2026-11-03 09:00 (Tuesday). Horizon = 3 … 16 Nov. A Mon/We
 
 ## Manual check (in place of goldens / integration)
 
-- [ ] T33. Device check (AC7, AC11, AC12, AC13, AC14)
+- [x] T33. Device check (AC7, AC11, AC12, AC13, AC14)
   - Do: on an Android 13+ emulator or device (`flutter run --release`), and once on Android 12 or below: set a reminder 2 min ahead → notification with the habit name, the right body, the stroke small icon, channel "Lembretes de hábitos" in system settings; tap the body → app opens on Today (AC13); with the app **closed**, tap "Marcar como feito" → app does not open, notification gone, Today shows it done on open; repeat with the app open on Today → updates at once (AC7); `adb reboot` and `adb install -r` with a pending reminder → it still fires without opening the app (AC11); change the time zone, reopen the app → fires at the same wall-clock time (AC12); first switch on → system dialog; deny → "Permitir"; deny twice → "Abrir configurações" opens the app's notification settings; allow there and return → hint gone (AC14, AC15); TalkBack reads the switch, time field and hint action; no emoji.
   - Verify: findings noted in the PR description, and any fixes made with tests.
 
@@ -162,6 +162,6 @@ Default test clock: 2026-11-03 09:00 (Tuesday). Horizon = 3 … 16 Nov. A Mon/We
   - Do: `docs/architecture/data-model.md`: `habits.reminder_time`, schema v4, `CheckInRepository.markDone`, a "Derived" row for planned reminders (`features/reminders/domain/reminder_planner.dart`), export note, remove `reminder_time` from the "Not added yet" line. `docs/architecture/overview.md`: `reminders/` layers, `ReminderSync`, the background isolate and the shared drift isolate. `docs/architecture/tech-stack.md`: installed versions of the three packages and core library desugaring. `docs/specs/README.md`: spec 006 status → In progress. Update `plan.md` where the implementation deviated.
   - Verify: links resolve (open each changed doc); docs describe what the code actually does.
 
-- [ ] T35. Final: run `/verify 006`, check all acceptance criteria in spec.md, update docs and statuses.
+- [x] T35. Final: run `/verify 006`, check all acceptance criteria in spec.md, update docs and statuses.
   - Do: run the full quality gate plus `dart run build_runner build -d && flutter gen-l10n && git diff --exit-code` (generated code up to date) and `flutter build apk --release`, and paste the output. Walk through AC1–AC21 against the tests above and the T33 device check. Tick the ACs in spec.md and set spec and index status to Done.
   - Verify: `/verify 006` report with real command outputs; every AC ticked.
