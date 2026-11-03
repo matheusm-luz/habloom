@@ -142,27 +142,27 @@ All touch targets at least 48×48 dp; switch, time field and hint action have ac
 
 ## Acceptance criteria
 
-- [ ] AC1: Given New habit, then the "Lembrete" switch is off and no time is shown; when the user turns it on, then the time field shows 08:00.
-- [ ] AC2: Given a habit saved with a reminder at 07:30, when the user reopens Edit habit, then the switch is on with 07:30; when the user turns it off and saves, then the habit has no reminder and no pending notifications.
-- [ ] AC3 (domain, table-tested): given a habit's schedule, start date, reminder, archive/delete state, check-ins and a "now", the planned reminders are exactly the scheduled days at the reminder time from now on, skipping dates that have a check-in and today when the time has passed, and none when the reminder is off or the habit is archived or deleted.
-- [ ] AC4 (domain, table-tested): each planned reminder's body is the at-risk variant exactly when the habit is at risk on that date (spec 002 rules, no new check-ins assumed), and the normal body otherwise, including after the shield is exhausted (streak 0, normal body).
-- [ ] AC5: Given a habit scheduled Mon/Wed/Fri with a reminder at 08:00, then notifications are pending for the coming Mon/Wed/Fri at 08:00 and none for other weekdays.
-- [ ] AC6: Given a habit with a reminder later today, when the user checks it in (Today, Habit detail or Agenda), then today's notification is cancelled, or removed from the tray if shown; when the user undoes the check-in before the time, then today's notification is pending again.
+- [x] AC1: Given New habit, then the "Lembrete" switch is off and no time is shown; when the user turns it on, then the time field shows 08:00.
+- [x] AC2: Given a habit saved with a reminder at 07:30, when the user reopens Edit habit, then the switch is on with 07:30; when the user turns it off and saves, then the habit has no reminder and no pending notifications.
+- [x] AC3 (domain, table-tested): given a habit's schedule, start date, reminder, archive/delete state, check-ins and a "now", the planned reminders are exactly the scheduled days at the reminder time from now on, skipping dates that have a check-in and today when the time has passed, and none when the reminder is off or the habit is archived or deleted.
+- [x] AC4 (domain, table-tested): each planned reminder's body is the at-risk variant exactly when the habit is at risk on that date (spec 002 rules, no new check-ins assumed), and the normal body otherwise, including after the shield is exhausted (streak 0, normal body).
+- [x] AC5: Given a habit scheduled Mon/Wed/Fri with a reminder at 08:00, then notifications are pending for the coming Mon/Wed/Fri at 08:00 and none for other weekdays.
+- [x] AC6: Given a habit with a reminder later today, when the user checks it in (Today, Habit detail or Agenda), then today's notification is cancelled, or removed from the tray if shown; when the user undoes the check-in before the time, then today's notification is pending again.
 - [ ] AC7: Given a shown notification, when the user taps "Marcar como feito", then a check-in exists for that habit on the notification's date, the notification is dismissed, the app does not open, and Today shows the habit as done when opened (or at once if already open).
-- [ ] AC8: Given a notification for a date outside the editable window, or for a habit since archived or deleted, when the user taps "Marcar como feito", then no check-in is recorded and the notification is dismissed; given the habit already checked on that date, then nothing changes.
-- [ ] AC9: Given a habit with a reminder, when it is archived or deleted, then it has no pending or shown notifications; when an archived habit is restored, then its notifications are pending again.
-- [ ] AC10: Given a habit whose reminder time or schedule is edited and saved, then its pending notifications follow the new values.
+- [x] AC8: Given a notification for a date outside the editable window, or for a habit since archived or deleted, when the user taps "Marcar como feito", then no check-in is recorded and the notification is dismissed; given the habit already checked on that date, then nothing changes.
+- [x] AC9: Given a habit with a reminder, when it is archived or deleted, then it has no pending or shown notifications; when an archived habit is restored, then its notifications are pending again.
+- [x] AC10: Given a habit whose reminder time or schedule is edited and saved, then its pending notifications follow the new values.
 - [ ] AC11: Given pending reminders, when the device restarts or the app is updated, then the reminders still fire on schedule without opening the app.
 - [ ] AC12: Given a reminder at 08:00 and a time zone change, then after the next app start at the latest the notification is at 08:00 of the new local time.
-- [ ] AC13: When a notification is shown, then its title is the habit name, its body is the normal or at-risk text, and tapping it opens the app on Today.
+- [x] AC13: When a notification is shown, then its title is the habit name, its body is the normal or at-risk text, and tapping it opens the app on Today.
 - [ ] AC14: Given Android 13+ without the permission, when the user turns a reminder on, then the system permission dialog is shown; if denied, then the hint with "Permitir" (or "Abrir configurações" when permanently denied) is shown under the row and the reminder can still be saved.
-- [ ] AC15: Given the permission hint, when the user enables notifications in system settings and returns to the form, then the hint disappears.
-- [ ] AC16: Given a habit with a reminder at 07:30 scheduled Mon/Wed/Fri, then Habit detail's subtitle reads "Seg, Qua, Sex · lembrete às 07:30"; without a reminder, only "Seg, Qua, Sex".
-- [ ] AC17: Given the Metrics insight names a habit without a reminder, then the closing line is "Que tal um lembrete nesse dia?"; for a habit with a reminder, "Que tal planejar esse dia com mais carinho?".
-- [ ] AC18: Changing only the reminder in Edit habit and closing asks "Descartar alterações?".
-- [ ] AC19: The reminder is stored with the habit; the schema version is bumped with a migration and a migration test; existing habits migrate with no reminder.
-- [ ] AC20: All new strings (form, hint, notification, action, channel, insight line) exist in pt-BR and en-US; with the device in English, the notification and screens use en-US copy.
-- [ ] AC21: The switch, time field and hint action have accessible labels and targets ≥ 48 dp.
+- [x] AC15: Given the permission hint, when the user enables notifications in system settings and returns to the form, then the hint disappears.
+- [x] AC16: Given a habit with a reminder at 07:30 scheduled Mon/Wed/Fri, then Habit detail's subtitle reads "Seg, Qua, Sex · lembrete às 07:30"; without a reminder, only "Seg, Qua, Sex".
+- [x] AC17: Given the Metrics insight names a habit without a reminder, then the closing line is "Que tal um lembrete nesse dia?"; for a habit with a reminder, "Que tal planejar esse dia com mais carinho?".
+- [x] AC18: Changing only the reminder in Edit habit and closing asks "Descartar alterações?".
+- [x] AC19: The reminder is stored with the habit; the schema version is bumped with a migration and a migration test; existing habits migrate with no reminder.
+- [x] AC20: All new strings (form, hint, notification, action, channel, insight line) exist in pt-BR and en-US; with the device in English, the notification and screens use en-US copy.
+- [x] AC21: The switch, time field and hint action have accessible labels and targets ≥ 48 dp.
 
 ## Open questions
 

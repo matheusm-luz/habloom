@@ -10,7 +10,7 @@ A habit gets an optional `reminderTime` (a new `LocalTime` value object in `core
 Notifications are **one-shot, per (habit, date)**, never a repeating alarm: each date needs its own decision (skip checked dates, at-risk body), which a repeating `matchDateTimeComponents` notification cannot express. The rules live in pure Dart in `features/reminders/domain/`:
 
 1. `planReminders` turns habits + completed dates + "now" into the desired `PlannedReminder`s for a **horizon of 14 days** (today … today + 13), capped at **300** in total, nearest first. Each has a habit id, date, time, title (habit name) and a `ReminderBody` (`normal` / `atRisk`, from `StreakCalculator.compute(today: date)` on the known check-ins, so "no new check-ins" is assumed).
-2. `reconcileReminders` diffs that desired set against what the OS has (pending requests and shown notifications, identified by a JSON payload `{habitId, date, fingerprint}`) and returns the ids to cancel and the reminders to schedule. A shown notification is removed when its date is now checked or its habit is archived, deleted or has no reminder; otherwise it stays in the tray.
+2. `reconcileReminders` diffs that desired set against what the OS has (pending requests and shown notifications, identified by a JSON payload `{habitId, date, fingerprint, zone}`) and returns the ids to cancel and the reminders to schedule. The OS stores a pending notification as an absolute instant in the zone it was scheduled in, so a pending one whose `zone` differs from the current `tz.local` is reported with a `null` payload and is cancelled and rescheduled at the new wall-clock time (AC12). A shown notification is removed when its date is now checked or its habit is archived, deleted or has no reminder; otherwise it stays in the tray.
 
 The OS side is a `ReminderScheduler` interface (domain) implemented with `flutter_local_notifications` (data): `zonedSchedule` with `AndroidScheduleMode.inexactAllowWhileIdle` at `TZDateTime(tz.local, date, time)`, one "Marcar como feito" action, the monochrome small icon and the "Lembretes de hábitos" channel. The plugin's boot / package-replaced receivers re-register pending alarms after a restart or app update (AC11) without opening the app.
 
@@ -20,7 +20,7 @@ Keeping things in sync does not touch each action. A keep-alive `ReminderSync` (
 
 Tapping the notification body has no action id; the foreground callback (or `getNotificationAppLaunchDetails` on a cold start) sends the router to `AppRoutes.today`.
 
-Permission state is a `NotificationAccess` enum (`granted`, `denied` = can ask again, `blocked` = permanently denied or turned off for the app). The source is a `NotificationAccessGateway` (domain interface). Its data implementation uses the plugin's `areNotificationsEnabled()` / `requestNotificationsPermission()` and a small `MethodChannel` in `MainActivity.kt` for two things the plugin lacks: `shouldShowRequestPermissionRationale(POST_NOTIFICATIONS)` (to tell `denied` from `blocked`) and opening `Settings.ACTION_APP_NOTIFICATION_SETTINGS`. The form re-reads the state on resume (AC15). On Android 12 and below, "not enabled" maps to `blocked`.
+Permission state is a `NotificationAccess` enum (`granted`, `denied` = can ask again, `blocked` = permanently denied or turned off for the app). The source is a `NotificationAccessGateway` (domain interface). Its data implementation uses the plugin's `areNotificationsEnabled()` / `requestNotificationsPermission()` `openAppNotificationSettings()` (which opens `Settings.ACTION_APP_NOTIFICATION_SETTINGS`), and a small `MethodChannel` in `MainActivity.kt` for the one thing the plugin lacks: `shouldShowRequestPermissionRationale(POST_NOTIFICATIONS)` (to tell `denied` from `blocked`). The form re-reads the state on resume (AC15). On Android 12 and below, "not enabled" maps to `blocked`.
 
 Notification copy is localised without a `BuildContext`: `lookupAppLocalizations(resolveAppLocale(PlatformDispatcher.instance.locale))`, the same resolution the app uses (AC20). The channel is re-created on each start so its name follows a language change.
 
@@ -56,10 +56,10 @@ Notification copy is localised without a `BuildContext`: `lookupAppLocalizations
 | data | `lib/features/habits/data/habits_table.dart` | modify: `reminderTime` column |
 | data | `lib/features/habits/data/habit_mapper.dart`, `drift_habit_repository.dart` | modify: map / write `reminderTime` |
 | data | `lib/features/checkins/data/drift_check_in_repository.dart`, `check_ins_dao.dart` | modify: `markDone` |
-| data | `lib/features/reminders/data/reminder_payload.dart` | new: JSON encode / decode of `{habitId, date, fingerprint}`; malformed payload → `null` (ignored, cancelled) |
+| data | `lib/features/reminders/data/reminder_payload.dart` | new: JSON encode / decode of `{habitId, date, fingerprint, zone}`; malformed payload, or a pending one scheduled in another zone → `null` (cancelled) |
 | data | `lib/features/reminders/data/notification_copy.dart` | new: localised title/body/action/channel strings from the device locale |
 | data | `lib/features/reminders/data/local_notifications_scheduler.dart` | new: `ReminderScheduler` on `FlutterLocalNotificationsPlugin` (init, channel, `zonedSchedule` inexact, action `mark_done`, icon `ic_stat_habloom`, `tz.local` refresh via `flutter_timezone`) |
-| data | `lib/features/reminders/data/platform_notification_access.dart` | new: `NotificationAccessGateway` on the plugin + `MethodChannel('app.habloom/notifications')` |
+| data | `lib/features/reminders/data/platform_notification_access.dart` | new: `NotificationAccessGateway` on the plugin (`areNotificationsEnabled`, `requestNotificationsPermission`, `openAppNotificationSettings`) + `MethodChannel('app.habloom/notifications')` (`canAskAgain`) |
 | application | `lib/features/habits/application/habit_editor_controller.dart` | modify: `setReminderOn(bool)`, `setReminderTime(LocalTime)`, save passes `draft.toReminder()` |
 | application | `lib/features/reminders/application/reminder_providers.dart` | new: `reminderSchedulerProvider`, `notificationAccessGatewayProvider` (keepAlive, overridable) |
 | application | `lib/features/reminders/application/reminder_sync.dart` | new: `ReminderSync` keep-alive notifier (listens to habits, check-ins, today, resume; serialised `resync()`) |
@@ -75,7 +75,7 @@ Notification copy is localised without a `BuildContext`: `lookupAppLocalizations
 | presentation | `lib/features/habits/presentation/widgets/metrics_insight_card.dart`, `metrics_screen.dart` | modify: `hasReminder` picks the closing line |
 | android | `android/app/src/main/AndroidManifest.xml` | modify: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`; plugin receivers `ScheduledNotificationReceiver`, `ScheduledNotificationBootReceiver` (`BOOT_COMPLETED`, `MY_PACKAGE_REPLACED`, `QUICKBOOT_POWERON`), `ActionBroadcastReceiver` |
 | android | `android/app/build.gradle.kts` | modify: core library desugaring (required by the plugin) |
-| android | `android/app/src/main/kotlin/.../MainActivity.kt` | modify: `app.habloom/notifications` channel (`canAskAgain`, `openSettings`) |
+| android | `android/app/src/main/kotlin/.../MainActivity.kt` | modify: `app.habloom/notifications` channel (`canAskAgain`) |
 | android | `android/app/src/main/res/drawable/ic_stat_habloom.xml` | new: monochrome stroke vector of the logo |
 | l10n | `lib/l10n/app_pt.arb`, `app_en.arb` | new keys below |
 
@@ -121,7 +121,7 @@ Planning uses `clockProvider.now()` (no `DateTime.now()` outside `core/time`). T
 | `timezone` | `TZDateTime` for `zonedSchedule` in local wall-clock time | required by the plugin's API |
 | `flutter_timezone` | the device's IANA zone, read at start and on resume | already listed in tech-stack.md; no alternative without native code |
 
-All three are already listed in tech-stack.md; they are installed now with caret ranges (latest stable at implementation). Android adds `coreLibraryDesugaring` (`com.android.tools:desugar_jdk_libs`), which the plugin needs. **`permission_handler` is not added.** The two calls it would cover (rationale check, notification settings intent) are about 30 lines of Kotlin in `MainActivity`.
+All three are already listed in tech-stack.md; they are installed now with caret ranges (latest stable at implementation). Android adds `coreLibraryDesugaring` (`com.android.tools:desugar_jdk_libs`), which the plugin needs. **`permission_handler` is not added.** The plugin already opens the notification settings; the one call left (rationale check) is a few lines of Kotlin in `MainActivity`.
 
 ## Test plan
 
@@ -153,11 +153,25 @@ Test helpers: `test/helpers/fake_reminders.dart` (`FakeReminderScheduler` keepin
 
 ## Risks and mitigations
 
-- **Background isolate and open app (AC7):** the plugin may deliver the action to the background isolate while the app is open. Mitigation: shared drift isolate (`shareAcrossIsolates: true`) so main-isolate streams emit, and one handler for both callbacks. If streams still miss the write on a device, `ReminderSync`'s resume hook also invalidates `checkInsProvider`.
+- **Background isolate and open app (AC7):** the plugin may deliver the action to the background isolate while the app is open. Mitigation: shared drift isolate (`shareAcrossIsolates: true`) so main-isolate streams emit, and one handler for both callbacks. drift's docs note the shared instance is found through `IsolateNameServer` and may not connect isolates of independent Flutter engines, which the plugin's background engine can be; so `ReminderSync`'s resume hook also invalidates `checkInsProvider`, and the T33 device check confirms the open-app case.
 - **Horizon:** one-shot notifications stop after 14 days without opening the app. Accepted: any app start, resume, check-in or midnight extends it. A background worker (WorkManager) would need a new dependency and an ADR; revisit if users report it.
 - **Alarm limits:** some OEMs cap an app at about 500 alarms, and the plugin rewrites its stored list on each schedule. Mitigation: cap of 300, nearest first, and a diff that schedules only what changed.
 - **Id collisions:** ids are hashes. Probing keeps them unique within a plan, and reconciliation matches by payload, not by id, so a moved id only means one extra cancel and schedule.
 - **Concurrent reconciles** (main and background isolate): each reconcile computes the full desired state, and scheduling the same id overwrites, so the result converges; within an isolate runs are serialised.
+- **Time zone change (AC12):** a pending notification keeps the absolute instant of the zone it was scheduled in. Mitigation: the payload carries the zone; on resync a pending notification from another zone is cancelled and rescheduled.
 - **DST gap** (e.g. 00:30 on a spring-forward day where that hour does not exist): `TZDateTime` moves it forward, so it is never early. Covered by a scheduler test.
 - **Permanent denial detection** relies on `shouldShowRequestPermissionRationale`, which is also false before the first request. That is harmless: the switch requests first, and a reminder that is already on implies an earlier request or a revocation in settings, where "Abrir configurações" is the right action.
 - **OEM battery savers** may delay or drop inexact alarms. That is out of our control and in line with the spec's "inexact delivery".
+
+## Implementation notes
+
+Where the code differs from the text above (2026-11-03):
+
+- `ReminderPayload` (habit id, date, fingerprint) is a pure value in `reminders/domain/planned_reminder.dart`; `data/reminder_payload.dart` is its JSON codec (`ReminderPayloadCodec`), which also adds `zone`.
+- `HabitRepository.create` takes an optional `reminderTime`; `update` requires it (`null` clears it), so a caller cannot drop a reminder by omission.
+- `ReminderSync` listens to `completedDatesProvider` (which keeps `checkInsProvider` alive) and reads its inputs straight from the repositories: a provider's `.future` can still return the previous value right after its listener fires, and pauses when nothing listens (the background container).
+- Extra providers in `reminder_providers.dart`: `localNotificationsSchedulerProvider` (the concrete plugin scheduler), `timeZoneRefresherProvider` (overridable, counted in tests) and `localTimeZoneProvider` (run once; `ReminderSync` waits for it, so nothing is planned in the default UTC zone). `reminder_startup.dart` (`reminderStartupProvider`, watched by `HabloomApp`) initialises the plugin, recreates the channel and handles a cold-start tap.
+- `ReminderActions.markDone` takes the raw payload string; `handleResponse({actionId, payload})` takes plain values, so `application/` does not depend on the plugin's response type outside the startup and the background handler.
+- `HabloomApp` is a `ConsumerStatefulWidget`: it subscribes to `openTodayRequests` in `initState`, before the startup can emit a cold-start tap.
+- `android/app/src/main/res/raw/keep.xml` keeps `ic_stat_habloom` in release builds (the plugin README warns resource shrinking drops it).
+- `habitSubtitle` on an archived habit is the schedule only; the separate "Arquivado" line stays as before.
