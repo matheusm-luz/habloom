@@ -314,6 +314,54 @@ abstract class AppLocalizations {
   /// **'Escolha pelo menos um dia.'**
   String get habitFormWeekdaysError;
 
+  /// Label of the reminder row in the habit form.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete'**
+  String get habitFormReminderLabel;
+
+  /// Accessible name of the reminder switch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ativar lembrete'**
+  String get habitFormReminderSwitch;
+
+  /// Reminder row helper while the switch is off.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem lembrete'**
+  String get habitFormReminderOff;
+
+  /// Reminder row helper while the switch is on.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nos dias programados do hábito.'**
+  String get habitFormReminderHelper;
+
+  /// Accessible name of the reminder time field.
+  ///
+  /// In pt, this message translates to:
+  /// **'Horário do lembrete, {time}'**
+  String habitFormReminderTime(String time);
+
+  /// Hint under the reminder row when notifications are not allowed.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notificações estão desativadas. Sem elas, o lembrete não aparece.'**
+  String get habitFormReminderPermissionHint;
+
+  /// Hint action that asks for the notification permission again.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permitir'**
+  String get habitFormReminderPermissionAllow;
+
+  /// Hint action that opens the app's notification settings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir configurações'**
+  String get habitFormReminderPermissionSettings;
+
   /// Info card at the end of the habit form.
   ///
   /// In pt, this message translates to:
@@ -505,6 +553,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Arquivado'**
   String get habitDetailArchived;
+
+  /// Habit detail subtitle when the habit has a reminder.
+  ///
+  /// In pt, this message translates to:
+  /// **'{schedule} · lembrete às {time}'**
+  String habitDetailSubtitleReminder(String schedule, String time);
 
   /// Big streak number on the Habit detail streak card. Uses =1, never one (pt 'one' also covers 0).
   ///
@@ -1009,6 +1063,42 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Que tal planejar esse dia com mais carinho?'**
   String get metricsInsightSuggestion;
+
+  /// Insight card closing line when the named habit has no reminder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Que tal um lembrete nesse dia?'**
+  String get metricsInsightSuggestionReminder;
+
+  /// Reminder notification body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hora de cuidar do seu hábito.'**
+  String get reminderNotificationBody;
+
+  /// Reminder notification body when the habit's streak is at risk on that day.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua sequência está em risco. Um check-in hoje salva ela.'**
+  String get reminderNotificationBodyAtRisk;
+
+  /// Reminder notification action that records the check-in.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marcar como feito'**
+  String get reminderNotificationMarkDone;
+
+  /// Notification channel name in the system settings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembretes de hábitos'**
+  String get reminderChannelName;
+
+  /// Notification channel description in the system settings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avisos no horário que você escolheu para cada hábito.'**
+  String get reminderChannelDescription;
 }
 
 class _AppLocalizationsDelegate

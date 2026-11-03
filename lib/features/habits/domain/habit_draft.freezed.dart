@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HabitDraft {
 
- String get name; HabitIcon get icon; ScheduleMode get mode; Set<int> get weekdays;
+ String get name; HabitIcon get icon; ScheduleMode get mode; Set<int> get weekdays; bool get reminderOn; LocalTime get reminderTime;
 /// Create a copy of HabitDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $HabitDraftCopyWith<HabitDraft> get copyWith => _$HabitDraftCopyWithImpl<HabitDr
 @override
 bool operator ==(Object other) {
   final _this = this as HabitDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HabitDraft&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&const DeepCollectionEquality().equals(other.weekdays, _this.weekdays));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HabitDraft&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&const DeepCollectionEquality().equals(other.weekdays, _this.weekdays)&&(identical(other.reminderOn, _this.reminderOn) || other.reminderOn == _this.reminderOn)&&(identical(other.reminderTime, _this.reminderTime) || other.reminderTime == _this.reminderTime));
 }
 
 
 @override
 int get hashCode {
   final _this = this as HabitDraft;
-  return Object.hash(runtimeType,_this.name,_this.icon,_this.mode,const DeepCollectionEquality().hash(_this.weekdays));
+  return Object.hash(runtimeType,_this.name,_this.icon,_this.mode,const DeepCollectionEquality().hash(_this.weekdays),_this.reminderOn,_this.reminderTime);
 }
 
 @override
 String toString() {
   final _this = this as HabitDraft;
-  return 'HabitDraft(name: ${_this.name}, icon: ${_this.icon}, mode: ${_this.mode}, weekdays: ${_this.weekdays})';
+  return 'HabitDraft(name: ${_this.name}, icon: ${_this.icon}, mode: ${_this.mode}, weekdays: ${_this.weekdays}, reminderOn: ${_this.reminderOn}, reminderTime: ${_this.reminderTime})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $HabitDraftCopyWith<$Res>  {
   factory $HabitDraftCopyWith(HabitDraft value, $Res Function(HabitDraft) _then) = _$HabitDraftCopyWithImpl;
 @useResult
 $Res call({
- String name, HabitIcon icon, ScheduleMode mode, Set<int> weekdays
+ String name, HabitIcon icon, ScheduleMode mode, Set<int> weekdays, bool reminderOn, LocalTime reminderTime
 });
 
 
@@ -68,13 +68,15 @@ class _$HabitDraftCopyWithImpl<$Res>
 
 /// Create a copy of HabitDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? icon = null,Object? mode = null,Object? weekdays = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? icon = null,Object? mode = null,Object? weekdays = null,Object? reminderOn = null,Object? reminderTime = null,}) {
   return _then(HabitDraft(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
 as HabitIcon,mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as ScheduleMode,weekdays: null == weekdays ? _self.weekdays : weekdays // ignore: cast_nullable_to_non_nullable
-as Set<int>,
+as Set<int>,reminderOn: null == reminderOn ? _self.reminderOn : reminderOn // ignore: cast_nullable_to_non_nullable
+as bool,reminderTime: null == reminderTime ? _self.reminderTime : reminderTime // ignore: cast_nullable_to_non_nullable
+as LocalTime,
   ));
 }
 
@@ -159,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  HabitIcon icon,  ScheduleMode mode,  Set<int> weekdays)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  HabitIcon icon,  ScheduleMode mode,  Set<int> weekdays,  bool reminderOn,  LocalTime reminderTime)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HabitDraft() when $default != null:
-return $default(_that.name,_that.icon,_that.mode,_that.weekdays);case _:
+return $default(_that.name,_that.icon,_that.mode,_that.weekdays,_that.reminderOn,_that.reminderTime);case _:
   return orElse();
 
 }
@@ -180,10 +182,10 @@ return $default(_that.name,_that.icon,_that.mode,_that.weekdays);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  HabitIcon icon,  ScheduleMode mode,  Set<int> weekdays)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  HabitIcon icon,  ScheduleMode mode,  Set<int> weekdays,  bool reminderOn,  LocalTime reminderTime)  $default,) {final _that = this;
 switch (_that) {
 case _HabitDraft():
-return $default(_that.name,_that.icon,_that.mode,_that.weekdays);case _:
+return $default(_that.name,_that.icon,_that.mode,_that.weekdays,_that.reminderOn,_that.reminderTime);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +202,10 @@ return $default(_that.name,_that.icon,_that.mode,_that.weekdays);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  HabitIcon icon,  ScheduleMode mode,  Set<int> weekdays)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  HabitIcon icon,  ScheduleMode mode,  Set<int> weekdays,  bool reminderOn,  LocalTime reminderTime)?  $default,) {final _that = this;
 switch (_that) {
 case _HabitDraft() when $default != null:
-return $default(_that.name,_that.icon,_that.mode,_that.weekdays);case _:
+return $default(_that.name,_that.icon,_that.mode,_that.weekdays,_that.reminderOn,_that.reminderTime);case _:
   return null;
 
 }
@@ -215,7 +217,7 @@ return $default(_that.name,_that.icon,_that.mode,_that.weekdays);case _:
 
 
 class _HabitDraft extends HabitDraft {
-  const _HabitDraft({required this.name, required this.icon, required this.mode, required  Set<int> weekdays}): _weekdays = weekdays,super._();
+  const _HabitDraft({required this.name, required this.icon, required this.mode, required  Set<int> weekdays, this.reminderOn = false, this.reminderTime = LocalTime.defaultReminder}): _weekdays = weekdays,super._();
   
 
 @override final  String name;
@@ -228,6 +230,8 @@ class _HabitDraft extends HabitDraft {
   return EqualUnmodifiableSetView(_weekdays);
 }
 
+@override@JsonKey() final  bool reminderOn;
+@override@JsonKey() final  LocalTime reminderTime;
 
 /// Create a copy of HabitDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +243,18 @@ _$HabitDraftCopyWith<_HabitDraft> get copyWith => __$HabitDraftCopyWithImpl<_Hab
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HabitDraft&&(identical(other.name, name) || other.name == name)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.mode, mode) || other.mode == mode)&&const DeepCollectionEquality().equals(other.weekdays, _weekdays));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HabitDraft&&(identical(other.name, name) || other.name == name)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.mode, mode) || other.mode == mode)&&const DeepCollectionEquality().equals(other.weekdays, _weekdays)&&(identical(other.reminderOn, reminderOn) || other.reminderOn == reminderOn)&&(identical(other.reminderTime, reminderTime) || other.reminderTime == reminderTime));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,icon,mode,const DeepCollectionEquality().hash(_weekdays));
+    return Object.hash(runtimeType,name,icon,mode,const DeepCollectionEquality().hash(_weekdays),reminderOn,reminderTime);
 }
 
 @override
 String toString() {
-    return 'HabitDraft(name: $name, icon: $icon, mode: $mode, weekdays: $weekdays)';
+    return 'HabitDraft(name: $name, icon: $icon, mode: $mode, weekdays: $weekdays, reminderOn: $reminderOn, reminderTime: $reminderTime)';
 }
 
 
@@ -261,7 +265,7 @@ abstract mixin class _$HabitDraftCopyWith<$Res> implements $HabitDraftCopyWith<$
   factory _$HabitDraftCopyWith(_HabitDraft value, $Res Function(_HabitDraft) _then) = __$HabitDraftCopyWithImpl;
 @override @useResult
 $Res call({
- String name, HabitIcon icon, ScheduleMode mode, Set<int> weekdays
+ String name, HabitIcon icon, ScheduleMode mode, Set<int> weekdays, bool reminderOn, LocalTime reminderTime
 });
 
 
@@ -278,13 +282,15 @@ class __$HabitDraftCopyWithImpl<$Res>
 
 /// Create a copy of HabitDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? icon = null,Object? mode = null,Object? weekdays = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? icon = null,Object? mode = null,Object? weekdays = null,Object? reminderOn = null,Object? reminderTime = null,}) {
   return _then(_HabitDraft(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
 as HabitIcon,mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as ScheduleMode,weekdays: null == weekdays ? _self._weekdays : weekdays // ignore: cast_nullable_to_non_nullable
-as Set<int>,
+as Set<int>,reminderOn: null == reminderOn ? _self.reminderOn : reminderOn // ignore: cast_nullable_to_non_nullable
+as bool,reminderTime: null == reminderTime ? _self.reminderTime : reminderTime // ignore: cast_nullable_to_non_nullable
+as LocalTime,
   ));
 }
 

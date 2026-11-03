@@ -11,10 +11,32 @@ void main() {
   const body = '“Treinar 30 minutos” é o hábito que mais escapa às sextas.';
   const suggestion = 'Que tal planejar esse dia com mais carinho?';
 
-  Future<void> pump(WidgetTester tester, {int weekday = 5}) => pumpLocalized(
+  Future<void> pump(
+    WidgetTester tester, {
+    int weekday = 5,
+    bool hasReminder = true,
+  }) => pumpLocalized(
     tester,
-    MetricsInsightCard(habitName: 'Treinar 30 minutos', weekday: weekday),
+    MetricsInsightCard(
+      habitName: 'Treinar 30 minutos',
+      weekday: weekday,
+      hasReminder: hasReminder,
+    ),
   );
+
+  group('closing line (AC17)', () {
+    testWidgets('without a reminder, it suggests one', (tester) async {
+      await pump(tester, hasReminder: false);
+      expect(find.text('Que tal um lembrete nesse dia?'), findsOneWidget);
+      expect(find.text(suggestion), findsNothing);
+    });
+
+    testWidgets('with a reminder, the original line', (tester) async {
+      await pump(tester);
+      expect(find.text(suggestion), findsOneWidget);
+      expect(find.text('Que tal um lembrete nesse dia?'), findsNothing);
+    });
+  });
 
   testWidgets('names the habit and the weekday', (tester) async {
     await pump(tester);

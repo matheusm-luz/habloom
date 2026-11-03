@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/habit_name.dart';
@@ -13,7 +14,9 @@ enum ScheduleMode { daily, specific }
 ///
 /// [name] is kept as typed (not trimmed). [weekdays] is the selection the
 /// weekday buttons show: all 7 in daily mode, so switching to specific mode
-/// starts from every day selected.
+/// starts from every day selected. [reminderTime] is kept while
+/// [reminderOn] is false, so turning the switch off and on again inside the
+/// form restores the chosen time.
 @freezed
 abstract class HabitDraft with _$HabitDraft {
   const factory({
@@ -21,6 +24,8 @@ abstract class HabitDraft with _$HabitDraft {
     required HabitIcon icon,
     required ScheduleMode mode,
     required Set<int> weekdays,
+    @Default(false) bool reminderOn,
+    @Default(LocalTime.defaultReminder) LocalTime reminderTime,
   }) = _HabitDraft;
 
   const new _();
@@ -42,6 +47,8 @@ abstract class HabitDraft with _$HabitDraft {
       WeekdaysSchedule() => ScheduleMode.specific,
     },
     weekdays: habit.schedule.weekdays.toSet(),
+    reminderOn: habit.reminderTime != null,
+    reminderTime: habit.reminderTime ?? LocalTime.defaultReminder,
   );
 
   static const _allDays = {1, 2, 3, 4, 5, 6, 7};
@@ -61,4 +68,7 @@ abstract class HabitDraft with _$HabitDraft {
     ScheduleMode.daily => const DailySchedule(),
     ScheduleMode.specific => Schedule.fromWeekdays(weekdays),
   };
+
+  /// The reminder to save: [reminderTime] when [reminderOn], else `null`.
+  LocalTime? toReminder() => reminderOn ? reminderTime : null;
 }

@@ -103,4 +103,56 @@ void main() {
     }
     await expectation;
   });
+
+  group('markDone', () {
+    test('with no row inserts one and returns true', () async {
+      expect(await repository.markDone(habitId, today), isTrue);
+      final row = (await rawRows()).single;
+      expect(row.date, today);
+      expect(row.deletedAt, isNull);
+      expect(row.completedAt, start.toUtc());
+    });
+
+    test('with a live row writes nothing and returns false', () async {
+      await repository.toggle(habitId, today);
+      final before = (await rawRows()).single;
+      tick();
+
+      expect(await repository.markDone(habitId, today), isFalse);
+      final after = (await rawRows()).single;
+      expect(after, before);
+    });
+
+    test('after an undo restores the same row and returns true', () async {
+      await repository.toggle(habitId, today);
+      tick();
+      await repository.toggle(habitId, today);
+      final undone = (await rawRows()).single;
+      expect(undone.deletedAt, isNotNull);
+      tick();
+
+      expect(await repository.markDone(habitId, today), isTrue);
+      final restored = (await rawRows()).single;
+      expect(restored.id, undone.id);
+      expect(restored.deletedAt, isNull);
+      expect(restored.updatedAt, clock.now().toUtc());
+    });
+
+    test('twice leaves exactly one live row', () async {
+      expect(await repository.markDone(habitId, today), isTrue);
+      expect(await repository.markDone(habitId, today), isFalse);
+      final rows = await rawRows();
+      expect(rows, hasLength(1));
+      expect(rows.single.deletedAt, isNull);
+    });
+
+    test('concurrent calls leave exactly one live row', () async {
+      final results = await Future.wait([
+        repository.markDone(habitId, today),
+        repository.markDone(habitId, today),
+      ]);
+      expect(results.where((changed) => changed), hasLength(1));
+      expect(await rawRows(), hasLength(1));
+    });
+  });
 }

@@ -37,30 +37,43 @@ final class DriftCheckInRepository implements CheckInRepository {
           );
           return false;
         }
-
-        final deleted = await _dao.findLatestDeleted(habitId, date);
-        if (deleted != null) {
-          await _dao.updateRow(
-            deleted.id,
-            CheckInsCompanion(
-              deletedAt: const Value(null),
-              completedAt: Value(now),
-              updatedAt: Value(now),
-            ),
-          );
-          return true;
-        }
-
-        await _dao.insertRow(
-          CheckInsCompanion.insert(
-            id: _ids.newId(),
-            createdAt: now,
-            updatedAt: now,
-            habitId: habitId,
-            date: date,
-            completedAt: now,
-          ),
-        );
+        await _check(habitId, date, now);
         return true;
       });
+
+  @override
+  Future<bool> markDone(String habitId, LocalDate date) =>
+      _dao.transaction(() async {
+        if (await _dao.findLive(habitId, date) != null) return false;
+        await _check(habitId, date, _now());
+        return true;
+      });
+
+  /// Restores the most recently soft-deleted check-in for ([habitId],
+  /// [date]), or inserts one. Call inside a transaction, with no live row.
+  Future<void> _check(String habitId, LocalDate date, DateTime now) async {
+    final deleted = await _dao.findLatestDeleted(habitId, date);
+    if (deleted != null) {
+      await _dao.updateRow(
+        deleted.id,
+        CheckInsCompanion(
+          deletedAt: const Value(null),
+          completedAt: Value(now),
+          updatedAt: Value(now),
+        ),
+      );
+      return;
+    }
+
+    await _dao.insertRow(
+      CheckInsCompanion.insert(
+        id: _ids.newId(),
+        createdAt: now,
+        updatedAt: now,
+        habitId: habitId,
+        date: date,
+        completedAt: now,
+      ),
+    );
+  }
 }

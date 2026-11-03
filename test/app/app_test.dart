@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:habloom/app/router.dart';
@@ -7,11 +8,15 @@ import 'package:habloom/core/db/app_database_provider.dart';
 import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/clock_provider.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/presentation/habit_detail_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/today_screen.dart';
+import 'package:habloom/features/reminders/application/reminder_sync.dart';
 
 import '../helpers/agenda.dart';
+import '../helpers/fake_notifications_plugin.dart';
+import '../helpers/fake_reminders.dart';
 import '../helpers/habit_detail.dart';
 import '../helpers/habit_fixtures.dart';
 import '../helpers/metrics.dart';
@@ -145,5 +150,59 @@ void main() {
       location(tester, HabitFormScreen),
       '/metrics/habits/${habit.id}/edit',
     );
+  });
+
+  group('reminders (spec 006)', () {
+    const bodyTap = NotificationResponse(
+      notificationResponseType: NotificationResponseType.selectedNotification,
+    );
+
+    testWidgets('keeps ReminderSync alive and plans at start', (tester) async {
+      final db = createTestDatabase();
+      await tester.runAsync(
+        () => seedHabit(db, name: 'Ler', reminderTime: const LocalTime(21, 0)),
+      );
+      final scheduler = FakeReminderScheduler();
+      final container = await pumpHabloomApp(
+        tester,
+        database: db,
+        reminderScheduler: scheduler,
+      );
+      // Drift runs in the real zone and the resync in the test zone: let
+      // both take turns until the plan is applied.
+      for (var i = 0; i < 50 && scheduler.pendingById.isEmpty; i++) {
+        await settle(tester);
+      }
+
+      expect(container.exists(reminderSyncProvider), isTrue);
+      expect(scheduler.pendingReminders.first.title, 'Ler');
+    });
+
+    testWidgets('a body tap on any tab goes to Today (AC13)', (tester) async {
+      final plugin = FakeNotificationsPlugin();
+      await pumpHabloomApp(tester, notificationsPlugin: plugin);
+      await openAgenda(tester);
+      expect(find.byType(TodayScreen), findsNothing);
+
+      plugin.onResponse!(bodyTap);
+      await tester.pumpAndSettle();
+      expect(find.byType(TodayScreen), findsOneWidget);
+    });
+
+    testWidgets('a cold start from a body tap lands on Today', (tester) async {
+      final plugin = FakeNotificationsPlugin()
+        ..launchDetails = const NotificationAppLaunchDetails(
+          true,
+          notificationResponse: bodyTap,
+        )
+        ..launchGate = Completer<void>();
+      await pumpHabloomApp(tester, notificationsPlugin: plugin);
+      await openAgenda(tester);
+      expect(find.byType(TodayScreen), findsNothing);
+
+      plugin.launchGate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(TodayScreen), findsOneWidget);
+    });
   });
 }

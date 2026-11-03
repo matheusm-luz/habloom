@@ -7,6 +7,7 @@ import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/db/app_database_provider.dart';
 import 'package:habloom/core/time/clock_provider.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/core/time/today_provider.dart';
 import 'package:habloom/features/checkins/application/check_in_actions.dart';
 import 'package:habloom/features/checkins/application/check_in_repository_provider.dart';
@@ -71,6 +72,27 @@ void main() {
     );
     await seedHabit(db, name: 'C', archived: true);
     expect(names(await listening), ['A', 'B', 'C']);
+  });
+
+  test('habitsProvider emits a changed reminder', () async {
+    final ler = await seedHabit(db, name: 'Ler');
+    await waitForData(container, habitsProvider, (h) => h.length == 1);
+
+    final next = waitForData(
+      container,
+      habitsProvider,
+      (h) => h.single.reminderTime != null,
+    );
+    await container
+        .read(habitRepositoryProvider)
+        .update(
+          ler.id,
+          name: ler.name,
+          icon: ler.icon,
+          schedule: ler.schedule,
+          reminderTime: const LocalTime(7, 30),
+        );
+    expect((await next).single.reminderTime, const LocalTime(7, 30));
   });
 
   test('todaySectionsProvider splits habits for today', () async {
@@ -197,6 +219,7 @@ void main() {
             icon: HabitIcon.defaultIcon,
             // Mon/Wed/Fri plus Thursday, so it stays scheduled today.
             schedule: Schedule.fromWeekdays(const {1, 3, 4, 5}),
+            reminderTime: null,
           );
       final board = await next;
       expect(board.scheduled.single.streak.streak, 5);
@@ -309,6 +332,7 @@ void main() {
             name: 'Ler mais',
             icon: ler.icon,
             schedule: ler.schedule,
+            reminderTime: ler.reminderTime,
           );
       expect((await next)!.habit.name, 'Ler mais');
     });

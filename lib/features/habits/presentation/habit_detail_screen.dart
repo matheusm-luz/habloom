@@ -235,7 +235,7 @@ class _Header extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.xs),
-              Text(scheduleSummary(habit.schedule, l10n), style: secondary),
+              Text(habitSubtitle(context, habit), style: secondary),
               if (habit.isArchived)
                 Text(
                   l10n.habitDetailArchived,

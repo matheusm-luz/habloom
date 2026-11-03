@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/data/habit_mapper.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
@@ -84,5 +85,14 @@ void main() {
     expect(value.icon, HabitIcon.workout);
     expect(value.schedule, Schedule.fromWeekdays(const {7}));
     expect(value.isArchived, isFalse);
+    expect(value.reminderTime, isNull);
+  });
+
+  test('maps reminder_time to reminderTime and back', () {
+    final withReminder = habit(schedule: const DailySchedule())
+        .copyWith(reminderTime: const LocalTime(7, 30));
+    final row = HabitMapper.toRow(withReminder);
+    expect(row.reminderTime, const LocalTime(7, 30));
+    expect(HabitMapper.fromRow(row), withReminder);
   });
 }

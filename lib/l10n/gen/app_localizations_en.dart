@@ -164,6 +164,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitFormWeekdaysError => 'Pick at least one day.';
 
   @override
+  String get habitFormReminderLabel => 'Reminder';
+
+  @override
+  String get habitFormReminderSwitch => 'Turn on reminder';
+
+  @override
+  String get habitFormReminderOff => 'No reminder';
+
+  @override
+  String get habitFormReminderHelper => 'On the habit\'s scheduled days.';
+
+  @override
+  String habitFormReminderTime(String time) {
+    return 'Reminder time, $time';
+  }
+
+  @override
+  String get habitFormReminderPermissionHint =>
+      'Notifications are off. Without them, the reminder won\'t show.';
+
+  @override
+  String get habitFormReminderPermissionAllow => 'Allow';
+
+  @override
+  String get habitFormReminderPermissionSettings => 'Open settings';
+
+  @override
   String get habitFormStreakInfo =>
       'Your streak starts with your first check-in. After 21 days in a row you earn an extra shield against bad days.';
 
@@ -338,6 +365,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitDetailArchived => 'Archived';
+
+  @override
+  String habitDetailSubtitleReminder(String schedule, String time) {
+    return '$schedule · reminder at $time';
+  }
 
   @override
   String habitDetailStreakCount(int count) {
@@ -878,4 +910,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get metricsInsightSuggestion =>
       'How about planning that day with extra care?';
+
+  @override
+  String get metricsInsightSuggestionReminder =>
+      'How about a reminder on that day?';
+
+  @override
+  String get reminderNotificationBody => 'Time to tend to your habit.';
+
+  @override
+  String get reminderNotificationBodyAtRisk =>
+      'Your streak is at risk. A check-in today saves it.';
+
+  @override
+  String get reminderNotificationMarkDone => 'Mark as done';
+
+  @override
+  String get reminderChannelName => 'Habit reminders';
+
+  @override
+  String get reminderChannelDescription =>
+      'Alerts at the time you chose for each habit.';
 }

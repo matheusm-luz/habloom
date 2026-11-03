@@ -133,6 +133,7 @@ class _MetricsScreenState extends ConsumerState<MetricsScreen> {
           MetricsInsightCard(
             habitName: insight.habit.name,
             weekday: insight.weekday,
+            hasReminder: insight.habit.reminderTime != null,
           ),
         ],
       ],

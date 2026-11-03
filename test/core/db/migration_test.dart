@@ -1,4 +1,4 @@
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +9,7 @@ import '../../helpers/habit_fixtures.dart';
 import '../../helpers/test_database.dart';
 import 'generated/default/generated/schema.dart';
 import 'generated/default/generated/schema_v2.dart' as v2;
+import 'generated/default/generated/schema_v3.dart' as v3;
 
 void main() {
   late SchemaVerifier verifier;
@@ -23,23 +24,17 @@ void main() {
     return row.read<int>('user_version');
   }
 
-  test('migrates from v1 to v3 and matches the v3 schema', () async {
-    final schema = await verifier.schemaAt(1);
-    final db = AppDatabase(schema.newConnection());
-    addTearDown(db.close);
+  for (final from in [1, 2, 3]) {
+    test('migrates from v$from to v4 and matches the v4 schema', () async {
+      final schema = await verifier.schemaAt(from);
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
 
-    await verifier.migrateAndValidate(db, 3);
-  });
+      await verifier.migrateAndValidate(db, 4);
+    });
+  }
 
-  test('migrates from v2 to v3 and matches the v3 schema', () async {
-    final schema = await verifier.schemaAt(2);
-    final db = AppDatabase(schema.newConnection());
-    addTearDown(db.close);
-
-    await verifier.migrateAndValidate(db, 3);
-  });
-
-  test('a v1 database opened by the v3 app has empty tables', () async {
+  test('a v1 database opened by the v4 app has empty tables', () async {
     final schema = await verifier.schemaAt(1);
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
@@ -47,7 +42,7 @@ void main() {
     await db.validateDatabaseSchema();
     expect(await db.select(db.habits).get(), isEmpty);
     expect(await db.select(db.checkIns).get(), isEmpty);
-    expect(await userVersion(db), 3);
+    expect(await userVersion(db), 4);
   });
 
   test('a v2 habit survives the upgrade, with no check-ins', () async {
@@ -78,10 +73,47 @@ void main() {
     expect(habits.single.id, 'h1');
     expect(habits.single.name, 'Ler');
     expect(await db.select(db.checkIns).get(), isEmpty);
-    expect(await userVersion(db), 3);
+    expect(await userVersion(db), 4);
   });
 
-  group('v3 check_ins constraints', () {
+  test('a v3 habit survives the upgrade with no reminder', () async {
+    final schema = await verifier.schemaAt(3);
+    final old = v3.DatabaseAtV3(schema.newConnection());
+    await old
+        .into(old.habits)
+        .insert(
+          const v3.HabitsData(
+            id: 'h1',
+            createdAt: 1000,
+            updatedAt: 1000,
+            name: 'Ler',
+            iconKey: 'reading',
+            scheduleType: 'daily',
+            weekdaysMask: 127,
+            startDate: '2026-10-01',
+            sortOrder: 0,
+          ),
+        );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await db.validateDatabaseSchema();
+
+    final raw = await db
+        .customSelect(
+          'SELECT reminder_time FROM habits WHERE id = ?',
+          variables: [Variable.withString('h1')],
+        )
+        .getSingle();
+    expect(raw.read<String?>('reminder_time'), isNull);
+    final habits = await db.select(db.habits).get();
+    expect(habits.single.name, 'Ler');
+    expect(habits.single.reminderTime, isNull);
+    expect(await userVersion(db), 4);
+  });
+
+  group('check_ins constraints', () {
     late AppDatabase db;
     late String habitId;
     final date = LocalDate(2026, 10, 15);

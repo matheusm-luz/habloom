@@ -517,4 +517,61 @@ void main() {
       );
     });
   });
+
+  group('spec 006 reminders', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    test('form placeholders', () {
+      expect(pt.habitFormReminderTime('08:00'), 'Horário do lembrete, 08:00');
+      expect(en.habitFormReminderTime('08:00'), 'Reminder time, 08:00');
+    });
+
+    test('detail subtitle', () {
+      expect(
+        pt.habitDetailSubtitleReminder('Seg, Qua, Sex', '07:30'),
+        'Seg, Qua, Sex · lembrete às 07:30',
+      );
+      expect(
+        en.habitDetailSubtitleReminder('Mon, Wed, Fri', '7:30 AM'),
+        'Mon, Wed, Fri · reminder at 7:30 AM',
+      );
+    });
+
+    test('notification bodies, action and channel', () {
+      expect(pt.reminderNotificationBody, 'Hora de cuidar do seu hábito.');
+      expect(
+        pt.reminderNotificationBodyAtRisk,
+        'Sua sequência está em risco. Um check-in hoje salva ela.',
+      );
+      expect(pt.reminderNotificationMarkDone, 'Marcar como feito');
+      expect(pt.reminderChannelName, 'Lembretes de hábitos');
+      expect(
+        pt.reminderChannelDescription,
+        'Avisos no horário que você escolheu para cada hábito.',
+      );
+      expect(en.reminderNotificationBody, 'Time to tend to your habit.');
+      expect(
+        en.reminderNotificationBodyAtRisk,
+        'Your streak is at risk. A check-in today saves it.',
+      );
+      expect(en.reminderNotificationMarkDone, 'Mark as done');
+      expect(en.reminderChannelName, 'Habit reminders');
+      expect(
+        en.reminderChannelDescription,
+        'Alerts at the time you chose for each habit.',
+      );
+    });
+
+    test('insight reminder line', () {
+      expect(
+        pt.metricsInsightSuggestionReminder,
+        'Que tal um lembrete nesse dia?',
+      );
+      expect(
+        en.metricsInsightSuggestionReminder,
+        'How about a reminder on that day?',
+      );
+    });
+  });
 }

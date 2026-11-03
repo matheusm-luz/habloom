@@ -1,9 +1,11 @@
 import 'dart:io';
 
+import 'package:drift/drift.dart' show Variable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/ids/id_generator.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/data/drift_habit_repository.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
@@ -93,6 +95,7 @@ void main() {
         name: 'Ler 10 páginas',
         icon: HabitIcon.study,
         schedule: Schedule.fromWeekdays(const {1, 3, 5}),
+        reminderTime: null,
       );
 
       final row = await rawRow(habit.id);
@@ -113,6 +116,7 @@ void main() {
         name: 'Correr',
         icon: HabitIcon.workout,
         schedule: const DailySchedule(),
+        reminderTime: null,
       );
 
       final row = await rawRow(habit.id);
@@ -129,9 +133,68 @@ void main() {
           name: '',
           icon: HabitIcon.walk,
           schedule: const DailySchedule(),
+          reminderTime: null,
         ),
         throwsArgumentError,
       );
+    });
+  });
+
+  group('reminderTime', () {
+    Future<String?> rawReminder(String id) async {
+      final row = await db
+          .customSelect(
+            'SELECT reminder_time FROM habits WHERE id = ?',
+            variables: [Variable.withString(id)],
+          )
+          .getSingle();
+      return row.read<String?>('reminder_time');
+    }
+
+    test('create without a reminder stores NULL', () async {
+      final habit = await create('Ler');
+      expect(habit.reminderTime, isNull);
+      expect(await rawReminder(habit.id), isNull);
+    });
+
+    test('create with a reminder stores HH:mm', () async {
+      final habit = await repository.create(
+        name: 'Ler',
+        icon: HabitIcon.reading,
+        schedule: const DailySchedule(),
+        startDate: today,
+        reminderTime: const LocalTime(7, 30),
+      );
+      expect(habit.reminderTime, const LocalTime(7, 30));
+      expect(await rawReminder(habit.id), '07:30');
+      expect(
+        (await repository.getById(habit.id))!.reminderTime,
+        const LocalTime(7, 30),
+      );
+    });
+
+    test('update sets and clears it and advances updated_at', () async {
+      final habit = await create('Ler');
+      tick();
+      await repository.update(
+        habit.id,
+        name: 'Ler',
+        icon: HabitIcon.reading,
+        schedule: const DailySchedule(),
+        reminderTime: const LocalTime(21, 0),
+      );
+      expect(await rawReminder(habit.id), '21:00');
+
+      tick();
+      await repository.update(
+        habit.id,
+        name: 'Ler',
+        icon: HabitIcon.reading,
+        schedule: const DailySchedule(),
+        reminderTime: null,
+      );
+      expect(await rawReminder(habit.id), isNull);
+      expect((await rawRow(habit.id)).updatedAt, clock.now().toUtc());
     });
   });
 
@@ -151,6 +214,7 @@ void main() {
         name: 'B',
         icon: HabitIcon.walk,
         schedule: const DailySchedule(),
+        reminderTime: null,
       );
       await pumpEventQueue();
 

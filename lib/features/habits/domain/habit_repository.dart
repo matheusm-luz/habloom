@@ -1,4 +1,5 @@
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
@@ -22,21 +23,24 @@ abstract interface class HabitRepository {
   Future<Habit?> getById(String id);
 
   /// Creates an active habit placed after every existing habit, and returns
-  /// it.
+  /// it. [reminderTime] `null` means no reminder.
   Future<Habit> create({
     required String name,
     required HabitIcon icon,
     required Schedule schedule,
     required LocalDate startDate,
+    LocalTime? reminderTime,
   });
 
-  /// Changes a habit's name, icon and schedule. Its start date, creation
-  /// time, order and archived state stay as they are.
+  /// Changes a habit's name, icon, schedule and reminder (`null` clears it).
+  /// Its start date, creation time, order and archived state stay as they
+  /// are.
   Future<void> update(
     String id, {
     required String name,
     required HabitIcon icon,
     required Schedule schedule,
+    required LocalTime? reminderTime,
   });
 
   /// Sets `archived_at`, keeping the start date and order.

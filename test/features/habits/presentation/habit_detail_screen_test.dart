@@ -9,6 +9,7 @@ import 'package:habloom/app/router.dart';
 import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
@@ -21,6 +22,7 @@ import 'package:habloom/features/habits/presentation/widgets/habit_card.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_icon_tile.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_section.dart';
 import 'package:habloom/features/habits/presentation/widgets/recent_weeks_grid_card.dart';
+import 'package:habloom/features/habits/presentation/widgets/reminder_field.dart';
 import 'package:habloom/features/habits/presentation/widgets/shield_card.dart';
 import 'package:habloom/features/habits/presentation/widgets/stat_tiles.dart';
 import 'package:habloom/features/habits/presentation/widgets/weekly_done_chart_card.dart';
@@ -69,6 +71,7 @@ void main() {
     LocalDate? startDate,
     bool archived = false,
     List<LocalDate> checkIns = const [],
+    LocalTime? reminderTime,
   }) async => (await tester.runAsync(() async {
     final habit = await seedHabit(
       db,
@@ -77,6 +80,7 @@ void main() {
       schedule: schedule,
       startDate: startDate,
       archived: archived,
+      reminderTime: reminderTime,
     );
     await seedCheckIns(db, habit, checkIns);
     return habit;
@@ -485,6 +489,91 @@ void main() {
       }
       expect(await allRows(tester), before);
     });
+  });
+
+  group('spec 006: reminder in the subtitle (AC16)', () {
+    final mwf = Schedule.fromWeekdays(const {1, 3, 5});
+
+    Future<void> open(WidgetTester tester, Habit habit) async {
+      final container = await pumpTall(tester, database: db);
+      unawaited(
+        container.read(routerProvider).push(AppRoutes.habitDetail(habit.id)),
+      );
+      await settle(tester);
+    }
+
+    testWidgets('Mon/Wed/Fri at 07:30', (tester) async {
+      final habit = await seed(
+        tester,
+        'Ler',
+        schedule: mwf,
+        reminderTime: const LocalTime(7, 30),
+      );
+      await open(tester, habit);
+      expect(find.text('Seg, Qua, Sex · lembrete às 07:30'), findsOneWidget);
+    });
+
+    testWidgets('without a reminder: the schedule only', (tester) async {
+      final habit = await seed(tester, 'Ler', schedule: mwf);
+      await open(tester, habit);
+      expect(find.text('Seg, Qua, Sex'), findsOneWidget);
+      expect(find.textContaining('lembrete'), findsNothing);
+    });
+
+    testWidgets('archived: "Arquivado" and no reminder part', (tester) async {
+      final habit = await seed(
+        tester,
+        'Ler',
+        schedule: mwf,
+        archived: true,
+        reminderTime: const LocalTime(7, 30),
+      );
+      await open(tester, habit);
+      expect(find.text('Arquivado'), findsOneWidget);
+      expect(find.text('Seg, Qua, Sex'), findsOneWidget);
+      expect(find.textContaining('lembrete'), findsNothing);
+    });
+
+    testWidgets('a reminder set from Edit shows on return', (tester) async {
+      final habit = await seed(tester, 'Ler', schedule: mwf);
+      await open(tester, habit);
+      await tapEdit(tester);
+
+      final reminderSwitch = find.descendant(
+        of: find.byType(ReminderField),
+        matching: find.byType(Switch),
+      );
+      // The tall view builds the whole form.
+      await tester.tap(reminderSwitch);
+      await settle(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Salvar'));
+      await settle(tester);
+
+      expect(find.text('Seg, Qua, Sex · lembrete às 08:00'), findsOneWidget);
+    });
+  });
+
+  testWidgets('en-US: the subtitle in the 12-hour device format (spec 006)', (
+    tester,
+  ) async {
+    tester.platformDispatcher.alwaysUse24HourFormatTestValue = false;
+    addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
+    final habit = await seed(
+      tester,
+      'Read',
+      schedule: Schedule.fromWeekdays(const {1, 3, 5}),
+      reminderTime: const LocalTime(7, 30),
+    );
+    final container = await pumpTall(
+      tester,
+      database: db,
+      deviceLocale: const Locale('en', 'US'),
+    );
+    unawaited(
+      container.read(routerProvider).push(AppRoutes.habitDetail(habit.id)),
+    );
+    await settle(tester);
+    expect(find.text('Mon, Wed, Fri · reminder at 7:30 AM'), findsOneWidget);
   });
 
   testWidgets('T23: the detail shows en-US copy', (tester) async {

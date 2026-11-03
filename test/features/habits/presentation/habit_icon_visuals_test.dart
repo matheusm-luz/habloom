@@ -1,7 +1,9 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/core/time/year_month.dart';
+import 'package:habloom/features/habits/domain/habit.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/features/habits/presentation/habit_icon_visuals.dart';
@@ -112,6 +114,72 @@ void main() {
           metricsPointLabel(l10n, MetricsPeriod.year, october),
         ], labels);
       }
+    });
+  });
+
+  group('reminder (spec 006)', () {
+    const morning = LocalTime(7, 30);
+    final created = DateTime.utc(2026, 10, 1, 12);
+    Habit mwf({LocalTime? reminder, bool archived = false}) => Habit(
+      id: 'h1',
+      name: 'Ler',
+      icon: HabitIcon.reading,
+      schedule: Schedule.fromWeekdays(const {1, 3, 5}),
+      startDate: LocalDate(2026, 10, 1),
+      sortOrder: 0,
+      createdAt: created,
+      updatedAt: created,
+      archivedAt: archived ? created : null,
+      reminderTime: reminder,
+    );
+
+    /// A context in [locale], with the device clock in 24 h or 12 h.
+    Future<BuildContext> contextIn(
+      WidgetTester tester,
+      Locale locale, {
+      bool use24h = true,
+    }) async {
+      tester.platformDispatcher.alwaysUse24HourFormatTestValue = use24h;
+      addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
+      late BuildContext captured;
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) {
+              captured = context;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      return captured;
+    }
+
+    testWidgets('formatReminderTime follows the device format', (tester) async {
+      var context = await contextIn(tester, const Locale('pt'));
+      expect(formatReminderTime(context, morning), '07:30');
+      context = await contextIn(tester, const Locale('en'), use24h: false);
+      expect(formatReminderTime(context, morning), '7:30 AM');
+    });
+
+    testWidgets('habitSubtitle adds the reminder part', (tester) async {
+      final context = await contextIn(tester, const Locale('pt'));
+      expect(
+        habitSubtitle(context, mwf(reminder: morning)),
+        'Seg, Qua, Sex · lembrete às 07:30',
+      );
+      expect(habitSubtitle(context, mwf()), 'Seg, Qua, Sex');
+    });
+
+    testWidgets('an archived habit has no reminder part', (tester) async {
+      final context = await contextIn(tester, const Locale('pt'));
+      expect(
+        habitSubtitle(context, mwf(reminder: morning, archived: true)),
+        'Seg, Qua, Sex',
+      );
     });
   });
 }

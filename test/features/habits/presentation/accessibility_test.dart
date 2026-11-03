@@ -9,9 +9,12 @@ import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_icon_visuals.dart';
 import 'package:habloom/features/habits/presentation/widgets/check_toggle.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_card.dart';
+import 'package:habloom/features/habits/presentation/widgets/reminder_field.dart';
+import 'package:habloom/features/reminders/domain/notification_access.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 
 import '../../../helpers/check_in_fixtures.dart';
+import '../../../helpers/fake_reminders.dart';
 import '../../../helpers/habit_fixtures.dart';
 import '../../../helpers/pump_app.dart';
 import '../../../helpers/scrolling.dart';
@@ -282,4 +285,60 @@ void main() {
     );
     semantics.dispose();
   });
+
+  for (final width in [412.0, 360.0]) {
+    testWidgets('the reminder row with the permission hint at $width dp '
+        '(spec 006, AC21)', (tester) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final semantics = tester.ensureSemantics();
+      await pumpHabloomApp(
+        tester,
+        database: db,
+        notificationAccess: FakeNotificationAccessGateway(
+          state: NotificationAccess.denied,
+        ),
+      );
+      await openNewHabit(tester);
+      final reminderSwitch = find.descendant(
+        of: find.byType(ReminderField),
+        matching: find.byType(Switch),
+      );
+      await scrollFormTo(tester, reminderSwitch);
+      await tester.tap(reminderSwitch);
+      await tester.pumpAndSettle();
+      await scrollFormTo(tester, find.text('Permitir'));
+
+      expect(
+        tester.getSemantics(reminderSwitch),
+        isSemantics(label: 'Ativar lembrete', isToggled: true),
+      );
+      expect(
+        tester.getSemantics(
+          find.bySemanticsLabel('Horário do lembrete, 08:00'),
+        ),
+        isSemantics(isButton: true, hasTapAction: true),
+      );
+      expect(
+        tester.getSemantics(find.text('Permitir')),
+        isSemantics(label: 'Permitir', isButton: true),
+      );
+      // Scoped to the reminder row: the whole-screen guidelines also flag
+      // older parts of the form (weekday buttons at 360 dp, the shield card
+      // contrast), which spec 006 does not change.
+      for (final target in [
+        reminderSwitch,
+        find.bySemanticsLabel('Horário do lembrete, 08:00'),
+        find.text('Permitir'),
+      ]) {
+        final size = tester.getSemantics(target).rect.size;
+        expect(size.width, greaterThanOrEqualTo(48), reason: '$target');
+        expect(size.height, greaterThanOrEqualTo(48), reason: '$target');
+      }
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      expect(tester.takeException(), isNull);
+      semantics.dispose();
+    });
+  }
 }

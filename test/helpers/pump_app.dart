@@ -9,6 +9,9 @@ import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/clock_provider.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 
+import 'fake_notifications_plugin.dart';
+import 'fake_reminders.dart';
+import 'provider_helpers.dart';
 import 'test_database.dart';
 
 /// The "now" every widget test sees unless it passes its own.
@@ -20,6 +23,9 @@ final defaultTestNow = DateTime(2026, 10, 15, 9);
 /// The clock is [clock] if given (a `FakeClock` for tests that move time),
 /// otherwise a [FixedClock] at [now] (or [defaultTestNow]).
 ///
+/// Notifications go to [reminderScheduler], [notificationAccess] and
+/// [notificationsPlugin] (fresh fakes, access granted, unless given).
+///
 /// Returns the [ProviderContainer] so tests can inspect providers.
 Future<ProviderContainer> pumpHabloomApp(
   WidgetTester tester, {
@@ -27,6 +33,9 @@ Future<ProviderContainer> pumpHabloomApp(
   DateTime? now,
   Clock? clock,
   AppDatabase? database,
+  FakeReminderScheduler? reminderScheduler,
+  FakeNotificationAccessGateway? notificationAccess,
+  FakeNotificationsPlugin? notificationsPlugin,
 }) async {
   final db = database ?? createTestDatabase();
   addTearDown(() => tester.runAsync(db.close));
@@ -41,6 +50,11 @@ Future<ProviderContainer> pumpHabloomApp(
         clockProvider.overrideWithValue(
           clock ?? FixedClock(now ?? defaultTestNow),
         ),
+        ...fakeReminderOverrides(
+          scheduler: reminderScheduler,
+          gateway: notificationAccess,
+          plugin: notificationsPlugin,
+        ),
       ],
       child: const HabloomApp(),
     ),
@@ -52,7 +66,8 @@ Future<ProviderContainer> pumpHabloomApp(
 
 /// Pumps [child] alone inside the app theme and localizations, in a
 /// [Scaffold], with a [ProviderScope] holding an in-memory database and a
-/// clock. For widget tests that do not need the router.
+/// clock, and fake notifications as [pumpHabloomApp] has. For widget tests
+/// that do not need the router.
 Future<ProviderContainer> pumpInApp(
   WidgetTester tester,
   Widget child, {
@@ -60,6 +75,8 @@ Future<ProviderContainer> pumpInApp(
   DateTime? now,
   Clock? clock,
   AppDatabase? database,
+  FakeReminderScheduler? reminderScheduler,
+  FakeNotificationAccessGateway? notificationAccess,
 }) async {
   final db = database ?? createTestDatabase();
   addTearDown(() => tester.runAsync(db.close));
@@ -70,6 +87,10 @@ Future<ProviderContainer> pumpInApp(
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(
           clock ?? FixedClock(now ?? defaultTestNow),
+        ),
+        ...fakeReminderOverrides(
+          scheduler: reminderScheduler,
+          gateway: notificationAccess,
         ),
       ],
       child: MaterialApp(

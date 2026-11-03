@@ -25,6 +25,10 @@ class Habits extends Table {
   IntColumn get archivedAt =>
       integer().nullable().map(const UtcMillisConverter())();
 
+  /// Local wall-clock reminder time `HH:mm`; `NULL` means no reminder.
+  TextColumn get reminderTime =>
+      text().nullable().map(const LocalTimeConverter())();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

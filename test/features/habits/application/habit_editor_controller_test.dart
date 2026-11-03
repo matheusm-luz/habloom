@@ -5,6 +5,7 @@ import 'package:habloom/core/db/app_database_provider.dart';
 import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/clock_provider.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/application/habit_editor_controller.dart';
 import 'package:habloom/features/habits/application/habit_repository_provider.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
@@ -200,6 +201,55 @@ void main() {
       final provider = habitEditorControllerProvider('missing');
       container.listen(provider, (_, _) {});
       await expectLater(container.read(provider.future), throwsStateError);
+    });
+  });
+
+  group('reminder', () {
+    const morning = LocalTime(7, 30);
+
+    test('a new habit starts with the reminder off', () async {
+      await open();
+      expect(stateOf().draft.reminderOn, isFalse);
+      expect(stateOf().draft.toReminder(), isNull);
+    });
+
+    test('turning it on gives 08:00', () async {
+      (await open()).setReminderOn(true);
+      expect(stateOf().draft.toReminder(), LocalTime.defaultReminder);
+    });
+
+    test('07:30 is saved and the edit form reopens on with it', () async {
+      (await open())
+        ..setName('Ler')
+        ..setReminderOn(true)
+        ..setReminderTime(morning);
+      await container.read(habitEditorControllerProvider(null).notifier).save();
+      final habit = (await allHabits()).single;
+      expect(habit.reminderTime, morning);
+
+      await open(habit.id);
+      expect(stateOf(habit.id).draft.reminderOn, isTrue);
+      expect(stateOf(habit.id).draft.reminderTime, morning);
+    });
+
+    test('turning it off and saving clears the reminder', () async {
+      final habit = await seedHabit(db, name: 'Ler', reminderTime: morning);
+      final controller = await open(habit.id);
+      controller.setReminderOn(false);
+      await controller.save();
+      expect((await allHabits()).single.reminderTime, isNull);
+    });
+
+    test('changing only the reminder makes the form dirty', () async {
+      final habit = await seedHabit(db, name: 'Ler', reminderTime: morning);
+      final controller = await open(habit.id);
+      expect(stateOf(habit.id).isDirty, isFalse);
+      controller.setReminderTime(const LocalTime(7, 45));
+      expect(stateOf(habit.id).isDirty, isTrue);
+      controller.setReminderTime(morning);
+      expect(stateOf(habit.id).isDirty, isFalse);
+      controller.setReminderOn(false);
+      expect(stateOf(habit.id).isDirty, isTrue);
     });
   });
 }
