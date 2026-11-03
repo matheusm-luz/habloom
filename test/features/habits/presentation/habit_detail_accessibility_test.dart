@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/core/widgets/flame_icon.dart';
 import 'package:habloom/features/habits/presentation/widgets/detail_streak_card.dart';
 import 'package:habloom/features/habits/presentation/widgets/recent_weeks_grid_card.dart';
@@ -24,12 +25,21 @@ void main() {
 
   /// A daily habit since 2026-10-07 (so the first weeks of the chart are
   /// before the start), done on the 13th and 14th.
-  Future<void> seedAndOpen(WidgetTester tester, {double width = 412}) async {
+  Future<void> seedAndOpen(
+    WidgetTester tester, {
+    double width = 412,
+    LocalTime? reminderTime,
+  }) async {
     tester.view.physicalSize = Size(width, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.runAsync(() async {
-      final habit = await seedHabit(db, name: 'Ler', startDate: oct(7));
+      final habit = await seedHabit(
+        db,
+        name: 'Ler',
+        startDate: oct(7),
+        reminderTime: reminderTime,
+      );
       await seedCheckIns(db, habit, [oct(13), oct(14)]);
     });
     await pumpHabloomApp(tester, database: db);
@@ -158,6 +168,19 @@ void main() {
     expect(flames, findsOneWidget);
     expect(
       find.descendant(of: flames, matching: find.byType(ExcludeSemantics)),
+      findsOneWidget,
+    );
+    handle.dispose();
+  });
+
+  testWidgets('the subtitle with the reminder reads as one text', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await seedAndOpen(tester, reminderTime: const LocalTime(7, 30));
+    // Read with the name in the header node, the subtitle unbroken.
+    expect(
+      find.bySemanticsLabel(RegExp(r'\nTodos os dias · lembrete às 07:30$')),
       findsOneWidget,
     );
     handle.dispose();

@@ -9,6 +9,9 @@ import 'package:habloom/features/habits/application/habit_editor_controller.dart
 import 'package:habloom/features/habits/domain/habit_name.dart';
 import 'package:habloom/features/habits/presentation/widgets/frequency_picker.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_icon_picker.dart';
+import 'package:habloom/features/habits/presentation/widgets/reminder_field.dart';
+import 'package:habloom/features/reminders/application/notification_access_controller.dart';
+import 'package:habloom/features/reminders/domain/notification_access.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -96,6 +99,20 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
 
   Future<void> _save() => _runAndClose(_controller.save);
 
+  NotificationAccessController get _access =>
+      ref.read(notificationAccessControllerProvider.notifier);
+
+  /// Turning the reminder on asks for the notification permission when it is
+  /// not granted (AC14). The reminder is kept whatever the answer.
+  Future<void> _setReminderOn(bool on) async {
+    _controller.setReminderOn(on);
+    if (!on) return;
+    final access = await ref.read(notificationAccessControllerProvider.future);
+    if (access != NotificationAccess.granted && mounted) {
+      await _access.request();
+    }
+  }
+
   /// Archives and closes; Today shows the notice with "Desfazer".
   Future<void> _archive() => _runAndClose(
     () => _actions.archive(widget.habitId!),
@@ -162,6 +179,7 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
     final colors = context.habloomColors;
     final textTheme = Theme.of(context).textTheme;
     final state = ref.watch(_provider).requireValue;
+    final access = ref.watch(notificationAccessControllerProvider).value;
     final controller = _controller;
     final labelStyle = textTheme.labelLarge?.copyWith(
       fontWeight: FontWeight.w700,
@@ -264,6 +282,16 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
                 onDaily: controller.setDaily,
                 onSpecific: controller.setSpecific,
                 onToggleWeekday: controller.toggleWeekday,
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              ReminderField(
+                on: state.draft.reminderOn,
+                time: state.draft.reminderTime,
+                access: access,
+                onChanged: (on) => unawaited(_setReminderOn(on)),
+                onTimeChanged: controller.setReminderTime,
+                onRequest: () => unawaited(_access.request()),
+                onOpenSettings: () => unawaited(_access.openSettings()),
               ),
               const SizedBox(height: AppSpacing.xl),
               _StreakInfoCard(text: l10n.habitFormStreakInfo),

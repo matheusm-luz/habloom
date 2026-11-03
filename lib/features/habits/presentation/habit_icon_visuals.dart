@@ -1,6 +1,8 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/core/time/year_month.dart';
+import 'package:habloom/features/habits/domain/habit.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/features/metrics/domain/date_range.dart';
@@ -74,6 +76,27 @@ String scheduleSummary(Schedule schedule, AppLocalizations l10n) =>
         for (final day in schedule.weekdays) weekdayShortName(l10n, day),
       ].join(', '),
     };
+
+/// [time] in the device's time format: "07:30", or "7:30 AM" on a 12-hour
+/// English device.
+String formatReminderTime(BuildContext context, LocalTime time) =>
+    MaterialLocalizations.of(context).formatTimeOfDay(
+      TimeOfDay(hour: time.hour, minute: time.minute),
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+
+/// The schedule summary, with " · lembrete às 07:30" when the habit has a
+/// reminder and is not archived (an archived habit gets no reminders).
+String habitSubtitle(BuildContext context, Habit habit) {
+  final l10n = AppLocalizations.of(context);
+  final schedule = scheduleSummary(habit.schedule, l10n);
+  final time = habit.reminderTime;
+  if (time == null || habit.isArchived) return schedule;
+  return l10n.habitDetailSubtitleReminder(
+    schedule,
+    formatReminderTime(context, time),
+  );
+}
 
 /// "Quarta, 15 de outubro" / "Wednesday, October 15".
 String longDate(AppLocalizations l10n, LocalDate date) => l10n.dateLong(

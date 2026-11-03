@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 
 /// Stores a [DateTime] as UTC epoch milliseconds (INTEGER), as the data
 /// model requires. Drift's own `DateTimeColumn` stores seconds.
@@ -25,4 +26,15 @@ final class LocalDateConverter extends TypeConverter<LocalDate, String> {
 
   @override
   String toSql(LocalDate value) => value.toIsoString();
+}
+
+/// Stores a [LocalTime] as 24 h `HH:mm` text.
+final class LocalTimeConverter extends TypeConverter<LocalTime, String> {
+  const new();
+
+  @override
+  LocalTime fromSql(String fromDb) => LocalTime.parse(fromDb);
+
+  @override
+  String toSql(LocalTime value) => value.toIsoString();
 }

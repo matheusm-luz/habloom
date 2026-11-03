@@ -3,6 +3,7 @@ import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/ids/id_generator.dart';
 import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/data/habit_mapper.dart';
 import 'package:habloom/features/habits/data/habits_dao.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
@@ -49,6 +50,7 @@ final class DriftHabitRepository implements HabitRepository {
     required HabitIcon icon,
     required Schedule schedule,
     required LocalDate startDate,
+    LocalTime? reminderTime,
   }) async {
     _checkName(name);
     return await _dao.transaction(() async {
@@ -62,6 +64,7 @@ final class DriftHabitRepository implements HabitRepository {
         sortOrder: (await _dao.maxSortOrder() ?? -1) + 1,
         createdAt: now,
         updatedAt: now,
+        reminderTime: reminderTime,
       );
       await _dao.insertHabit(HabitMapper.toRow(habit));
       return habit;
@@ -74,6 +77,7 @@ final class DriftHabitRepository implements HabitRepository {
     required String name,
     required HabitIcon icon,
     required Schedule schedule,
+    required LocalTime? reminderTime,
   }) async {
     _checkName(name);
     await _update(
@@ -83,6 +87,7 @@ final class DriftHabitRepository implements HabitRepository {
         iconKey: Value(icon.key),
         scheduleType: Value(HabitMapper.scheduleTypeOf(schedule)),
         weekdaysMask: Value(schedule.toMask()),
+        reminderTime: Value(reminderTime),
       ),
     );
   }

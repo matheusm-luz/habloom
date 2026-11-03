@@ -164,6 +164,33 @@ class AppLocalizationsPt extends AppLocalizations {
   String get habitFormWeekdaysError => 'Escolha pelo menos um dia.';
 
   @override
+  String get habitFormReminderLabel => 'Lembrete';
+
+  @override
+  String get habitFormReminderSwitch => 'Ativar lembrete';
+
+  @override
+  String get habitFormReminderOff => 'Sem lembrete';
+
+  @override
+  String get habitFormReminderHelper => 'Nos dias programados do hábito.';
+
+  @override
+  String habitFormReminderTime(String time) {
+    return 'Horário do lembrete, $time';
+  }
+
+  @override
+  String get habitFormReminderPermissionHint =>
+      'As notificações estão desativadas. Sem elas, o lembrete não aparece.';
+
+  @override
+  String get habitFormReminderPermissionAllow => 'Permitir';
+
+  @override
+  String get habitFormReminderPermissionSettings => 'Abrir configurações';
+
+  @override
   String get habitFormStreakInfo =>
       'Sua sequência começa no primeiro check-in. Com 21 dias seguidos você ganha um escudo extra contra dias ruins.';
 
@@ -338,6 +365,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get habitDetailArchived => 'Arquivado';
+
+  @override
+  String habitDetailSubtitleReminder(String schedule, String time) {
+    return '$schedule · lembrete às $time';
+  }
 
   @override
   String habitDetailStreakCount(int count) {
@@ -878,4 +910,25 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get metricsInsightSuggestion =>
       'Que tal planejar esse dia com mais carinho?';
+
+  @override
+  String get metricsInsightSuggestionReminder =>
+      'Que tal um lembrete nesse dia?';
+
+  @override
+  String get reminderNotificationBody => 'Hora de cuidar do seu hábito.';
+
+  @override
+  String get reminderNotificationBodyAtRisk =>
+      'Sua sequência está em risco. Um check-in hoje salva ela.';
+
+  @override
+  String get reminderNotificationMarkDone => 'Marcar como feito';
+
+  @override
+  String get reminderChannelName => 'Lembretes de hábitos';
+
+  @override
+  String get reminderChannelDescription =>
+      'Avisos no horário que você escolheu para cada hábito.';
 }

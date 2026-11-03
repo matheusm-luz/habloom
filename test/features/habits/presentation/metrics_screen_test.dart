@@ -21,6 +21,7 @@ import 'package:habloom/features/habits/presentation/widgets/metrics_insight_car
 import 'package:habloom/features/habits/presentation/widgets/metrics_period_selector.dart';
 import 'package:habloom/features/habits/presentation/widgets/metrics_summary_tiles.dart';
 import 'package:habloom/features/habits/presentation/widgets/recent_weeks_grid_card.dart';
+import 'package:habloom/features/habits/presentation/widgets/reminder_field.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../helpers/agenda.dart';
@@ -418,10 +419,39 @@ void main() {
         find.text('“Treinar 30 minutos” é o hábito que mais escapa às sextas.'),
         findsOneWidget,
       );
+      // No reminder yet: the insight suggests one (spec 006, AC17).
+      expect(find.text('Que tal um lembrete nesse dia?'), findsOneWidget);
+
+      // Give the habit a reminder through Edit.
+      await tester.tap(findHabitRow('Treinar 30 minutos'));
+      await settle(tester);
+      await tapEdit(tester);
+      final reminderSwitch = find.descendant(
+        of: find.byType(ReminderField),
+        matching: find.byType(Switch),
+      );
+      await tester.scrollUntilVisible(
+        reminderSwitch,
+        100,
+        scrollable: find
+            .descendant(
+              of: find.byType(HabitFormScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(reminderSwitch);
+      await settle(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Salvar'));
+      await settle(tester);
+      await tapBack(tester);
+
       expect(
         find.text('Que tal planejar esse dia com mais carinho?'),
         findsOneWidget,
       );
+      expect(find.text('Que tal um lembrete nesse dia?'), findsNothing);
     });
   });
 
@@ -559,7 +589,7 @@ void main() {
         'By habit',
         'Needs attention',
         '“Treinar 30 minutos” is the habit you miss most on Fridays.',
-        'How about planning that day with extra care?',
+        'How about a reminder on that day?',
       ]) {
         expect(find.text(text), findsOneWidget, reason: text);
       }

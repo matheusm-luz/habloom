@@ -19,7 +19,7 @@
 | `meta` | `@immutable` on pure-Dart value objects | |
 | `flutter_localizations`, `intl` | i18n, date/number formatting | [0007](../adr/0007-i18n-ptbr-primary-enus-secondary.md) |
 | `fl_chart` | Line/bar charts | |
-| `flutter_local_notifications`, `timezone`, `flutter_timezone` | Local reminders | |
+| `flutter_local_notifications` (22.3), `timezone` (0.11), `flutter_timezone` (5.1) | Local reminders (spec 006): one-shot inexact notifications in local wall-clock time, the "Marcar como feito" action in a background isolate, boot rescheduling. The plugin needs Android core library desugaring (`desugar_jdk_libs` 2.1.5 in `android/app/build.gradle.kts`) | |
 | `lucide_icons_flutter` | Stroke icon set | |
 | `path_provider`, `share_plus`, `file_picker` | Backup export/import | |
 

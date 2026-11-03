@@ -6,11 +6,20 @@ import 'package:habloom/l10n/gen/app_localizations.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 /// "Ponto de atenção": the habit missed most on a weekday, with a gentle
-/// suggestion. Warm attention style; read as one node.
+/// suggestion: a reminder when the habit has none (spec 006). Warm attention
+/// style; read as one node.
 class MetricsInsightCard extends StatelessWidget {
-  const new({required this.habitName, required this.weekday, super.key});
+  const new({
+    required this.habitName,
+    required this.weekday,
+    required this.hasReminder,
+    super.key,
+  });
 
   final String habitName;
+
+  /// Whether the habit has a reminder; picks the closing line.
+  final bool hasReminder;
 
   /// ISO weekday, Monday = 1.
   final int weekday;
@@ -61,7 +70,12 @@ class MetricsInsightCard extends StatelessWidget {
               ),
               style: bodyStyle,
             ),
-            Text(l10n.metricsInsightSuggestion, style: bodyStyle),
+            Text(
+              hasReminder
+                  ? l10n.metricsInsightSuggestion
+                  : l10n.metricsInsightSuggestionReminder,
+              style: bodyStyle,
+            ),
           ],
         ),
       ),

@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/core/db/app_database.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_card.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_section.dart';
+import 'package:habloom/features/habits/presentation/widgets/reminder_field.dart';
+import 'package:habloom/features/reminders/domain/notification_access.dart';
 
+import '../../../helpers/fake_reminders.dart';
 import '../../../helpers/habit_detail.dart';
 import '../../../helpers/habit_fixtures.dart';
 import '../../../helpers/pump_app.dart';
@@ -607,6 +611,244 @@ void main() {
     });
   });
 
+  group('Reminder (spec 006)', () {
+    const hint =
+        'As notificações estão desativadas. Sem elas, o lembrete não aparece.';
+    const morning = LocalTime(7, 30);
+
+    Finder reminderSwitch() => find.descendant(
+      of: find.byType(ReminderField),
+      matching: find.byType(Switch),
+    );
+
+    bool switchOn(WidgetTester tester) =>
+        tester.widget<Switch>(reminderSwitch()).value;
+
+    Future<void> openNew(
+      WidgetTester tester, {
+      FakeReminderScheduler? scheduler,
+      FakeNotificationAccessGateway? gateway,
+    }) async {
+      await pumpHabloomApp(
+        tester,
+        database: db,
+        reminderScheduler: scheduler,
+        notificationAccess: gateway,
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Criar hábito'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<String> seedWithReminder(WidgetTester tester) async =>
+        (await tester.runAsync(
+          () => seedHabit(db, name: 'Ler', reminderTime: morning),
+        ))!.id;
+
+    Future<void> openEdit(
+      WidgetTester tester, {
+      FakeReminderScheduler? scheduler,
+      FakeNotificationAccessGateway? gateway,
+    }) async {
+      await pumpHabloomApp(
+        tester,
+        database: db,
+        reminderScheduler: scheduler,
+        notificationAccess: gateway,
+      );
+      await openDetail(tester, 'Ler');
+      await tapEdit(tester);
+    }
+
+    Future<void> toggleReminder(WidgetTester tester) async {
+      await tapInForm(tester, reminderSwitch());
+      await settle(tester);
+    }
+
+    /// Picks [time] in the time picker, through its text input.
+    Future<void> pickTime(
+      WidgetTester tester,
+      String current,
+      LocalTime time,
+    ) async {
+      await tapInForm(tester, find.text(current));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.keyboard_outlined));
+      await tester.pumpAndSettle();
+      final fields = find.descendant(
+        of: find.byType(TimePickerDialog),
+        matching: find.byType(TextField),
+      );
+      final iso = time.toIsoString();
+      await tester.enterText(fields.at(0), iso.substring(0, 2));
+      await tester.enterText(fields.at(1), iso.substring(3));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+    }
+
+    void resume(WidgetTester tester) => const [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ].forEach(tester.binding.handleAppLifecycleStateChanged);
+
+    testWidgets('New habit: between frequency and the shield card, off with '
+        'no time; on shows 08:00 (AC1)', (tester) async {
+      await openNew(tester);
+      await scrollTo(tester, find.text('Lembrete'));
+
+      double top(Finder finder) => tester.getTopLeft(finder).dy;
+      expect(
+        top(find.text('Lembrete')),
+        greaterThan(top(find.text('Frequência'))),
+      );
+      expect(
+        top(find.text('Lembrete')),
+        lessThan(top(find.textContaining('Sua sequência começa'))),
+      );
+      expect(switchOn(tester), isFalse);
+      expect(find.text('Sem lembrete'), findsOneWidget);
+      expect(find.text('08:00'), findsNothing);
+
+      await toggleReminder(tester);
+      expect(switchOn(tester), isTrue);
+      expect(find.text('08:00'), findsOneWidget);
+    });
+
+    testWidgets('07:30 is saved and Edit reopens with it (AC2)', (
+      tester,
+    ) async {
+      await openNew(tester);
+      await tester.enterText(nameField(), 'Ler');
+      await toggleReminder(tester);
+      await pickTime(tester, '08:00', morning);
+      await scrollTo(tester, find.text('07:30'));
+      expect(find.text('07:30'), findsOneWidget);
+      await submit(tester, 'Criar hábito');
+
+      expect((await rows(tester)).single.reminderTime, morning);
+      await openDetail(tester, 'Ler');
+      await tapEdit(tester);
+      await scrollTo(tester, find.text('Lembrete'));
+      expect(switchOn(tester), isTrue);
+      expect(find.text('07:30'), findsOneWidget);
+    });
+
+    testWidgets('turned off and saved: no reminder, nothing pending (AC2)', (
+      tester,
+    ) async {
+      final id = await seedWithReminder(tester);
+      final scheduler = FakeReminderScheduler();
+      await openEdit(tester, scheduler: scheduler);
+      for (var i = 0; i < 50 && scheduler.pendingById.isEmpty; i++) {
+        await settle(tester);
+      }
+      expect(scheduler.pendingReminders.map((r) => r.habitId), contains(id));
+
+      await toggleReminder(tester);
+      await submit(tester, 'Salvar');
+      for (var i = 0; i < 50 && scheduler.pendingById.isNotEmpty; i++) {
+        await settle(tester);
+      }
+
+      expect((await rows(tester)).single.reminderTime, isNull);
+      expect(scheduler.pendingById, isEmpty);
+    });
+
+    testWidgets('changing only the reminder asks before discarding (AC18)', (
+      tester,
+    ) async {
+      await seedWithReminder(tester);
+      await openEdit(tester);
+      await pickTime(tester, '07:30', const LocalTime(7, 45));
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Descartar alterações?'), findsOneWidget);
+    });
+
+    group('permission (AC14, AC15)', () {
+      testWidgets('granted: no request and no hint', (tester) async {
+        final gateway = FakeNotificationAccessGateway();
+        await openNew(tester, gateway: gateway);
+        await toggleReminder(tester);
+        expect(gateway.requestCount, 0);
+        expect(find.text(hint), findsNothing);
+      });
+
+      testWidgets('denied: asks once; still denied shows "Permitir" and the '
+          'reminder saves', (tester) async {
+        final gateway = FakeNotificationAccessGateway(
+          state: NotificationAccess.denied,
+        );
+        await openNew(tester, gateway: gateway);
+        await tester.enterText(nameField(), 'Ler');
+        await toggleReminder(tester);
+
+        expect(gateway.requestCount, 1);
+        await scrollTo(tester, find.text(hint));
+        expect(find.text('Permitir'), findsOneWidget);
+        expect(switchOn(tester), isTrue);
+        expect(isEnabled(tester, primaryButton('Criar hábito')), isTrue);
+
+        await submit(tester, 'Criar hábito');
+        expect(
+          (await rows(tester)).single.reminderTime,
+          LocalTime.defaultReminder,
+        );
+      });
+
+      testWidgets('"Permitir" asks again; blocked offers the settings', (
+        tester,
+      ) async {
+        final gateway = FakeNotificationAccessGateway(
+          state: NotificationAccess.denied,
+        );
+        await openNew(tester, gateway: gateway);
+        await toggleReminder(tester);
+
+        gateway.requestResult = NotificationAccess.blocked;
+        await tapInForm(tester, find.text('Permitir'));
+        await settle(tester);
+        expect(gateway.requestCount, 2);
+
+        await tapInForm(tester, find.text('Abrir configurações'));
+        await settle(tester);
+        expect(gateway.openSettingsCount, 1);
+      });
+
+      testWidgets('allowed in the settings: the hint goes on resume', (
+        tester,
+      ) async {
+        final gateway = FakeNotificationAccessGateway(
+          state: NotificationAccess.blocked,
+        );
+        await openNew(tester, gateway: gateway);
+        await toggleReminder(tester);
+        await scrollTo(tester, find.text(hint));
+
+        gateway.state = NotificationAccess.granted;
+        resume(tester);
+        await settle(tester);
+        expect(find.text(hint), findsNothing);
+      });
+
+      testWidgets('Edit with the reminder on and blocked shows the hint '
+          'without asking', (tester) async {
+        await seedWithReminder(tester);
+        final gateway = FakeNotificationAccessGateway(
+          state: NotificationAccess.blocked,
+        );
+        await openEdit(tester, gateway: gateway);
+        await scrollTo(tester, find.text(hint));
+        expect(find.text('Abrir configurações'), findsOneWidget);
+        expect(gateway.requestCount, 0);
+      });
+    });
+  });
+
   testWidgets('en-US: the form shows en-US copy and labels', (tester) async {
     await pumpHabloomApp(
       tester,
@@ -625,5 +867,46 @@ void main() {
     expect(find.bySemanticsLabel('Monday'), findsOneWidget);
     expect(find.text('Every day'), findsOneWidget);
     expect(find.text('Specific days'), findsOneWidget);
+  });
+
+  testWidgets('en-US: the reminder row and its hint (spec 006)', (
+    tester,
+  ) async {
+    final gateway = FakeNotificationAccessGateway(
+      state: NotificationAccess.denied,
+    );
+    await pumpHabloomApp(
+      tester,
+      database: db,
+      deviceLocale: const Locale('en', 'US'),
+      notificationAccess: gateway,
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Create habit'));
+    await tester.pumpAndSettle();
+
+    await scrollTo(tester, find.text('Reminder'));
+    expect(find.text('No reminder'), findsOneWidget);
+    await tapInForm(
+      tester,
+      find.descendant(
+        of: find.byType(ReminderField),
+        matching: find.byType(Switch),
+      ),
+    );
+    await settle(tester);
+    expect(find.text("On the habit's scheduled days."), findsOneWidget);
+    await scrollTo(tester, find.text('Allow'));
+    expect(
+      find.text(
+        "Notifications are off. Without them, the reminder won't show.",
+      ),
+      findsOneWidget,
+    );
+
+    gateway.requestResult = NotificationAccess.blocked;
+    await tapInForm(tester, find.text('Allow'));
+    await settle(tester);
+    await scrollTo(tester, find.text('Open settings'));
+    expect(find.text('Open settings'), findsOneWidget);
   });
 }

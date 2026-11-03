@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/domain/habit.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
@@ -91,5 +92,24 @@ void main() {
   test('equality is by value', () {
     expect(habit(), habit());
     expect(habit().copyWith(name: 'Correr'), isNot(habit()));
+  });
+
+  group('reminderTime', () {
+    test('defaults to null', () {
+      expect(habit().reminderTime, isNull);
+    });
+
+    test('takes part in equality and copyWith', () {
+      final withReminder = habit().copyWith(
+        reminderTime: const LocalTime(7, 30),
+      );
+      expect(withReminder.reminderTime, const LocalTime(7, 30));
+      expect(withReminder, isNot(habit()));
+      expect(
+        withReminder,
+        habit().copyWith(reminderTime: const LocalTime(7, 30)),
+      );
+      expect(withReminder.copyWith(reminderTime: null), habit());
+    });
   });
 }

@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
 
@@ -10,6 +11,8 @@ part 'habit.freezed.dart';
 /// Timestamps are UTC instants. [startDate] is the local date the habit was
 /// created; days before it are never scheduled. [sortOrder] is the habit's
 /// place in the single order shared by every non-deleted habit.
+/// [reminderTime] is the local wall-clock time of the habit's reminder, or
+/// `null` when it has none.
 @freezed
 abstract class Habit with _$Habit {
   const factory({
@@ -22,6 +25,7 @@ abstract class Habit with _$Habit {
     required DateTime createdAt,
     required DateTime updatedAt,
     DateTime? archivedAt,
+    LocalTime? reminderTime,
   }) = _Habit;
 
   const new _();

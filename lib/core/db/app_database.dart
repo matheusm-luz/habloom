@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:habloom/core/db/app_database.steps.dart';
 import 'package:habloom/core/db/converters.dart';
 import 'package:habloom/core/time/local_date.dart';
+import 'package:habloom/core/time/local_time.dart';
 // `core/db` is the one place allowed to import every feature's `data/`
 // tables, because Drift needs a single database class.
 import 'package:habloom/features/checkins/data/check_ins_dao.dart';
@@ -22,7 +23,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -33,6 +34,8 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.checkIns);
         await m.createIndex(schema.checkInsLiveHabitDate);
       },
+      from3To4: (m, schema) =>
+          m.addColumn(schema.habits, schema.habits.reminderTime),
     ),
     // SQLite leaves foreign keys off by default; check_ins.habit_id needs it.
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),

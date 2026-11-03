@@ -198,6 +198,44 @@
   "@habitFormWeekdaysError": {
     "description": "Error when 'Dias específicos' has no weekday selected."
   },
+  "habitFormReminderLabel": "Lembrete",
+  "@habitFormReminderLabel": {
+    "description": "Label of the reminder row in the habit form."
+  },
+  "habitFormReminderSwitch": "Ativar lembrete",
+  "@habitFormReminderSwitch": {
+    "description": "Accessible name of the reminder switch."
+  },
+  "habitFormReminderOff": "Sem lembrete",
+  "@habitFormReminderOff": {
+    "description": "Reminder row helper while the switch is off."
+  },
+  "habitFormReminderHelper": "Nos dias programados do hábito.",
+  "@habitFormReminderHelper": {
+    "description": "Reminder row helper while the switch is on."
+  },
+  "habitFormReminderTime": "Horário do lembrete, {time}",
+  "@habitFormReminderTime": {
+    "description": "Accessible name of the reminder time field.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "description": "Reminder time in the device time format, e.g. 08:00."
+      }
+    }
+  },
+  "habitFormReminderPermissionHint": "As notificações estão desativadas. Sem elas, o lembrete não aparece.",
+  "@habitFormReminderPermissionHint": {
+    "description": "Hint under the reminder row when notifications are not allowed."
+  },
+  "habitFormReminderPermissionAllow": "Permitir",
+  "@habitFormReminderPermissionAllow": {
+    "description": "Hint action that asks for the notification permission again."
+  },
+  "habitFormReminderPermissionSettings": "Abrir configurações",
+  "@habitFormReminderPermissionSettings": {
+    "description": "Hint action that opens the app's notification settings."
+  },
   "habitFormStreakInfo": "Sua sequência começa no primeiro check-in. Com 21 dias seguidos você ganha um escudo extra contra dias ruins.",
   "@habitFormStreakInfo": {
     "description": "Info card at the end of the habit form."
@@ -387,6 +425,20 @@
   "habitDetailArchived": "Arquivado",
   "@habitDetailArchived": {
     "description": "Shown under the habit name on Habit detail when the habit is archived."
+  },
+  "habitDetailSubtitleReminder": "{schedule} · lembrete às {time}",
+  "@habitDetailSubtitleReminder": {
+    "description": "Habit detail subtitle when the habit has a reminder.",
+    "placeholders": {
+      "schedule": {
+        "type": "String",
+        "description": "Schedule summary, e.g. Seg, Qua, Sex."
+      },
+      "time": {
+        "type": "String",
+        "description": "Reminder time in the device time format."
+      }
+    }
   },
   "habitDetailStreakCount": "{count, plural, =1{1 dia} other{{count} dias}}",
   "@habitDetailStreakCount": {
@@ -1095,5 +1147,29 @@
   "metricsInsightSuggestion": "Que tal planejar esse dia com mais carinho?",
   "@metricsInsightSuggestion": {
     "description": "Insight card closing line."
+  },
+  "metricsInsightSuggestionReminder": "Que tal um lembrete nesse dia?",
+  "@metricsInsightSuggestionReminder": {
+    "description": "Insight card closing line when the named habit has no reminder."
+  },
+  "reminderNotificationBody": "Hora de cuidar do seu hábito.",
+  "@reminderNotificationBody": {
+    "description": "Reminder notification body."
+  },
+  "reminderNotificationBodyAtRisk": "Sua sequência está em risco. Um check-in hoje salva ela.",
+  "@reminderNotificationBodyAtRisk": {
+    "description": "Reminder notification body when the habit's streak is at risk on that day."
+  },
+  "reminderNotificationMarkDone": "Marcar como feito",
+  "@reminderNotificationMarkDone": {
+    "description": "Reminder notification action that records the check-in."
+  },
+  "reminderChannelName": "Lembretes de hábitos",
+  "@reminderChannelName": {
+    "description": "Notification channel name in the system settings."
+  },
+  "reminderChannelDescription": "Avisos no horário que você escolheu para cada hábito.",
+  "@reminderChannelDescription": {
+    "description": "Notification channel description in the system settings."
   }
 }

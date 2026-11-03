@@ -20,6 +20,7 @@ abstract final class HabitMapper {
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     archivedAt: row.archivedAt,
+    reminderTime: row.reminderTime,
   );
 
   /// The row of [habit], not deleted.
@@ -34,6 +35,7 @@ abstract final class HabitMapper {
     startDate: habit.startDate,
     sortOrder: habit.sortOrder,
     archivedAt: habit.archivedAt,
+    reminderTime: habit.reminderTime,
   );
 
   /// The `schedule_type` value of [schedule].

@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/clock_provider.dart';
+import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/application/habit_repository_provider.dart';
 import 'package:habloom/features/habits/domain/habit_draft.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
@@ -101,6 +102,16 @@ class HabitEditorController extends _$HabitEditorController {
     );
   });
 
+  /// Turns the reminder on or off. The time is kept, so turning it on again
+  /// restores it (08:00 the first time).
+  // Matches `Switch.onChanged`, so the form can pass it as a tear-off.
+  // ignore: avoid_positional_boolean_parameters
+  void setReminderOn(bool on) =>
+      _update((s) => s.copyWith(draft: s.draft.copyWith(reminderOn: on)));
+
+  void setReminderTime(LocalTime time) =>
+      _update((s) => s.copyWith(draft: s.draft.copyWith(reminderTime: time)));
+
   /// Creates the habit (starting today) or updates it. Throws a
   /// [StateError] if the form cannot be saved.
   Future<void> save() async {
@@ -118,6 +129,7 @@ class HabitEditorController extends _$HabitEditorController {
         icon: draft.icon,
         schedule: draft.toSchedule(),
         startDate: ref.read(clockProvider).today(),
+        reminderTime: draft.toReminder(),
       );
     } else {
       await repository.update(
@@ -125,6 +137,7 @@ class HabitEditorController extends _$HabitEditorController {
         name: name,
         icon: draft.icon,
         schedule: draft.toSchedule(),
+        reminderTime: draft.toReminder(),
       );
     }
     if (ref.mounted) _update((s) => s.copyWith(initial: s.draft));

@@ -57,7 +57,7 @@ final class HabitEditorControllerProvider
 }
 
 String _$habitEditorControllerHash() =>
-    r'0a25e8e5de80d31f50a8ae77b21941915de36659';
+    r'795607f2ba649fe7c561832f3a4fc6ffba99983c';
 
 /// Holds the form draft for a new habit (`habitId == null`) or for editing
 /// the habit [habitId], and saves it.
