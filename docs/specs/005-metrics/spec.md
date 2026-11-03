@@ -146,3 +146,4 @@ None. Resolved on 2026-10-28:
 - 2026-10-28: created; open questions OQ1–OQ9 resolved with the product owner; approved.
 - 2026-10-28: `/verify 005`: quality gate green (918 tests), AC1–AC14 proven by automated tests. Status stays In progress until the emulator and TalkBack check (tasks T24) is confirmed.
 - 2026-10-28: marked Done at the product owner's request; the emulator and TalkBack check (T24) was not run.
+- 2026-11-03: spec 006 changes the insight closing line to "Que tal um lembrete nesse dia?" when the named habit has no reminder (see [006](../006-reminders/spec.md#metrics-insight-change-to-spec-005)).
