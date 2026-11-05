@@ -2,9 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:habloom/core/db/app_database.dart';
+import 'package:habloom/core/ids/id_generator.dart';
 import 'package:habloom/features/backup/application/backup_providers.dart';
 import 'package:habloom/features/backup/domain/background_runner.dart';
 import 'package:habloom/features/backup/domain/backup_files.dart';
+import 'package:habloom/features/onboarding/domain/onboarding_progress.dart';
 import 'package:habloom/features/reminders/application/reminder_providers.dart';
 import 'package:habloom/features/reminders/data/local_notifications_scheduler.dart';
 import 'package:habloom/features/reminders/domain/reminder_scheduler.dart';
@@ -29,6 +32,27 @@ Future<T> waitForData<T>(
   }, fireImmediately: true);
   return completer.future.timeout(timeout).whenComplete(subscription.close);
 }
+
+/// Stores [progress] under `onboarding.progress` in [db]; `null` and
+/// [OnboardingNotStarted] remove nothing and leave the key unset.
+Future<void> seedOnboardingProgress(
+  AppDatabase db,
+  OnboardingProgress? progress,
+) async {
+  if (progress == null || progress is OnboardingNotStarted) return;
+  await db.appSettingsDao.upsert(
+    key: OnboardingProgressCodec.settingsKey,
+    value: OnboardingProgressCodec.encode(progress),
+    now: DateTime.utc(2026),
+    newId: UuidV7IdGenerator().newId,
+  );
+}
+
+/// The onboarding progress stored in [db], read once.
+Future<OnboardingProgress> readOnboardingProgress(AppDatabase db) async =>
+    OnboardingProgressCodec.decode(
+      await db.appSettingsDao.getValue(OnboardingProgressCodec.settingsKey),
+    );
 
 /// Overrides that keep the notification plugin out of tests: [scheduler]
 /// and [gateway] default to fresh fakes (access granted), [refreshTimeZone]

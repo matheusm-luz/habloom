@@ -33,6 +33,14 @@ class HabitsDao extends DatabaseAccessor<AppDatabase> with _$HabitsDaoMixin {
     habits,
   )..where((h) => h.id.equals(id) & h.deletedAt.isNull())).getSingleOrNull();
 
+  /// Whether the table has any row, soft-deleted ones included.
+  Future<bool> hasAnyRow() async {
+    final query = selectOnly(habits)
+      ..addColumns([habits.id])
+      ..limit(1);
+    return await query.getSingleOrNull() != null;
+  }
+
   /// The highest `sort_order` among non-deleted rows, or `null` if there is
   /// none.
   Future<int?> maxSortOrder() async {

@@ -44,6 +44,29 @@ void main() {
 
   void tick() => clock.advance(const Duration(minutes: 5));
 
+  group('hasAnyRow', () {
+    test('is false without habits', () async {
+      expect(await repository.hasAnyRow(), isFalse);
+    });
+
+    test('is true with an active habit', () async {
+      await create('Ler');
+      expect(await repository.hasAnyRow(), isTrue);
+    });
+
+    test('is true with only an archived habit', () async {
+      final habit = await create('Ler');
+      await repository.archive(habit.id);
+      expect(await repository.hasAnyRow(), isTrue);
+    });
+
+    test('is true with only a soft-deleted habit', () async {
+      final habit = await create('Ler');
+      await repository.softDelete(habit.id);
+      expect(await repository.hasAnyRow(), isTrue);
+    });
+  });
+
   group('create', () {
     test('gives a UUIDv7 id and matching timestamps', () async {
       final habit = await create('Ler');

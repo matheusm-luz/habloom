@@ -7,6 +7,7 @@ import 'package:habloom/app/theme/habloom_colors.dart';
 import 'package:habloom/features/habits/application/habit_actions.dart';
 import 'package:habloom/features/habits/application/habit_editor_controller.dart';
 import 'package:habloom/features/habits/domain/habit_name.dart';
+import 'package:habloom/features/habits/presentation/habit_form_first_run.dart';
 import 'package:habloom/features/habits/presentation/widgets/frequency_picker.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_icon_picker.dart';
 import 'package:habloom/features/habits/presentation/widgets/reminder_field.dart';
@@ -28,24 +29,34 @@ enum HabitFormResult {
 ///
 /// Closing with unsaved changes (close button or system back) asks before
 /// discarding them. Save, archive, restore and delete close the form.
+///
+/// With [firstRun] it is the onboarding's First habit step instead: its own
+/// title and header, "Pular por agora" in place of the close button, and
+/// callbacks in place of closing.
 class HabitFormScreen extends ConsumerWidget {
-  const new({this.habitId, super.key});
+  const new({this.habitId, this.firstRun, super.key})
+    : assert(
+        firstRun == null || habitId == null,
+        'first-run mode creates a habit',
+      );
 
   final String? habitId;
+  final HabitFormFirstRun? firstRun;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(habitEditorControllerProvider(habitId));
     // A local read: show nothing (not a spinner) until the draft is ready.
     if (!state.hasValue) return const Scaffold(body: SizedBox.shrink());
-    return _HabitForm(habitId: habitId);
+    return _HabitForm(habitId: habitId, firstRun: firstRun);
   }
 }
 
 class _HabitForm extends ConsumerStatefulWidget {
-  const new({required this.habitId});
+  const new({required this.habitId, required this.firstRun});
 
   final String? habitId;
+  final HabitFormFirstRun? firstRun;
 
   @override
   ConsumerState<_HabitForm> createState() => _HabitFormState();
@@ -79,8 +90,17 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
     super.dispose();
   }
 
+  HabitFormFirstRun? get _firstRun => widget.firstRun;
+
   /// Closes the form without asking (its changes were saved or are moot).
-  void _close([HabitFormResult? result]) => Navigator.of(context).pop(result);
+  /// In first-run mode, hands over to the onboarding instead.
+  void _close([HabitFormResult? result]) {
+    if (_firstRun case final firstRun?) {
+      firstRun.onBack();
+    } else {
+      Navigator.of(context).pop(result);
+    }
+  }
 
   /// Runs [action] once at a time, then closes the form with [result].
   Future<void> _runAndClose(
@@ -97,7 +117,21 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
     if (mounted) _close(result);
   }
 
-  Future<void> _save() => _runAndClose(_controller.save);
+  Future<void> _save() async {
+    final firstRun = _firstRun;
+    if (firstRun == null) {
+      await _runAndClose(_controller.save);
+      return;
+    }
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _controller.save();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (mounted) firstRun.onSaved();
+  }
 
   NotificationAccessController get _access =>
       ref.read(notificationAccessControllerProvider.notifier);
@@ -109,8 +143,14 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
     if (!on) return;
     final access = await ref.read(notificationAccessControllerProvider.future);
     if (access != NotificationAccess.granted && mounted) {
-      await _access.request();
+      await _request();
     }
+  }
+
+  /// Asks for the permission, telling the onboarding first (spec 008).
+  Future<void> _request() {
+    _firstRun?.onPermissionRequested();
+    return _access.request();
   }
 
   /// Archives and closes; Today shows the notice with "Desfazer".
@@ -185,10 +225,18 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
       fontWeight: FontWeight.w700,
     );
 
+    final firstRun = _firstRun;
+
     return PopScope(
-      canPop: !state.isDirty,
+      // First-run mode never pops: back returns to the previous step.
+      canPop: firstRun == null && !state.isDirty,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) unawaited(_confirmDiscard());
+        if (didPop) return;
+        if (state.isDirty) {
+          unawaited(_confirmDiscard());
+        } else {
+          _close();
+        }
       },
       child: Scaffold(
         body: SafeArea(
@@ -201,38 +249,80 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
               AppSpacing.xxl,
             ),
             children: [
-              Row(
-                children: [
-                  IconButton.outlined(
-                    onPressed: () => Navigator.maybePop(context),
-                    style: IconButton.styleFrom(
-                      backgroundColor: colors.surface,
-                      side: BorderSide(color: colors.outline),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppRadius.md),
+              if (firstRun != null) ...[
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppSizes.minTouchTarget,
+                  ),
+                  child: Row(
+                    children: [
+                      firstRun.header,
+                      const SizedBox(width: AppSpacing.md),
+                      // Wraps instead of overflowing at large font sizes.
+                      Expanded(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: TextButton(
+                            onPressed: _busy ? null : firstRun.onSkip,
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size(
+                                AppSizes.minTouchTarget,
+                                AppSizes.minTouchTarget,
+                              ),
+                            ),
+                            child: Text(
+                              l10n.onboardingFirstHabitSkip,
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                    icon: Icon(
-                      LucideIcons.x,
-                      semanticLabel: l10n.habitFormClose,
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.onboardingFirstHabitTitle,
+                    style: textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        state.isNew
-                            ? l10n.habitFormNewTitle
-                            : l10n.habitFormEditTitle,
-                        style: textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
+                ),
+              ] else
+                Row(
+                  children: [
+                    IconButton.outlined(
+                      onPressed: () => Navigator.maybePop(context),
+                      style: IconButton.styleFrom(
+                        backgroundColor: colors.surface,
+                        side: BorderSide(color: colors.outline),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                        ),
+                      ),
+                      icon: Icon(
+                        LucideIcons.x,
+                        semanticLabel: l10n.habitFormClose,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          state.isNew
+                              ? l10n.habitFormNewTitle
+                              : l10n.habitFormEditTitle,
+                          style: textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
               const SizedBox(height: AppSpacing.xl),
               ExcludeSemantics(
                 child: Text(l10n.habitFormNameLabel, style: labelStyle),
@@ -290,7 +380,7 @@ class _HabitFormState extends ConsumerState<_HabitForm> {
                 access: access,
                 onChanged: (on) => unawaited(_setReminderOn(on)),
                 onTimeChanged: controller.setReminderTime,
-                onRequest: () => unawaited(_access.request()),
+                onRequest: () => unawaited(_request()),
                 onOpenSettings: () => unawaited(_access.openSettings()),
               ),
               const SizedBox(height: AppSpacing.xl),

@@ -1249,6 +1249,90 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível importar. Tente de novo.'**
   String get backupImportErrorFailed;
+
+  /// Onboarding: text button that skips the whole flow (Welcome, Streak and shield).
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular'**
+  String get onboardingSkip;
+
+  /// Onboarding: screen-reader label of the step indicator dots.
+  ///
+  /// In pt, this message translates to:
+  /// **'Passo {step} de {total}'**
+  String onboardingStepLabel(int step, int total);
+
+  /// Onboarding Welcome step: title.
+  ///
+  /// In pt, this message translates to:
+  /// **'1% melhor a cada dia'**
+  String get onboardingWelcomeTitle;
+
+  /// Onboarding Welcome step: body text about the 1% idea.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pequenas ações, repetidas todos os dias, viram grandes mudanças. O Habloom ajuda você a cuidar delas.'**
+  String get onboardingWelcomeBody;
+
+  /// Onboarding Welcome step: primary button.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar'**
+  String get onboardingWelcomeStart;
+
+  /// Onboarding Streak and shield step: title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua sequência cresce com você'**
+  String get onboardingStreakTitle;
+
+  /// Onboarding Streak and shield step: body text about the flame and the shield tolerance.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada dia cumprido aumenta sua sequência. Um dia ruim não apaga tudo: o escudo segura até 1 falta no começo, e fica mais forte com 21 e 66 dias seguidos.'**
+  String get onboardingStreakBody;
+
+  /// Onboarding Streak and shield step: primary button.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get onboardingStreakContinue;
+
+  /// Onboarding First habit step: title of the New habit form.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu primeiro hábito'**
+  String get onboardingFirstHabitTitle;
+
+  /// Onboarding First habit step: app bar action that skips creating a habit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular por agora'**
+  String get onboardingFirstHabitSkip;
+
+  /// Onboarding Notifications step: title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quer um lembrete?'**
+  String get onboardingNotificationsTitle;
+
+  /// Onboarding Notifications step: body text explaining reminders.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avisamos no horário que você escolher, só nos dias do hábito. Você pode mudar isso quando quiser.'**
+  String get onboardingNotificationsBody;
+
+  /// Onboarding Notifications step: primary button; shows the system permission dialog.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permitir notificações'**
+  String get onboardingNotificationsAllow;
+
+  /// Onboarding Notifications step: secondary button; ends the flow without asking.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get onboardingNotificationsLater;
 }
 
 class _AppLocalizationsDelegate

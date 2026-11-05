@@ -1034,4 +1034,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupImportErrorFailed => 'Couldn\'t import. Try again.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String onboardingStepLabel(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => '1% better every day';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Small actions, repeated every day, turn into big changes. Habloom helps you look after them.';
+
+  @override
+  String get onboardingWelcomeStart => 'Get started';
+
+  @override
+  String get onboardingStreakTitle => 'Your streak grows with you';
+
+  @override
+  String get onboardingStreakBody =>
+      'Every day you complete grows your streak. One bad day doesn\'t erase it all: the shield covers up to 1 miss at first, and gets stronger at 21 and 66 days in a row.';
+
+  @override
+  String get onboardingStreakContinue => 'Continue';
+
+  @override
+  String get onboardingFirstHabitTitle => 'Your first habit';
+
+  @override
+  String get onboardingFirstHabitSkip => 'Skip for now';
+
+  @override
+  String get onboardingNotificationsTitle => 'Want a reminder?';
+
+  @override
+  String get onboardingNotificationsBody =>
+      'We\'ll remind you at the time you choose, only on the habit\'s days. You can change this anytime.';
+
+  @override
+  String get onboardingNotificationsAllow => 'Allow notifications';
+
+  @override
+  String get onboardingNotificationsLater => 'Not now';
 }

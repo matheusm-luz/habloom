@@ -69,6 +69,29 @@ void main() {
     expect(await dao.maxSortOrder(), 4);
   });
 
+  group('hasAnyRow', () {
+    test('is false on an empty table', () async {
+      expect(await dao.hasAnyRow(), isFalse);
+    });
+
+    test('is true with an active row', () async {
+      await dao.insertHabit(row('a', sortOrder: 0));
+      expect(await dao.hasAnyRow(), isTrue);
+    });
+
+    test('is true with only an archived row', () async {
+      await dao.insertHabit(
+        row('a', sortOrder: 0).copyWith(archivedAt: Value(t0)),
+      );
+      expect(await dao.hasAnyRow(), isTrue);
+    });
+
+    test('counts soft-deleted rows', () async {
+      await dao.insertHabit(row('x', sortOrder: 0, deletedAt: t0));
+      expect(await dao.hasAnyRow(), isTrue);
+    });
+  });
+
   test('updateHabit does not touch deleted rows', () async {
     await dao.insertHabit(row('x', sortOrder: 0, deletedAt: t0));
     final count = await dao.updateHabit(

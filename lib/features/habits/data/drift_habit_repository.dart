@@ -105,6 +105,9 @@ final class DriftHabitRepository implements HabitRepository {
       _update(id, HabitsCompanion(deletedAt: Value(_now())));
 
   @override
+  Future<bool> hasAnyRow() => _dao.hasAnyRow();
+
+  @override
   Future<void> saveOrder(List<String> ids) => _dao.transaction(() async {
     final current = {for (final row in await _dao.getAll()) row.id};
     final given = ids.toSet();

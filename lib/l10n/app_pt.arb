@@ -1313,5 +1313,71 @@
   "backupImportErrorFailed": "Não foi possível importar. Tente de novo.",
   "@backupImportErrorFailed": {
     "description": "Import error: the picked file cannot be read, or the merge failed and was rolled back."
+  },
+  "onboardingSkip": "Pular",
+  "@onboardingSkip": {
+    "description": "Onboarding: text button that skips the whole flow (Welcome, Streak and shield)."
+  },
+  "onboardingStepLabel": "Passo {step} de {total}",
+  "@onboardingStepLabel": {
+    "description": "Onboarding: screen-reader label of the step indicator dots.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "description": "1-based position of the current step."
+      },
+      "total": {
+        "type": "int",
+        "description": "Number of steps shown on this device (3 or 4)."
+      }
+    }
+  },
+  "onboardingWelcomeTitle": "1% melhor a cada dia",
+  "@onboardingWelcomeTitle": {
+    "description": "Onboarding Welcome step: title."
+  },
+  "onboardingWelcomeBody": "Pequenas ações, repetidas todos os dias, viram grandes mudanças. O Habloom ajuda você a cuidar delas.",
+  "@onboardingWelcomeBody": {
+    "description": "Onboarding Welcome step: body text about the 1% idea."
+  },
+  "onboardingWelcomeStart": "Começar",
+  "@onboardingWelcomeStart": {
+    "description": "Onboarding Welcome step: primary button."
+  },
+  "onboardingStreakTitle": "Sua sequência cresce com você",
+  "@onboardingStreakTitle": {
+    "description": "Onboarding Streak and shield step: title."
+  },
+  "onboardingStreakBody": "Cada dia cumprido aumenta sua sequência. Um dia ruim não apaga tudo: o escudo segura até 1 falta no começo, e fica mais forte com 21 e 66 dias seguidos.",
+  "@onboardingStreakBody": {
+    "description": "Onboarding Streak and shield step: body text about the flame and the shield tolerance."
+  },
+  "onboardingStreakContinue": "Continuar",
+  "@onboardingStreakContinue": {
+    "description": "Onboarding Streak and shield step: primary button."
+  },
+  "onboardingFirstHabitTitle": "Seu primeiro hábito",
+  "@onboardingFirstHabitTitle": {
+    "description": "Onboarding First habit step: title of the New habit form."
+  },
+  "onboardingFirstHabitSkip": "Pular por agora",
+  "@onboardingFirstHabitSkip": {
+    "description": "Onboarding First habit step: app bar action that skips creating a habit."
+  },
+  "onboardingNotificationsTitle": "Quer um lembrete?",
+  "@onboardingNotificationsTitle": {
+    "description": "Onboarding Notifications step: title."
+  },
+  "onboardingNotificationsBody": "Avisamos no horário que você escolher, só nos dias do hábito. Você pode mudar isso quando quiser.",
+  "@onboardingNotificationsBody": {
+    "description": "Onboarding Notifications step: body text explaining reminders."
+  },
+  "onboardingNotificationsAllow": "Permitir notificações",
+  "@onboardingNotificationsAllow": {
+    "description": "Onboarding Notifications step: primary button; shows the system permission dialog."
+  },
+  "onboardingNotificationsLater": "Agora não",
+  "@onboardingNotificationsLater": {
+    "description": "Onboarding Notifications step: secondary button; ends the flow without asking."
   }
 }

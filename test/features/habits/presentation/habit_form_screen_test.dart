@@ -4,6 +4,7 @@ import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/time/local_time.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/domain/schedule.dart';
+import 'package:habloom/features/habits/presentation/habit_form_first_run.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_card.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_section.dart';
@@ -846,6 +847,135 @@ void main() {
         expect(find.text('Abrir configurações'), findsOneWidget);
         expect(gateway.requestCount, 0);
       });
+    });
+  });
+
+  group('first-run mode (spec 008)', () {
+    late List<String> calls;
+    const header = SizedBox(key: Key('first-run-header'), width: 8);
+
+    Finder skipButton() => find.widgetWithText(TextButton, 'Pular por agora');
+
+    Finder reminderSwitch() => find.descendant(
+      of: find.byType(ReminderField),
+      matching: find.byType(Switch),
+    );
+
+    Future<void> openFirstRun(
+      WidgetTester tester, {
+      FakeNotificationAccessGateway? gateway,
+    }) async {
+      calls = [];
+      await pumpInApp(
+        tester,
+        HabitFormScreen(
+          firstRun: HabitFormFirstRun(
+            header: header,
+            onSaved: () => calls.add('saved'),
+            onSkip: () => calls.add('skip'),
+            onBack: () => calls.add('back'),
+            onPermissionRequested: () => calls.add('permission'),
+          ),
+        ),
+        database: db,
+        notificationAccess: gateway,
+      );
+    }
+
+    testWidgets('title, header and "Pular por agora" in place of close', (
+      tester,
+    ) async {
+      await openFirstRun(tester);
+      expect(find.text('Seu primeiro hábito'), findsOneWidget);
+      expect(find.text('Novo hábito'), findsNothing);
+      expect(find.byKey(const Key('first-run-header')), findsOneWidget);
+      expect(find.bySemanticsLabel('Fechar'), findsNothing);
+      expect(tester.getSize(skipButton()).height, greaterThanOrEqualTo(48));
+
+      await tester.tap(skipButton());
+      expect(calls, ['skip']);
+      expect(await rows(tester), isEmpty);
+    });
+
+    testWidgets('saving creates the habit today and does not pop', (
+      tester,
+    ) async {
+      await openFirstRun(tester);
+      await tester.enterText(nameField(), 'Ler');
+      await tester.pump();
+      await submit(tester, 'Criar hábito');
+
+      final created = (await rows(tester)).single;
+      expect(created.name, 'Ler');
+      expect(created.startDate.toIsoString(), '2026-10-15');
+      expect(calls, ['saved']);
+      expect(find.byType(HabitFormScreen), findsOneWidget);
+    });
+
+    testWidgets('back on a clean form calls onBack', (tester) async {
+      await openFirstRun(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(calls, ['back']);
+      expect(find.byType(HabitFormScreen), findsOneWidget);
+    });
+
+    testWidgets('back on a dirty form asks; "Descartar" calls onBack', (
+      tester,
+    ) async {
+      await openFirstRun(tester);
+      await tester.enterText(nameField(), 'Ler');
+      await tester.pump();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(calls, isEmpty);
+
+      await tester.tap(find.text('Descartar'));
+      await tester.pumpAndSettle();
+      expect(calls, ['back']);
+      expect(await rows(tester), isEmpty);
+    });
+
+    testWidgets('back on a dirty form, "Cancelar" stays', (tester) async {
+      await openFirstRun(tester);
+      await tester.enterText(nameField(), 'Ler');
+      await tester.pump();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(calls, isEmpty);
+      expect(find.byType(AlertDialog), findsNothing);
+    });
+
+    testWidgets('the reminder switch while not granted tells before asking', (
+      tester,
+    ) async {
+      final gateway = FakeNotificationAccessGateway(
+        state: NotificationAccess.denied,
+      );
+      await openFirstRun(tester, gateway: gateway);
+      await tapInForm(tester, reminderSwitch());
+      await settle(tester);
+      expect(calls, ['permission']);
+      expect(gateway.requestCount, 1);
+
+      await tapInForm(tester, find.text('Permitir'));
+      await settle(tester);
+      expect(calls, ['permission', 'permission']);
+      expect(gateway.requestCount, 2);
+    });
+
+    testWidgets('the reminder switch while granted asks nothing', (
+      tester,
+    ) async {
+      final gateway = FakeNotificationAccessGateway();
+      await openFirstRun(tester, gateway: gateway);
+      await tapInForm(tester, reminderSwitch());
+      await settle(tester);
+      expect(calls, isEmpty);
+      expect(gateway.requestCount, 0);
     });
   });
 

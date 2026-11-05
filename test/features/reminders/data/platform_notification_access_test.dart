@@ -12,6 +12,7 @@ void main() {
   late FakeNotificationsPlugin plugin;
   late PlatformNotificationAccess access;
   Object? canAskAgain = true;
+  Object? runtimePermission = true;
 
   void mockChannel(Future<Object?>? Function(MethodCall call)? handler) =>
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -19,12 +20,15 @@ void main() {
 
   setUp(() {
     canAskAgain = true;
+    runtimePermission = true;
     plugin = FakeNotificationsPlugin();
     access = PlatformNotificationAccess(plugin: plugin);
     mockChannel(
-      (call) async => call.method == 'canAskAgain'
-          ? canAskAgain
-          : throw MissingPluginException(),
+      (call) async => switch (call.method) {
+        'canAskAgain' => canAskAgain,
+        'hasRuntimePermission' => runtimePermission,
+        _ => throw MissingPluginException(),
+      },
     );
   });
   tearDown(() => mockChannel(null));
@@ -71,6 +75,24 @@ void main() {
       plugin.android.enabled = false;
       canAskAgain = false;
       expect(await access.request(), NotificationAccess.blocked);
+    });
+  });
+
+  group('hasRuntimePermission', () {
+    test('answers what MainActivity reports', () async {
+      expect(await access.hasRuntimePermission(), isTrue);
+      runtimePermission = false;
+      expect(await access.hasRuntimePermission(), isFalse);
+    });
+
+    test('a PlatformException maps to false', () async {
+      mockChannel((call) async => throw PlatformException(code: 'error'));
+      expect(await access.hasRuntimePermission(), isFalse);
+    });
+
+    test('a missing channel maps to false', () async {
+      mockChannel(null);
+      expect(await access.hasRuntimePermission(), isFalse);
     });
   });
 

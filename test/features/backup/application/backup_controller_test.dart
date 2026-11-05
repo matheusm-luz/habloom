@@ -18,6 +18,8 @@ import 'package:habloom/features/backup/domain/backup_document.dart';
 import 'package:habloom/features/backup/domain/backup_merge.dart';
 import 'package:habloom/features/backup/domain/backup_parse_result.dart';
 import 'package:habloom/features/backup/domain/backup_store.dart';
+import 'package:habloom/features/onboarding/domain/onboarding_progress.dart';
+import 'package:habloom/features/onboarding/domain/onboarding_step.dart';
 
 import '../../../helpers/backup_fixtures.dart';
 import '../../../helpers/fake_backup_files.dart';
@@ -402,6 +404,36 @@ void main() {
 
       expect(store.mergedAt, DateTime(2026, 11, 4, 18, 30).toUtc());
     });
+  });
+
+  group('onboarding state is device-local (spec 008 AC14)', () {
+    for (final progress in const <OnboardingProgress>[
+      OnboardingInProgress(
+        OnboardingStep.firstHabit,
+        permissionRequested: false,
+      ),
+      OnboardingDone(),
+    ]) {
+      test('$progress is not exported', () async {
+        await seedOnboardingProgress(db, progress);
+        await seedSample();
+
+        expect(await controller().export(), ExportOutcome.saved);
+
+        final text = files.savedText!;
+        expect(text, isNot(contains('onboarding')));
+        final json = jsonDecode(text) as Map<String, Object?>;
+        expect(json['settings'], <String, Object?>{});
+      });
+
+      test('importing leaves $progress unchanged', () async {
+        await seedOnboardingProgress(db, progress);
+
+        await controller().confirmImport(sampleBackupDocument());
+
+        expect(await readOnboardingProgress(db), progress);
+      });
+    }
   });
 
   test('export, prepare and confirm also work on real isolates', () async {
