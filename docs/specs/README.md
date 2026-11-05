@@ -45,3 +45,4 @@ Templates: [_template/](_template/).
 | [005-metrics](005-metrics/spec.md) | Done |
 | [006-reminders](006-reminders/spec.md) | Done |
 | [007-backup](007-backup/spec.md) | Done |
+| [008-onboarding](008-onboarding/spec.md) | Done |
