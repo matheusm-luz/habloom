@@ -21,7 +21,7 @@
 | `fl_chart` | Line/bar charts | |
 | `flutter_local_notifications` (22.3), `timezone` (0.11), `flutter_timezone` (5.1) | Local reminders (spec 006): one-shot inexact notifications in local wall-clock time, the "Marcar como feito" action in a background isolate, boot rescheduling. The plugin needs Android core library desugaring (`desugar_jdk_libs` 2.1.5 in `android/app/build.gradle.kts`) | |
 | `lucide_icons_flutter` | Stroke icon set | |
-| `path_provider`, `share_plus`, `file_picker` | Backup export/import | |
+| `file_picker` (13.3) | Backup export/import (spec 007): `FilePicker.saveFile` ("save as" through the Android Storage Access Framework, so it reaches local storage and Drive with no storage permission) and `FilePicker.pickFile` + `PlatformFile.readAsBytes`. `path_provider` and `share_plus` are not used: the picker writes and reads the chosen location, and there is no share sheet | |
 
 ## Dev dependencies
 

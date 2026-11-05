@@ -1,6 +1,6 @@
 # 007. Backup
 
-- **Status:** Approved
+- **Status:** Done
 - **Roadmap:** Phase 1, row 007 ([roadmap](../../product/roadmap.md)); feature [F7. Backup](../../product/features.md#f7-backup)
 - **Related ADRs:** [0002](../../adr/0002-local-first-drift.md), [0005](../../adr/0005-no-auth-in-mvp-supabase-later.md), [0006](../../adr/0006-local-date-checkins-and-derived-streaks.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -117,23 +117,23 @@ All touch targets at least 48×48 dp; buttons and the header icon have accessibl
 
 ## Acceptance criteria
 
-- [ ] AC1: Given the Today screen, when the user taps the backup entry point, then the "Backup e dados" screen opens with the Auto Backup card and the manual backup card.
-- [ ] AC2: Given no export yet, then the screen shows "Você ainda não exportou seus dados."; after a successful export on 2026-11-03, then it shows "Último backup: 3 de nov. de 2026" (also after restarting the app).
-- [ ] AC3 (domain, table-tested): given habits (active, archived, deleted, with and without reminder) and check-ins (live and soft-deleted), the exported document contains every row with all fields, `format: "habloom-backup"`, `version: 1` and `exportedAt`; decoding it back yields equal records (round trip).
-- [ ] AC4: When the user exports, then the suggested file name is `habloom-backup-<today>.json`; when the user cancels the destination, then no message is shown and the last export date does not change.
-- [ ] AC5 (domain, table-tested): parsing rejects a non-JSON file, a wrong `format`, a newer `version`, and a document with an invalid record, each with its own error, and accepts a valid v1 document (including empty lists).
-- [ ] AC6: Given an invalid file, when the user imports it, then the matching error message is shown and the database is unchanged.
-- [ ] AC7: Given a valid file, when the user picks it, then the confirmation dialog shows its export date and its habit and check-in counts; on "Cancelar" nothing changes.
-- [ ] AC8 (domain/data, table-tested): merge inserts unknown ids, replaces a local record only when the file's `updatedAt` is newer, keeps the local record otherwise, applies newer tombstones as soft deletes and newer live rows as restores, and never hard-deletes.
-- [ ] AC9: After a merge, there is at most one live check-in per (habit, date) and habit order is a valid sequence.
-- [ ] AC10: Given an empty app, when the user imports a backup, then Today, Habit detail, Agenda and Metrics show the imported habits, check-ins, streaks and garden without a restart.
-- [ ] AC11: Given an imported habit with a reminder, then its notifications are pending per spec 006 after the import.
-- [ ] AC12: Importing the same file twice reports "Seus dados já estavam atualizados." the second time and changes nothing.
-- [ ] AC13: If the merge fails midway, then no imported record is persisted (transaction rolled back) and an error is shown.
-- [ ] AC14: Given the app's data was restored by Android Auto Backup (or device transfer), when the app opens, then habits and check-ins are present and reminders are re-planned.
-- [ ] AC15: The last export date is stored locally (schema change, if any, bumps the version with a migration and a migration test).
-- [ ] AC16: All new strings exist in pt-BR and en-US; dates follow the device locale.
-- [ ] AC17: The header icon and buttons have accessible labels and targets ≥ 48 dp; buttons are disabled during an operation.
+- [x] AC1: Given the Today screen, when the user taps the backup entry point, then the "Backup e dados" screen opens with the Auto Backup card and the manual backup card.
+- [x] AC2: Given no export yet, then the screen shows "Você ainda não exportou seus dados."; after a successful export on 2026-11-03, then it shows "Último backup: 3 de nov. de 2026" (also after restarting the app).
+- [x] AC3 (domain, table-tested): given habits (active, archived, deleted, with and without reminder) and check-ins (live and soft-deleted), the exported document contains every row with all fields, `format: "habloom-backup"`, `version: 1` and `exportedAt`; decoding it back yields equal records (round trip).
+- [x] AC4: When the user exports, then the suggested file name is `habloom-backup-<today>.json`; when the user cancels the destination, then no message is shown and the last export date does not change.
+- [x] AC5 (domain, table-tested): parsing rejects a non-JSON file, a wrong `format`, a newer `version`, and a document with an invalid record, each with its own error, and accepts a valid v1 document (including empty lists).
+- [x] AC6: Given an invalid file, when the user imports it, then the matching error message is shown and the database is unchanged.
+- [x] AC7: Given a valid file, when the user picks it, then the confirmation dialog shows its export date and its habit and check-in counts; on "Cancelar" nothing changes.
+- [x] AC8 (domain/data, table-tested): merge inserts unknown ids, replaces a local record only when the file's `updatedAt` is newer, keeps the local record otherwise, applies newer tombstones as soft deletes and newer live rows as restores, and never hard-deletes.
+- [x] AC9: After a merge, there is at most one live check-in per (habit, date) and habit order is a valid sequence.
+- [x] AC10: Given an empty app, when the user imports a backup, then Today, Habit detail, Agenda and Metrics show the imported habits, check-ins, streaks and garden without a restart.
+- [x] AC11: Given an imported habit with a reminder, then its notifications are pending per spec 006 after the import.
+- [x] AC12: Importing the same file twice reports "Seus dados já estavam atualizados." the second time and changes nothing.
+- [x] AC13: If the merge fails midway, then no imported record is persisted (transaction rolled back) and an error is shown.
+- [x] AC14: Given the app's data was restored by Android Auto Backup (or device transfer), when the app opens, then habits and check-ins are present and reminders are re-planned.
+- [x] AC15: The last export date is stored locally (schema change, if any, bumps the version with a migration and a migration test).
+- [x] AC16: All new strings exist in pt-BR and en-US; dates follow the device locale.
+- [x] AC17: The header icon and buttons have accessible labels and targets ≥ 48 dp; buttons are disabled during an operation.
 
 ## Open questions
 
@@ -149,3 +149,4 @@ None. Resolved on 2026-11-03:
 
 - 2026-11-03: created; open questions OQ1–OQ5 resolved with the product owner; approved.
 - 2026-11-05: added the import failure message (AC13), agreed while approving the plan.
+- 2026-11-05: implemented; all acceptance criteria verified (automated tests plus the T29 device check); status Done.

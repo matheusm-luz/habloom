@@ -44,4 +44,4 @@ Templates: [_template/](_template/).
 | [004-agenda-garden](004-agenda-garden/spec.md) | In progress |
 | [005-metrics](005-metrics/spec.md) | Done |
 | [006-reminders](006-reminders/spec.md) | Done |
-| [007-backup](007-backup/spec.md) | Approved |
+| [007-backup](007-backup/spec.md) | Done |

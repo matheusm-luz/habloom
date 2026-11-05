@@ -56,7 +56,20 @@ Added in schema v3 (spec 002). Besides the convention columns:
 
 ### `app_settings`
 
-Key/value table (`key` TEXT PK, `value` TEXT JSON): onboarding done, first weekday, notification preferences, last export date.
+Added in schema v5 (spec 007). Device-local key/value settings; one row per key. Besides the convention columns (`deleted_at` unused for now):
+
+| Column | Type | Notes |
+|---|---|---|
+| `key` | TEXT UNIQUE | Namespaced by feature, e.g. `backup.lastExportAt` |
+| `value` | TEXT | JSON-encoded value |
+
+Writes go through `AppSettingsStore` (`core/settings/`): an existing key keeps its `id` and `created_at` and gets a new `updated_at`.
+
+| Key | Value | Since |
+|---|---|---|
+| `backup.lastExportAt` | JSON string, the UTC instant of the last successful export (`"2026-11-03T12:00:00.000Z"`); the screen shows its local date. Not exported: a backup restored on another phone does not claim that phone exported it. It does travel with Android Auto Backup, being in the same database file. | v5 (spec 007) |
+
+Planned keys: onboarding done, first weekday, notification preferences.
 
 ## Derived (not stored)
 
@@ -76,17 +89,48 @@ Key/value table (`key` TEXT PK, `value` TEXT JSON): onboarding done, first weekd
 
 ## Export format (JSON)
 
+Version 1 (spec 007), written and read by `features/backup/domain/backup_codec.dart`. The file is indented UTF-8 JSON named `habloom-backup-yyyy-MM-dd.json` (the local date of the export). It holds **every** row of `habits` and `check_ins`, archived and soft-deleted ones included, so a deletion also travels on merge.
+
 ```json
 {
   "format": "habloom-backup",
   "version": 1,
-  "exportedAt": "2026-10-15T12:00:00Z",
-  "habits": [ { "id": "...", "name": "...", "...": "..." } ],
-  "checkIns": [ { "id": "...", "habitId": "...", "date": "2026-10-14", "...": "..." } ],
-  "settings": { }
+  "exportedAt": "2026-11-03T12:00:00.000Z",
+  "habits": [{
+    "id": "…", "createdAt": "…Z", "updatedAt": "…Z", "deletedAt": null,
+    "name": "Ler", "iconKey": "reading", "scheduleType": "weekdays",
+    "weekdaysMask": 21, "startDate": "2026-10-01", "sortOrder": 0,
+    "archivedAt": null, "reminderTime": "07:30"
+  }],
+  "checkIns": [{
+    "id": "…", "createdAt": "…Z", "updatedAt": "…Z", "deletedAt": null,
+    "habitId": "…", "date": "2026-10-14", "completedAt": "…Z"
+  }],
+  "settings": {}
 }
 ```
 
-Import merges by `id` using `updated_at` (last write wins), the same rule planned for Phase 2 sync.
+- Instants are ISO-8601 UTC with milliseconds (the database precision); dates `yyyy-MM-dd`; `reminderTime` `HH:mm` or `null`. `iconKey` is kept raw, so an unknown key round-trips.
+- `settings` is reserved and always `{}` in v1; the parser accepts it missing or with any content and ignores it. Unknown fields are ignored.
+- Scheduled notifications, the notification permission and `app_settings` are not exported: the app plans reminders again from the merged habits.
 
-Habits carry an optional `reminderTime` (`"HH:mm"` or `null`) from schema v4 on (spec 006). Scheduled notifications are not exported: the app plans them again from the habits on start.
+### Validation (import)
+
+Before anything is written:
+
+- Not UTF-8, not JSON, not an object, or `format` ≠ `"habloom-backup"` → "not a backup".
+- `version` greater than 1 → "newer version"; not a positive integer → "corrupt".
+- Any invalid record → "corrupt", and nothing is imported: missing / empty / duplicate `id`; an instant without a zone or unparsable; `name` not valid per `HabitName` (1–60 chars after trimming; it is stored trimmed); empty `iconKey`; `scheduleType` not `daily` / `weekdays`, or `weekdaysMask` outside 1..127 or inconsistent with it (`daily` ⇔ 127); a bad `startDate` / `date`; a negative or non-integer `sortOrder`; `reminderTime` not `null` or `HH:mm`; two live check-ins for one (habit, date) in the file; a check-in whose `habitId` is neither in the file nor among the local habits (soft-deleted ones count).
+
+### Merge rules (import)
+
+`planMerge` (`features/backup/domain/backup_merge.dart`), applied by `DriftBackupStore.merge` in **one transaction** (all or nothing). "Newer" means a strictly greater `updatedAt`:
+
+- A row whose `id` is unknown locally is inserted; a known one is replaced only when the file's row is newer. **A tie keeps the local row.** Tombstones are ordinary rows: a newer deleted row soft-deletes, a newer live row restores. Nothing is ever hard-deleted.
+- **Collisions:** if the merged set has two live check-ins for one (habit, date) with different ids, the newer stays live (tie: the local row) and the other is written deleted. Its `deletedAt` / `updatedAt` is the merge's `now`, or 1 ms after the row's own `updatedAt` if that is later, so it keeps winning on the next import.
+- **Order:** non-deleted habits are renumbered `0..n-1` by (`sortOrder`, `createdAt`, `id`); only habits whose `sortOrder` changes are written, stamped the same way. Deleted habits keep their `sortOrder`.
+- Writes go habits first (the foreign key), then check-ins whose final state is deleted, then live ones, so the partial unique index never sees two live rows mid-way.
+- The success message counts file rows inserted or replaced (tombstones included) plus local check-ins soft-deleted by a collision; renumbering alone does not count. Importing the same file twice, or a file exported from the same phone, changes nothing.
+- **Clock skew:** last write wins trusts each phone's clock; a phone set far ahead wins every conflict. Accepted for the MVP, the same rule as Phase 2 sync.
+
+Streaks, shield, garden levels and metrics are derived from the merged check-ins (ADR 0006); nothing derived is read from the file.
