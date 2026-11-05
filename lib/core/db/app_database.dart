@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:habloom/core/db/app_database.steps.dart';
 import 'package:habloom/core/db/converters.dart';
+import 'package:habloom/core/settings/app_settings_dao.dart';
+import 'package:habloom/core/settings/app_settings_table.dart';
 import 'package:habloom/core/time/local_date.dart';
 import 'package:habloom/core/time/local_time.dart';
 // `core/db` is the one place allowed to import every feature's `data/`
@@ -18,12 +20,15 @@ part 'app_database.g.dart';
 /// ships a migration test (see AGENTS.md, rule 8). After a change, run
 /// `dart run drift_dev make-migrations` to dump the schema and regenerate
 /// `app_database.steps.dart`.
-@DriftDatabase(tables: [Habits, CheckIns], daos: [HabitsDao, CheckInsDao])
+@DriftDatabase(
+  tables: [Habits, CheckIns, AppSettings],
+  daos: [HabitsDao, CheckInsDao, AppSettingsDao],
+)
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -36,6 +41,7 @@ class AppDatabase extends _$AppDatabase {
       },
       from3To4: (m, schema) =>
           m.addColumn(schema.habits, schema.habits.reminderTime),
+      from4To5: (m, schema) => m.createTable(schema.appSettings),
     ),
     // SQLite leaves foreign keys off by default; check_ins.habit_id needs it.
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),

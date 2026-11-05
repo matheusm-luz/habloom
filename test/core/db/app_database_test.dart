@@ -10,8 +10,8 @@ void main() {
   setUp(() => db = createTestDatabase());
   tearDown(() => db.close());
 
-  test('is at schema version 4', () {
-    expect(db.schemaVersion, 4);
+  test('is at schema version 5', () {
+    expect(db.schemaVersion, 5);
   });
 
   test('opens in memory and matches the generated schema', () async {
