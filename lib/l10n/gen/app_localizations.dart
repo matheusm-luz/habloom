@@ -1099,6 +1099,156 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Avisos no horário que você escolheu para cada hábito.'**
   String get reminderChannelDescription;
+
+  /// Accessible label and tooltip of the settings icon in the Today header; opens the backup screen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup e dados'**
+  String get todayBackupButton;
+
+  /// Backup screen app bar title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup e dados'**
+  String get backupTitle;
+
+  /// Title of the card explaining Android Auto Backup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup automático'**
+  String get backupAutoTitle;
+
+  /// Body of the Auto Backup card.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Android pode guardar uma cópia do Habloom na sua conta Google e restaurá-la quando você trocar de celular. Isso é controlado nas configurações do sistema.'**
+  String get backupAutoBody;
+
+  /// Title of the card with export and import.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup manual'**
+  String get backupManualTitle;
+
+  /// Body of the manual backup card.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salve todos os seus hábitos e check-ins em um arquivo. Use-o para restaurar seus dados em outro celular.'**
+  String get backupManualBody;
+
+  /// Date of the last successful export.
+  ///
+  /// In pt, this message translates to:
+  /// **'Último backup: {date}'**
+  String backupLastExport(String date);
+
+  /// Shown instead of the last export date before any export.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não exportou seus dados.'**
+  String get backupNeverExported;
+
+  /// Primary button that exports everything to a file.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar dados'**
+  String get backupExportButton;
+
+  /// Secondary button that imports a backup file.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar dados'**
+  String get backupImportButton;
+
+  /// Accessible label of the export button while exporting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportando dados'**
+  String get backupExporting;
+
+  /// Accessible label of the import button while importing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importando dados'**
+  String get backupImporting;
+
+  /// Number of habits, used inside backupImportConfirmBody and backupImportSuccess. Uses =0 and =1, never one (pt 'one' also covers 0).
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{0 hábitos} =1{1 hábito} other{{count} hábitos}}'**
+  String backupHabitCount(int count);
+
+  /// Number of check-ins, used inside backupImportConfirmBody and backupImportSuccess. Uses =0 and =1, never one.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{0 check-ins} =1{1 check-in} other{{count} check-ins}}'**
+  String backupCheckInCount(int count);
+
+  /// Import confirmation dialog title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar backup?'**
+  String get backupImportConfirmTitle;
+
+  /// Import confirmation dialog body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup de {date} com {habits} e {checkIns}. Os dados serão mesclados com os deste celular; o que for mais recente prevalece.'**
+  String backupImportConfirmBody(String date, String habits, String checkIns);
+
+  /// Import confirmation dialog action.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar'**
+  String get backupImportConfirmAction;
+
+  /// Snackbar after a successful export.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup exportado.'**
+  String get backupExportSuccess;
+
+  /// Snackbar when writing the export file fails.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível exportar. Tente de novo.'**
+  String get backupExportError;
+
+  /// Snackbar after an import that changed something.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup importado: {habits} e {checkIns} atualizados.'**
+  String backupImportSuccess(String habits, String checkIns);
+
+  /// Snackbar after an import that changed nothing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus dados já estavam atualizados.'**
+  String get backupImportUpToDate;
+
+  /// Import error: the file is not JSON or not a Habloom backup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse arquivo não é um backup do Habloom.'**
+  String get backupImportErrorNotBackup;
+
+  /// Import error: the file's format version is newer than the app supports.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse backup foi feito por uma versão mais nova do Habloom. Atualize o app e tente de novo.'**
+  String get backupImportErrorNewerVersion;
+
+  /// Import error: a Habloom backup with an invalid record.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível ler esse backup. O arquivo pode estar corrompido.'**
+  String get backupImportErrorCorrupt;
+
+  /// Import error: the picked file cannot be read, or the merge failed and was rolled back.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível importar. Tente de novo.'**
+  String get backupImportErrorFailed;
 }
 
 class _AppLocalizationsDelegate

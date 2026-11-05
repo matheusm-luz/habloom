@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:habloom/app/home_shell.dart';
+import 'package:habloom/features/backup/presentation/backup_screen.dart';
 import 'package:habloom/features/habits/presentation/agenda_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_detail_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
@@ -19,6 +20,9 @@ abstract final class AppRoutes {
   static const agenda = '/agenda';
   static const metrics = '/metrics';
   static const newHabit = '/today/habits/new';
+
+  /// "Backup e dados" (spec 007), opened from the Today header.
+  static const backup = '/today/backup';
 
   static String habitDetail(String habitId) => '/today/habits/$habitId';
 
@@ -90,7 +94,19 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: AppRoutes.today,
                 builder: (context, state) => const TodayScreen(),
-                routes: _habitRoutes(),
+                routes: [
+                  // Declared before the habit routes; on the root
+                  // navigator, it covers the bottom bar.
+                  GoRoute(
+                    path: 'backup',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (context, state) => MaterialPage<void>(
+                      key: state.pageKey,
+                      child: const BackupScreen(),
+                    ),
+                  ),
+                  ..._habitRoutes(),
+                ],
               ),
             ],
           ),

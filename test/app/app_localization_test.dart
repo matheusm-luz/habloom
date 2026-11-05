@@ -574,4 +574,95 @@ void main() {
       );
     });
   });
+
+  group('spec 007 backup', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    test('backupLastExport', () {
+      expect(
+        pt.backupLastExport('3 de nov. de 2026'),
+        'Último backup: 3 de nov. de 2026',
+      );
+      expect(en.backupLastExport('Nov 3, 2026'), 'Last backup: Nov 3, 2026');
+    });
+
+    test('backupHabitCount', () {
+      expect(pt.backupHabitCount(1), '1 hábito');
+      expect(pt.backupHabitCount(4), '4 hábitos');
+      expect(pt.backupHabitCount(0), '0 hábitos');
+      expect(en.backupHabitCount(1), '1 habit');
+      expect(en.backupHabitCount(4), '4 habits');
+      expect(en.backupHabitCount(0), '0 habits');
+    });
+
+    test('backupCheckInCount', () {
+      expect(pt.backupCheckInCount(1), '1 check-in');
+      expect(pt.backupCheckInCount(120), '120 check-ins');
+      expect(pt.backupCheckInCount(0), '0 check-ins');
+      expect(en.backupCheckInCount(1), '1 check-in');
+      expect(en.backupCheckInCount(120), '120 check-ins');
+    });
+
+    test('backupImportConfirmBody', () {
+      expect(
+        pt.backupImportConfirmBody(
+          '3 de nov. de 2026',
+          pt.backupHabitCount(4),
+          pt.backupCheckInCount(120),
+        ),
+        'Backup de 3 de nov. de 2026 com 4 hábitos e 120 check-ins. '
+        'Os dados serão mesclados com os deste celular; '
+        'o que for mais recente prevalece.',
+      );
+      expect(
+        en.backupImportConfirmBody(
+          'Nov 3, 2026',
+          en.backupHabitCount(4),
+          en.backupCheckInCount(120),
+        ),
+        'Backup from Nov 3, 2026 with 4 habits and 120 check-ins. '
+        "The data will be merged with this phone's; "
+        'whatever is most recent wins.',
+      );
+    });
+
+    test('backupImportSuccess', () {
+      expect(
+        pt.backupImportSuccess(
+          pt.backupHabitCount(4),
+          pt.backupCheckInCount(120),
+        ),
+        'Backup importado: 4 hábitos e 120 check-ins atualizados.',
+      );
+      expect(
+        pt.backupImportSuccess(
+          pt.backupHabitCount(1),
+          pt.backupCheckInCount(1),
+        ),
+        'Backup importado: 1 hábito e 1 check-in atualizados.',
+      );
+      expect(
+        en.backupImportSuccess(
+          en.backupHabitCount(4),
+          en.backupCheckInCount(120),
+        ),
+        'Backup imported: 4 habits and 120 check-ins updated.',
+      );
+    });
+
+    test('fixed texts', () {
+      expect(pt.todayBackupButton, 'Backup e dados');
+      expect(pt.backupTitle, 'Backup e dados');
+      expect(pt.backupNeverExported, 'Você ainda não exportou seus dados.');
+      expect(pt.backupImportUpToDate, 'Seus dados já estavam atualizados.');
+      expect(
+        pt.backupImportErrorFailed,
+        'Não foi possível importar. Tente de novo.',
+      );
+      expect(en.backupTitle, 'Backup and data');
+      expect(en.backupNeverExported, "You haven't exported your data yet.");
+      expect(en.backupImportUpToDate, 'Your data was already up to date.');
+    });
+  });
 }
