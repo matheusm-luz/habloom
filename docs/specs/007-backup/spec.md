@@ -111,6 +111,7 @@ A stroke "settings" icon button in the Today header (accessible name "Backup e d
 - Export error: "Não foi possível exportar. Tente de novo."
 - Import success: "Backup importado: {habits} hábitos e {checkIns} check-ins atualizados." / "Seus dados já estavam atualizados."
 - Import errors: the three texts from "Import" above.
+- Import failure (the picked file cannot be read, or the merge fails and is rolled back, AC13): "Não foi possível importar. Tente de novo."
 
 All touch targets at least 48×48 dp; buttons and the header icon have accessible labels; no emoji.
 
@@ -147,3 +148,4 @@ None. Resolved on 2026-11-03:
 ## Changelog
 
 - 2026-11-03: created; open questions OQ1–OQ5 resolved with the product owner; approved.
+- 2026-11-05: added the import failure message (AC13), agreed while approving the plan.
