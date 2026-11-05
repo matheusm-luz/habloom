@@ -46,3 +46,4 @@ Templates: [_template/](_template/).
 | [006-reminders](006-reminders/spec.md) | Done |
 | [007-backup](007-backup/spec.md) | Done |
 | [008-onboarding](008-onboarding/spec.md) | Done |
+| [009-release-android](009-release-android/spec.md) | Approved |
