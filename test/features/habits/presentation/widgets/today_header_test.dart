@@ -3,10 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/app/theme/habit_accent_colors.dart';
 import 'package:habloom/app/theme/habloom_colors.dart';
 import 'package:habloom/core/widgets/habloom_logo.dart';
+import 'package:habloom/features/backup/presentation/backup_screen.dart';
 import 'package:habloom/features/habits/domain/habit_icon.dart';
 import 'package:habloom/features/habits/presentation/habit_icon_visuals.dart';
+import 'package:habloom/features/habits/presentation/today_screen.dart';
 import 'package:habloom/features/habits/presentation/widgets/habit_icon_tile.dart';
 import 'package:habloom/features/habits/presentation/widgets/today_header.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../helpers/fake_clock.dart';
 import '../../../../helpers/pump_app.dart';
@@ -116,6 +119,49 @@ void main() {
         (box.decoration as BoxDecoration).color,
         context.habloomColors.surfaceMuted,
       );
+    });
+  });
+
+  group('backup entry point (spec 007, AC1)', () {
+    Finder settingsButton() => find.ancestor(
+      of: find.byIcon(LucideIcons.settings),
+      matching: find.byType(IconButton),
+    );
+
+    testWidgets('a settings stroke icon labelled "Backup e dados", 48 dp', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpInApp(tester, const TodayHeader());
+
+      final button = tester.widget<IconButton>(settingsButton());
+      expect(button.tooltip, 'Backup e dados');
+      final size = tester.getSize(settingsButton());
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+      expect(find.bySemanticsLabel('Backup e dados'), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('opens the backup screen over the bottom bar; back returns', (
+      tester,
+    ) async {
+      await pumpHabloomApp(tester);
+
+      await tester.tap(settingsButton());
+      await settle(tester);
+
+      expect(find.byType(BackupScreen), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+
+      // The app bar's back arrow, as the user sees it.
+      expect(find.byType(BackButton), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await settle(tester);
+
+      expect(find.byType(BackupScreen), findsNothing);
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
     });
   });
 }

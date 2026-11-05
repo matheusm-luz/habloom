@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/app/app.dart';
 import 'package:habloom/app/theme/app_theme.dart';
@@ -9,6 +10,7 @@ import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/clock_provider.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 
+import 'fake_backup_files.dart';
 import 'fake_notifications_plugin.dart';
 import 'fake_reminders.dart';
 import 'provider_helpers.dart';
@@ -24,7 +26,8 @@ final defaultTestNow = DateTime(2026, 10, 15, 9);
 /// otherwise a [FixedClock] at [now] (or [defaultTestNow]).
 ///
 /// Notifications go to [reminderScheduler], [notificationAccess] and
-/// [notificationsPlugin] (fresh fakes, access granted, unless given).
+/// [notificationsPlugin] (fresh fakes, access granted, unless given); the
+/// backup file pickers to [backupFiles] (a fresh fake unless given).
 ///
 /// Returns the [ProviderContainer] so tests can inspect providers.
 Future<ProviderContainer> pumpHabloomApp(
@@ -36,6 +39,7 @@ Future<ProviderContainer> pumpHabloomApp(
   FakeReminderScheduler? reminderScheduler,
   FakeNotificationAccessGateway? notificationAccess,
   FakeNotificationsPlugin? notificationsPlugin,
+  FakeBackupFiles? backupFiles,
 }) async {
   final db = database ?? createTestDatabase();
   addTearDown(() => tester.runAsync(db.close));
@@ -55,6 +59,7 @@ Future<ProviderContainer> pumpHabloomApp(
           gateway: notificationAccess,
           plugin: notificationsPlugin,
         ),
+        ...fakeBackupOverrides(files: backupFiles),
       ],
       child: const HabloomApp(),
     ),
@@ -66,8 +71,8 @@ Future<ProviderContainer> pumpHabloomApp(
 
 /// Pumps [child] alone inside the app theme and localizations, in a
 /// [Scaffold], with a [ProviderScope] holding an in-memory database and a
-/// clock, and fake notifications as [pumpHabloomApp] has. For widget tests
-/// that do not need the router.
+/// clock, and fake notifications and backup files as [pumpHabloomApp] has,
+/// plus any extra [overrides]. For widget tests that do not need the router.
 Future<ProviderContainer> pumpInApp(
   WidgetTester tester,
   Widget child, {
@@ -77,6 +82,8 @@ Future<ProviderContainer> pumpInApp(
   AppDatabase? database,
   FakeReminderScheduler? reminderScheduler,
   FakeNotificationAccessGateway? notificationAccess,
+  FakeBackupFiles? backupFiles,
+  List<Override> overrides = const [],
 }) async {
   final db = database ?? createTestDatabase();
   addTearDown(() => tester.runAsync(db.close));
@@ -92,6 +99,8 @@ Future<ProviderContainer> pumpInApp(
           scheduler: reminderScheduler,
           gateway: notificationAccess,
         ),
+        ...fakeBackupOverrides(files: backupFiles),
+        ...overrides,
       ],
       child: MaterialApp(
         theme: buildAppTheme(),

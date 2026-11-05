@@ -2,10 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:habloom/features/backup/application/backup_providers.dart';
+import 'package:habloom/features/backup/domain/background_runner.dart';
+import 'package:habloom/features/backup/domain/backup_files.dart';
 import 'package:habloom/features/reminders/application/reminder_providers.dart';
 import 'package:habloom/features/reminders/data/local_notifications_scheduler.dart';
 import 'package:habloom/features/reminders/domain/reminder_scheduler.dart';
 
+import 'fake_backup_files.dart';
 import 'fake_notifications_plugin.dart';
 import 'fake_reminders.dart';
 
@@ -48,6 +52,18 @@ List<Override> fakeReminderOverrides({
   timeZoneRefresherProvider.overrideWithValue(
     refreshTimeZone ?? () async => false,
   ),
+];
+
+/// Overrides that keep the file picker plugin out of tests: the backup
+/// pickers are [files] (a fresh [FakeBackupFiles] that cancels a pick).
+/// Backup work runs inline unless [run] is given (e.g. `Isolate.run`), so
+/// widget tests need no real async for it.
+List<Override> fakeBackupOverrides({
+  BackupFiles? files,
+  BackgroundRunner run = runInline,
+}) => [
+  backupFilesProvider.overrideWithValue(files ?? FakeBackupFiles()),
+  backupRunnerProvider.overrideWithValue(run),
 ];
 
 /// Pumps the event queue until [condition] holds, so streams and listeners

@@ -1171,5 +1171,147 @@
   "reminderChannelDescription": "Avisos no horário que você escolheu para cada hábito.",
   "@reminderChannelDescription": {
     "description": "Notification channel description in the system settings."
+  },
+  "todayBackupButton": "Backup e dados",
+  "@todayBackupButton": {
+    "description": "Accessible label and tooltip of the settings icon in the Today header; opens the backup screen."
+  },
+  "backupTitle": "Backup e dados",
+  "@backupTitle": {
+    "description": "Backup screen app bar title."
+  },
+  "backupAutoTitle": "Backup automático",
+  "@backupAutoTitle": {
+    "description": "Title of the card explaining Android Auto Backup."
+  },
+  "backupAutoBody": "O Android pode guardar uma cópia do Habloom na sua conta Google e restaurá-la quando você trocar de celular. Isso é controlado nas configurações do sistema.",
+  "@backupAutoBody": {
+    "description": "Body of the Auto Backup card."
+  },
+  "backupManualTitle": "Backup manual",
+  "@backupManualTitle": {
+    "description": "Title of the card with export and import."
+  },
+  "backupManualBody": "Salve todos os seus hábitos e check-ins em um arquivo. Use-o para restaurar seus dados em outro celular.",
+  "@backupManualBody": {
+    "description": "Body of the manual backup card."
+  },
+  "backupLastExport": "Último backup: {date}",
+  "@backupLastExport": {
+    "description": "Date of the last successful export.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Local date of the export, medium format (e.g. 3 de nov. de 2026)."
+      }
+    }
+  },
+  "backupNeverExported": "Você ainda não exportou seus dados.",
+  "@backupNeverExported": {
+    "description": "Shown instead of the last export date before any export."
+  },
+  "backupExportButton": "Exportar dados",
+  "@backupExportButton": {
+    "description": "Primary button that exports everything to a file."
+  },
+  "backupImportButton": "Importar dados",
+  "@backupImportButton": {
+    "description": "Secondary button that imports a backup file."
+  },
+  "backupExporting": "Exportando dados",
+  "@backupExporting": {
+    "description": "Accessible label of the export button while exporting."
+  },
+  "backupImporting": "Importando dados",
+  "@backupImporting": {
+    "description": "Accessible label of the import button while importing."
+  },
+  "backupHabitCount": "{count, plural, =0{0 hábitos} =1{1 hábito} other{{count} hábitos}}",
+  "@backupHabitCount": {
+    "description": "Number of habits, used inside backupImportConfirmBody and backupImportSuccess. Uses =0 and =1, never one (pt 'one' also covers 0).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of habits (0 or more)."
+      }
+    }
+  },
+  "backupCheckInCount": "{count, plural, =0{0 check-ins} =1{1 check-in} other{{count} check-ins}}",
+  "@backupCheckInCount": {
+    "description": "Number of check-ins, used inside backupImportConfirmBody and backupImportSuccess. Uses =0 and =1, never one.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of check-ins (0 or more)."
+      }
+    }
+  },
+  "backupImportConfirmTitle": "Importar backup?",
+  "@backupImportConfirmTitle": {
+    "description": "Import confirmation dialog title."
+  },
+  "backupImportConfirmBody": "Backup de {date} com {habits} e {checkIns}. Os dados serão mesclados com os deste celular; o que for mais recente prevalece.",
+  "@backupImportConfirmBody": {
+    "description": "Import confirmation dialog body.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Local date the file was exported, medium format."
+      },
+      "habits": {
+        "type": "String",
+        "description": "backupHabitCount of the file's non-deleted habits."
+      },
+      "checkIns": {
+        "type": "String",
+        "description": "backupCheckInCount of the file's non-deleted check-ins."
+      }
+    }
+  },
+  "backupImportConfirmAction": "Importar",
+  "@backupImportConfirmAction": {
+    "description": "Import confirmation dialog action."
+  },
+  "backupExportSuccess": "Backup exportado.",
+  "@backupExportSuccess": {
+    "description": "Snackbar after a successful export."
+  },
+  "backupExportError": "Não foi possível exportar. Tente de novo.",
+  "@backupExportError": {
+    "description": "Snackbar when writing the export file fails."
+  },
+  "backupImportSuccess": "Backup importado: {habits} e {checkIns} atualizados.",
+  "@backupImportSuccess": {
+    "description": "Snackbar after an import that changed something.",
+    "placeholders": {
+      "habits": {
+        "type": "String",
+        "description": "backupHabitCount of habits inserted or replaced."
+      },
+      "checkIns": {
+        "type": "String",
+        "description": "backupCheckInCount of check-ins changed."
+      }
+    }
+  },
+  "backupImportUpToDate": "Seus dados já estavam atualizados.",
+  "@backupImportUpToDate": {
+    "description": "Snackbar after an import that changed nothing."
+  },
+  "backupImportErrorNotBackup": "Esse arquivo não é um backup do Habloom.",
+  "@backupImportErrorNotBackup": {
+    "description": "Import error: the file is not JSON or not a Habloom backup."
+  },
+  "backupImportErrorNewerVersion": "Esse backup foi feito por uma versão mais nova do Habloom. Atualize o app e tente de novo.",
+  "@backupImportErrorNewerVersion": {
+    "description": "Import error: the file's format version is newer than the app supports."
+  },
+  "backupImportErrorCorrupt": "Não foi possível ler esse backup. O arquivo pode estar corrompido.",
+  "@backupImportErrorCorrupt": {
+    "description": "Import error: a Habloom backup with an invalid record."
+  },
+  "backupImportErrorFailed": "Não foi possível importar. Tente de novo.",
+  "@backupImportErrorFailed": {
+    "description": "Import error: the picked file cannot be read, or the merge failed and was rolled back."
   }
 }

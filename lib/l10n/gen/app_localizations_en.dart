@@ -931,4 +931,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderChannelDescription =>
       'Alerts at the time you chose for each habit.';
+
+  @override
+  String get todayBackupButton => 'Backup and data';
+
+  @override
+  String get backupTitle => 'Backup and data';
+
+  @override
+  String get backupAutoTitle => 'Automatic backup';
+
+  @override
+  String get backupAutoBody =>
+      'Android can keep a copy of Habloom in your Google account and restore it when you change phones. This is controlled in the system settings.';
+
+  @override
+  String get backupManualTitle => 'Manual backup';
+
+  @override
+  String get backupManualBody =>
+      'Save all your habits and check-ins to a file. Use it to restore your data on another phone.';
+
+  @override
+  String backupLastExport(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get backupNeverExported => 'You haven\'t exported your data yet.';
+
+  @override
+  String get backupExportButton => 'Export data';
+
+  @override
+  String get backupImportButton => 'Import data';
+
+  @override
+  String get backupExporting => 'Exporting data';
+
+  @override
+  String get backupImporting => 'Importing data';
+
+  @override
+  String backupHabitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habits',
+      one: '1 habit',
+      zero: '0 habits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupCheckInCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count check-ins',
+      one: '1 check-in',
+      zero: '0 check-ins',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupImportConfirmTitle => 'Import backup?';
+
+  @override
+  String backupImportConfirmBody(String date, String habits, String checkIns) {
+    return 'Backup from $date with $habits and $checkIns. The data will be merged with this phone\'s; whatever is most recent wins.';
+  }
+
+  @override
+  String get backupImportConfirmAction => 'Import';
+
+  @override
+  String get backupExportSuccess => 'Backup exported.';
+
+  @override
+  String get backupExportError => 'Couldn\'t export. Try again.';
+
+  @override
+  String backupImportSuccess(String habits, String checkIns) {
+    return 'Backup imported: $habits and $checkIns updated.';
+  }
+
+  @override
+  String get backupImportUpToDate => 'Your data was already up to date.';
+
+  @override
+  String get backupImportErrorNotBackup => 'This file isn\'t a Habloom backup.';
+
+  @override
+  String get backupImportErrorNewerVersion =>
+      'This backup was made by a newer version of Habloom. Update the app and try again.';
+
+  @override
+  String get backupImportErrorCorrupt =>
+      'Couldn\'t read this backup. The file may be corrupted.';
+
+  @override
+  String get backupImportErrorFailed => 'Couldn\'t import. Try again.';
 }
