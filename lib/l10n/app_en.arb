@@ -191,5 +191,19 @@
   "backupImportErrorNotBackup": "This file isn't a Habloom backup.",
   "backupImportErrorNewerVersion": "This backup was made by a newer version of Habloom. Update the app and try again.",
   "backupImportErrorCorrupt": "Couldn't read this backup. The file may be corrupted.",
-  "backupImportErrorFailed": "Couldn't import. Try again."
+  "backupImportErrorFailed": "Couldn't import. Try again.",
+  "onboardingSkip": "Skip",
+  "onboardingStepLabel": "Step {step} of {total}",
+  "onboardingWelcomeTitle": "1% better every day",
+  "onboardingWelcomeBody": "Small actions, repeated every day, turn into big changes. Habloom helps you look after them.",
+  "onboardingWelcomeStart": "Get started",
+  "onboardingStreakTitle": "Your streak grows with you",
+  "onboardingStreakBody": "Every day you complete grows your streak. One bad day doesn't erase it all: the shield covers up to 1 miss at first, and gets stronger at 21 and 66 days in a row.",
+  "onboardingStreakContinue": "Continue",
+  "onboardingFirstHabitTitle": "Your first habit",
+  "onboardingFirstHabitSkip": "Skip for now",
+  "onboardingNotificationsTitle": "Want a reminder?",
+  "onboardingNotificationsBody": "We'll remind you at the time you choose, only on the habit's days. You can change this anytime.",
+  "onboardingNotificationsAllow": "Allow notifications",
+  "onboardingNotificationsLater": "Not now"
 }

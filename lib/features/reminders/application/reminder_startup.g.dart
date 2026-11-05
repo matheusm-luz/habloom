@@ -11,6 +11,9 @@ part of 'reminder_startup.dart';
 /// Starts the notification plugin in the app: registers the response
 /// handlers, (re)creates the channel in the device language and, on a cold
 /// start from a notification, handles that tap. The app watches it.
+///
+/// Resolves to whether a notification launched the app, so the launch route
+/// never shows the onboarding then (spec 008).
 
 @ProviderFor(reminderStartup)
 final reminderStartupProvider = ReminderStartupProvider._();
@@ -18,13 +21,19 @@ final reminderStartupProvider = ReminderStartupProvider._();
 /// Starts the notification plugin in the app: registers the response
 /// handlers, (re)creates the channel in the device language and, on a cold
 /// start from a notification, handles that tap. The app watches it.
+///
+/// Resolves to whether a notification launched the app, so the launch route
+/// never shows the onboarding then (spec 008).
 
 final class ReminderStartupProvider
-    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
-    with $FutureModifier<void>, $FutureProvider<void> {
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
   /// Starts the notification plugin in the app: registers the response
   /// handlers, (re)creates the channel in the device language and, on a cold
   /// start from a notification, handles that tap. The app watches it.
+  ///
+  /// Resolves to whether a notification launched the app, so the launch route
+  /// never shows the onboarding then (spec 008).
   ReminderStartupProvider._()
     : super(
         from: null,
@@ -41,13 +50,13 @@ final class ReminderStartupProvider
 
   @$internal
   @override
-  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
       $FutureProviderElement(pointer);
 
   @override
-  FutureOr<void> create(Ref ref) {
+  FutureOr<bool> create(Ref ref) {
     return reminderStartup(ref);
   }
 }
 
-String _$reminderStartupHash() => r'4c461676e12e1e50e1e4665df958804715e9caca';
+String _$reminderStartupHash() => r'a18aff7e5d07d21d86b1e97854734ae922eed6a2';

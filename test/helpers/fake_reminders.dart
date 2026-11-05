@@ -102,12 +102,22 @@ final class FakeReminderScheduler implements ReminderScheduler {
 /// A [NotificationAccessGateway] with a settable [state]. [request] counts
 /// the calls and moves [state] to [requestResult] when one is set.
 final class FakeNotificationAccessGateway implements NotificationAccessGateway {
-  new({this.state = NotificationAccess.granted, this.requestResult});
+  new({
+    this.state = NotificationAccess.granted,
+    this.requestResult,
+    this.runtimePermission = true,
+  });
 
   NotificationAccess state;
 
   /// What the next [request] calls leave [state] at; `null` keeps it.
   NotificationAccess? requestResult;
+
+  /// When set, [request] counts the call and throws it.
+  Exception? requestError;
+
+  /// What [hasRuntimePermission] returns (Android 13+ by default).
+  bool runtimePermission;
 
   int requestCount = 0;
   int openSettingsCount = 0;
@@ -118,8 +128,12 @@ final class FakeNotificationAccessGateway implements NotificationAccessGateway {
   @override
   Future<NotificationAccess> request() async {
     requestCount += 1;
+    if (requestError case final error?) throw error;
     return state = requestResult ?? state;
   }
+
+  @override
+  Future<bool> hasRuntimePermission() async => runtimePermission;
 
   @override
   Future<void> openSettings() async => openSettingsCount += 1;

@@ -189,6 +189,7 @@ void main() {
       expect(find.byType(TodayScreen), findsOneWidget);
     });
 
+    // The launch screen waits for the plugin (spec 008), then Today opens.
     testWidgets('a cold start from a body tap lands on Today', (tester) async {
       final plugin = FakeNotificationsPlugin()
         ..launchDetails = const NotificationAppLaunchDetails(
@@ -197,7 +198,6 @@ void main() {
         )
         ..launchGate = Completer<void>();
       await pumpHabloomApp(tester, notificationsPlugin: plugin);
-      await openAgenda(tester);
       expect(find.byType(TodayScreen), findsNothing);
 
       plugin.launchGate!.complete();

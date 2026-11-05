@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:habloom/app/home_shell.dart';
+import 'package:habloom/app/launch_screen.dart';
 import 'package:habloom/features/backup/presentation/backup_screen.dart';
 import 'package:habloom/features/habits/presentation/agenda_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_detail_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/metrics_screen.dart';
+import 'package:habloom/features/habits/presentation/onboarding_screen.dart';
 import 'package:habloom/features/habits/presentation/today_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -16,6 +18,12 @@ part 'router.g.dart';
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
 abstract final class AppRoutes {
+  /// The launch screen: decides between Today and the onboarding (spec 008).
+  static const start = '/start';
+
+  /// The first-run flow, outside the shell (no bottom bar).
+  static const onboarding = '/onboarding';
+
   static const today = '/today';
   static const agenda = '/agenda';
   static const metrics = '/metrics';
@@ -83,8 +91,18 @@ List<RouteBase> _habitRoutes() => [
 GoRouter router(Ref ref) {
   final router = GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: AppRoutes.today,
+    initialLocation: AppRoutes.start,
     routes: [
+      // Leaving either uses `go`, which replaces the whole stack: back on
+      // Today then closes the app (spec 008 AC10).
+      GoRoute(
+        path: AppRoutes.start,
+        builder: (context, state) => const LaunchScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             HomeShell(navigationShell: navigationShell),

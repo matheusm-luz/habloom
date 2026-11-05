@@ -68,8 +68,11 @@ Writes go through `AppSettingsStore` (`core/settings/`): an existing key keeps i
 | Key | Value | Since |
 |---|---|---|
 | `backup.lastExportAt` | JSON string, the UTC instant of the last successful export (`"2026-11-03T12:00:00.000Z"`); the screen shows its local date. Not exported: a backup restored on another phone does not claim that phone exported it. It does travel with Android Auto Backup, being in the same database file. | v5 (spec 007) |
+| `onboarding.progress` | JSON object: `{"status":"inProgress","step":"welcome"\|"streakShield"\|"firstHabit"\|"notifications","permissionRequested":false}` or `{"status":"done"}`. Missing or malformed reads as "not started". `permissionRequested` records that the habit form already asked for the notification permission, so the Notifications step is skipped after a resume. Device-local: not exported, and an import leaves it unchanged. It travels with Android Auto Backup, being in the same database file. | v5 (spec 008) |
 
-Planned keys: onboarding done, first weekday, notification preferences.
+Planned keys: first weekday, notification preferences.
+
+"Not started" also needs the `habits` table to be empty, soft-deleted rows included: `HabitRepository.hasAnyRow()` answers that yes/no question without exposing tombstones (spec 008).
 
 ## Derived (not stored)
 

@@ -35,6 +35,22 @@ void main() {
     expect(find.text('Seu progresso'), findsNothing);
   });
 
+  group('spec 008 onboarding', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    test('onboardingStepLabel', () {
+      expect(pt.onboardingStepLabel(2, 4), 'Passo 2 de 4');
+      expect(pt.onboardingStepLabel(3, 3), 'Passo 3 de 3');
+      expect(en.onboardingStepLabel(2, 4), 'Step 2 of 4');
+    });
+
+    test('the percent sign survives ICU', () {
+      expect(pt.onboardingWelcomeTitle, '1% melhor a cada dia');
+      expect(en.onboardingWelcomeTitle, '1% better every day');
+    });
+  });
+
   group('spec 002 plurals', () {
     final pt = lookupAppLocalizations(const Locale('pt'));
     final en = lookupAppLocalizations(const Locale('en'));

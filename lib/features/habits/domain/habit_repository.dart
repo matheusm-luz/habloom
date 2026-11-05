@@ -53,6 +53,10 @@ abstract interface class HabitRepository {
   /// is then left out of [watchAll] and [watchById].
   Future<void> softDelete(String id);
 
+  /// Whether any habit row exists, archived and soft-deleted included.
+  /// Tells a device that already has data from a fresh install.
+  Future<bool> hasAnyRow();
+
   /// Rewrites the order: [ids] must hold every non-deleted habit id, and each
   /// habit gets its index as `sort_order`. Runs in one transaction.
   Future<void> saveOrder(List<String> ids);

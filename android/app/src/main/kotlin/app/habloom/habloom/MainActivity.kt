@@ -10,12 +10,15 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Tells a notification permission that can still be requested from one
-        // that only the system settings can grant (spec 006). The plugin has no
-        // call for this.
+        // that only the system settings can grant (spec 006), and whether the
+        // OS has a runtime permission at all (spec 008). The plugin has no call
+        // for either.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "canAskAgain" -> result.success(canAskAgain())
+                    "hasRuntimePermission" ->
+                        result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
                     else -> result.notImplemented()
                 }
             }

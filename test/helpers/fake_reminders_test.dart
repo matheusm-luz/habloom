@@ -77,6 +77,20 @@ void main() {
       expect(gateway.requestCount, 2);
     });
 
+    test('hasRuntimePermission is true by default and settable', () async {
+      final gateway = FakeNotificationAccessGateway();
+      expect(await gateway.hasRuntimePermission(), isTrue);
+      gateway.runtimePermission = false;
+      expect(await gateway.hasRuntimePermission(), isFalse);
+    });
+
+    test('request throws the scripted error and still counts', () async {
+      final gateway = FakeNotificationAccessGateway()
+        ..requestError = Exception('boom');
+      await expectLater(gateway.request(), throwsException);
+      expect(gateway.requestCount, 1);
+    });
+
     test('openSettings counts calls', () async {
       final gateway = FakeNotificationAccessGateway();
       await gateway.openSettings();

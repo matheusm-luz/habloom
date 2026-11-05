@@ -55,6 +55,19 @@ final class PlatformNotificationAccess implements NotificationAccessGateway {
     return await current();
   }
 
+  /// `false` when the platform call fails: the Notifications step of the
+  /// onboarding is then skipped, the safe side.
+  @override
+  Future<bool> hasRuntimePermission() async {
+    try {
+      return await channel.invokeMethod<bool>('hasRuntimePermission') ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   @override
   Future<void> openSettings() async {
     try {

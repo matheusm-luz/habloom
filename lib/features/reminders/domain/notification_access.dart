@@ -21,4 +21,9 @@ abstract interface class NotificationAccessGateway {
 
   /// Opens the app's notification settings.
   Future<void> openSettings();
+
+  /// Whether the OS has a runtime notification permission that the app can
+  /// ask for (Android 13+). Before it, notifications are on unless turned off
+  /// in the settings, and there is no dialog to show.
+  Future<bool> hasRuntimePermission();
 }

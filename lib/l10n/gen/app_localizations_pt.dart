@@ -1036,4 +1036,51 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get backupImportErrorFailed =>
       'Não foi possível importar. Tente de novo.';
+
+  @override
+  String get onboardingSkip => 'Pular';
+
+  @override
+  String onboardingStepLabel(int step, int total) {
+    return 'Passo $step de $total';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => '1% melhor a cada dia';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Pequenas ações, repetidas todos os dias, viram grandes mudanças. O Habloom ajuda você a cuidar delas.';
+
+  @override
+  String get onboardingWelcomeStart => 'Começar';
+
+  @override
+  String get onboardingStreakTitle => 'Sua sequência cresce com você';
+
+  @override
+  String get onboardingStreakBody =>
+      'Cada dia cumprido aumenta sua sequência. Um dia ruim não apaga tudo: o escudo segura até 1 falta no começo, e fica mais forte com 21 e 66 dias seguidos.';
+
+  @override
+  String get onboardingStreakContinue => 'Continuar';
+
+  @override
+  String get onboardingFirstHabitTitle => 'Seu primeiro hábito';
+
+  @override
+  String get onboardingFirstHabitSkip => 'Pular por agora';
+
+  @override
+  String get onboardingNotificationsTitle => 'Quer um lembrete?';
+
+  @override
+  String get onboardingNotificationsBody =>
+      'Avisamos no horário que você escolher, só nos dias do hábito. Você pode mudar isso quando quiser.';
+
+  @override
+  String get onboardingNotificationsAllow => 'Permitir notificações';
+
+  @override
+  String get onboardingNotificationsLater => 'Agora não';
 }

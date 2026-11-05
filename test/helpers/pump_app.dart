@@ -8,6 +8,7 @@ import 'package:habloom/core/db/app_database.dart';
 import 'package:habloom/core/db/app_database_provider.dart';
 import 'package:habloom/core/time/clock.dart';
 import 'package:habloom/core/time/clock_provider.dart';
+import 'package:habloom/features/onboarding/domain/onboarding_progress.dart';
 import 'package:habloom/l10n/gen/app_localizations.dart';
 
 import 'fake_backup_files.dart';
@@ -29,6 +30,10 @@ final defaultTestNow = DateTime(2026, 10, 15, 9);
 /// [notificationsPlugin] (fresh fakes, access granted, unless given); the
 /// backup file pickers to [backupFiles] (a fresh fake unless given).
 ///
+/// [onboarding] is stored before the first frame: [OnboardingDone] by
+/// default, so the app opens Today; `null` leaves it unset, as on a fresh
+/// install (spec 008).
+///
 /// Returns the [ProviderContainer] so tests can inspect providers.
 Future<ProviderContainer> pumpHabloomApp(
   WidgetTester tester, {
@@ -40,9 +45,11 @@ Future<ProviderContainer> pumpHabloomApp(
   FakeNotificationAccessGateway? notificationAccess,
   FakeNotificationsPlugin? notificationsPlugin,
   FakeBackupFiles? backupFiles,
+  OnboardingProgress? onboarding = const OnboardingDone(),
 }) async {
   final db = database ?? createTestDatabase();
   addTearDown(() => tester.runAsync(db.close));
+  await tester.runAsync(() => seedOnboardingProgress(db, onboarding));
 
   tester.platformDispatcher.localesTestValue = [deviceLocale];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
