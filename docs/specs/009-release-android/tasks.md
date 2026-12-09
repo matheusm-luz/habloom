@@ -78,7 +78,7 @@ Blocking inputs from the product owner: the contact email (T25, T29) and the art
 
 ## Android project
 
-- [ ] T14. Application id `app.habloom` and version (AC11, identity part)
+- [x] T14. Application id `app.habloom` and version (AC11, identity part)
   - Do: write `test/android/signing_config_test.dart` first (reads `android/app/build.gradle.kts` as text): `namespace = "app.habloom"`, `applicationId = "app.habloom"`, `versionCode = flutter.versionCode`, `versionName = flutter.versionName`. Write `test/app/pubspec_version_test.dart` first: `pubspec.yaml` `version` matches `^\d+\.\d+\.\d+\+\d+$` and is `1.0.0+1`. Change `build.gradle.kts`, move `MainActivity.kt` to `android/app/src/main/kotlin/app/habloom/MainActivity.kt` with `package app.habloom` (method channel name unchanged), and update the path comment in `res/xml/backup_rules.xml`. The iOS bundle id stays as is (Phase 2).
   - Verify: `flutter test test/android/ test/app/pubspec_version_test.dart` passes; `rg "app\.habloom\.habloom" android lib test` finds nothing; `flutter build apk --debug` exits 0 and `flutter run` on an emulator opens the app with working reminders (channel still answers).
 
