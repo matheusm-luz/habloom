@@ -1100,11 +1100,11 @@ abstract class AppLocalizations {
   /// **'Avisos no horário que você escolheu para cada hábito.'**
   String get reminderChannelDescription;
 
-  /// Accessible label and tooltip of the settings icon in the Today header; opens the backup screen.
+  /// Accessible label and tooltip of the settings icon in the Today header; opens the Settings screen.
   ///
   /// In pt, this message translates to:
-  /// **'Backup e dados'**
-  String get todayBackupButton;
+  /// **'Configurações'**
+  String get todaySettingsButton;
 
   /// Backup screen app bar title.
   ///
@@ -1333,6 +1333,72 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Agora não'**
   String get onboardingNotificationsLater;
+
+  /// Settings screen: app bar title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações'**
+  String get settingsTitle;
+
+  /// Settings screen: row that opens the Backup screen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup e dados'**
+  String get settingsBackupRow;
+
+  /// Settings screen: subtitle of the Backup row.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar e importar seus hábitos'**
+  String get settingsBackupSubtitle;
+
+  /// Settings screen: row that opens the About screen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre o Habloom'**
+  String get settingsAboutRow;
+
+  /// About screen: app bar title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre o Habloom'**
+  String get aboutTitle;
+
+  /// About screen: tagline under the logo.
+  ///
+  /// In pt, this message translates to:
+  /// **'1% melhor a cada dia'**
+  String get aboutTagline;
+
+  /// About screen: installed version, e.g. 'Versão 1.0.0 (1)'.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão {name} ({code})'**
+  String aboutVersion(String name, int code);
+
+  /// About screen: row that opens the privacy policy in the browser.
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de privacidade'**
+  String get aboutPrivacyPolicy;
+
+  /// About screen: accessibility hint of the privacy policy row.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abre no navegador'**
+  String get aboutPrivacyPolicyHint;
+
+  /// About screen: row that opens the open-source licenses list.
+  ///
+  /// In pt, this message translates to:
+  /// **'Licenças de código aberto'**
+  String get aboutLicenses;
+
+  /// About screen: snack bar shown when no app can open the privacy policy link.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir o link.'**
+  String get aboutLinkError;
 }
 
 class _AppLocalizationsDelegate

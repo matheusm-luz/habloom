@@ -26,7 +26,9 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpHabloomApp(tester, backupFiles: files);
-    await tester.tap(find.bySemanticsLabel('Backup e dados'));
+    await tester.tap(find.bySemanticsLabel('Configurações'));
+    await settle(tester);
+    await tester.tap(find.text('Backup e dados'));
     await settle(tester);
     expect(find.byType(BackupScreen), findsOneWidget);
   }
@@ -39,7 +41,7 @@ void main() {
   bool enabled(WidgetTester tester, String label) =>
       tester.widget<ButtonStyleButton>(button(label)).onPressed != null;
 
-  testWidgets('the Today header icon is labelled "Backup e dados"', (
+  testWidgets('the Today header icon is labelled "Configurações"', (
     tester,
   ) async {
     final handle = tester.ensureSemantics();
@@ -52,8 +54,8 @@ void main() {
     expect(
       tester.getSemantics(icon),
       matchesSemantics(
-        label: 'Backup e dados',
-        tooltip: 'Backup e dados',
+        label: 'Configurações',
+        tooltip: 'Configurações',
         isButton: true,
         hasEnabledState: true,
         isEnabled: true,

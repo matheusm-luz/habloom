@@ -933,7 +933,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Avisos no horário que você escolheu para cada hábito.';
 
   @override
-  String get todayBackupButton => 'Backup e dados';
+  String get todaySettingsButton => 'Configurações';
 
   @override
   String get backupTitle => 'Backup e dados';
@@ -1083,4 +1083,39 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onboardingNotificationsLater => 'Agora não';
+
+  @override
+  String get settingsTitle => 'Configurações';
+
+  @override
+  String get settingsBackupRow => 'Backup e dados';
+
+  @override
+  String get settingsBackupSubtitle => 'Exportar e importar seus hábitos';
+
+  @override
+  String get settingsAboutRow => 'Sobre o Habloom';
+
+  @override
+  String get aboutTitle => 'Sobre o Habloom';
+
+  @override
+  String get aboutTagline => '1% melhor a cada dia';
+
+  @override
+  String aboutVersion(String name, int code) {
+    return 'Versão $name ($code)';
+  }
+
+  @override
+  String get aboutPrivacyPolicy => 'Política de privacidade';
+
+  @override
+  String get aboutPrivacyPolicyHint => 'Abre no navegador';
+
+  @override
+  String get aboutLicenses => 'Licenças de código aberto';
+
+  @override
+  String get aboutLinkError => 'Não foi possível abrir o link.';
 }

@@ -41,12 +41,12 @@ class TodayHeader extends ConsumerWidget {
       children: [
         Expanded(child: _texts(context, l10n, today, dayPart)),
         IconButton(
-          tooltip: l10n.todayBackupButton,
+          tooltip: l10n.todaySettingsButton,
           color: context.habloomColors.textSecondary,
-          onPressed: () => unawaited(context.push(AppRoutes.backup)),
+          onPressed: () => unawaited(context.push(AppRoutes.settings)),
           icon: Icon(
             LucideIcons.settings,
-            semanticLabel: l10n.todayBackupButton,
+            semanticLabel: l10n.todaySettingsButton,
           ),
         ),
       ],

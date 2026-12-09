@@ -933,7 +933,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Alerts at the time you chose for each habit.';
 
   @override
-  String get todayBackupButton => 'Backup and data';
+  String get todaySettingsButton => 'Settings';
 
   @override
   String get backupTitle => 'Backup and data';
@@ -1081,4 +1081,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingNotificationsLater => 'Not now';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsBackupRow => 'Backup and data';
+
+  @override
+  String get settingsBackupSubtitle => 'Export and import your habits';
+
+  @override
+  String get settingsAboutRow => 'About Habloom';
+
+  @override
+  String get aboutTitle => 'About Habloom';
+
+  @override
+  String get aboutTagline => '1% better every day';
+
+  @override
+  String aboutVersion(String name, int code) {
+    return 'Version $name ($code)';
+  }
+
+  @override
+  String get aboutPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get aboutPrivacyPolicyHint => 'Opens in the browser';
+
+  @override
+  String get aboutLicenses => 'Open-source licenses';
+
+  @override
+  String get aboutLinkError => 'Couldn\'t open the link.';
 }

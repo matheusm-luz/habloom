@@ -52,6 +52,26 @@ void main() {
     expect(element, contains('android:exported="false"'));
   });
 
+  test('can see browsers on Android 11+ (spec 009, AC7)', () {
+    final queries = RegExp(r'<queries>[\s\S]*?</queries>')
+        .firstMatch(manifest)
+        ?.group(0);
+    expect(queries, isNotNull);
+    final intents = RegExp(r'<intent>[\s\S]*?</intent>')
+        .allMatches(queries!)
+        .map((m) => m.group(0)!);
+    expect(
+      intents.any(
+        (intent) =>
+            intent.contains(
+              '<action android:name="android.intent.action.VIEW"',
+            ) &&
+            intent.contains('<data android:scheme="https"'),
+      ),
+      isTrue,
+    );
+  });
+
   test('ships the notification small icon', () {
     expect(
       File('android/app/src/main/res/drawable/ic_stat_habloom.xml')
