@@ -128,9 +128,9 @@ final class MetricsChartStyle {
   );
 }
 
-/// Draws the "Desempenho geral" chart: guide lines at 50% and 100% with
-/// their labels, the baseline, and per segment the area and the line, then
-/// a dot per point with the last one emphasised. A lone point between gaps
+/// Draws the "Desempenho geral" chart: guide lines at 50% and 100%, the
+/// baseline, per segment the area and the line, the guide labels over them,
+/// then a dot per point with the last one emphasised. A lone point between gaps
 /// is a dot only.
 class MetricsChartPainter extends CustomPainter {
   const new({required this.percents, required this.style});
@@ -160,9 +160,6 @@ class MetricsChartPainter extends CustomPainter {
         ..color = style.baseline
         ..strokeWidth = 1,
     );
-    _paintLabel(canvas, size, style.fullLabel, geometry.fullY);
-    _paintLabel(canvas, size, style.halfLabel, geometry.halfY);
-
     final area = Paint()..color = style.area;
     final line = Paint()
       ..color = style.line
@@ -173,17 +170,23 @@ class MetricsChartPainter extends CustomPainter {
     for (final segment in geometry.segments) {
       if (segment.length < 2) continue;
       final path = Path()..addPolygon(segment, false);
+      // One subpath: baseline under the first point, the points, baseline
+      // under the last point. (`addPolygon` would start a subpath of its own
+      // and close back to the first point instead of the baseline.)
+      final fill = Path()..moveTo(segment.first.dx, geometry.baselineY);
+      for (final point in segment) {
+        fill.lineTo(point.dx, point.dy);
+      }
+      fill
+        ..lineTo(segment.last.dx, geometry.baselineY)
+        ..close();
       canvas
-        ..drawPath(
-          Path()
-            ..moveTo(segment.first.dx, geometry.baselineY)
-            ..addPolygon(segment, false)
-            ..lineTo(segment.last.dx, geometry.baselineY)
-            ..close(),
-          area,
-        )
+        ..drawPath(fill, area)
         ..drawPath(path, line);
     }
+    // Over the area, so a full chart does not hide them.
+    _paintLabel(canvas, size, style.fullLabel, geometry.fullY);
+    _paintLabel(canvas, size, style.halfLabel, geometry.halfY);
 
     final dotFill = Paint()..color = style.dotFill;
     final dotStroke = Paint()
