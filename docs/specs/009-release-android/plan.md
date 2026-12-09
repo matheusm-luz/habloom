@@ -172,6 +172,17 @@ Dev-only, from the SDK, nothing to fetch: none needed (the generators use `flutt
 
 Generators (`flutter test tool/brand`, `flutter test tool/store`) are not part of `flutter test`. Their outputs are checked by the unit tests above, and the release guide says when to re-run them (geometry, colour, copy or screen changes).
 
+## Deviations found during implementation
+
+- **Test-only dev dependencies.** `url_launcher_link_opener_test.dart` fakes `UrlLauncherPlatform`, so `url_launcher_platform_interface` and `plugin_platform_interface` (both already transitive through `url_launcher`) are declared as dev dependencies; `depend_on_referenced_packages` requires it.
+- **`appVersionProvider` never retries.** Riverpod 3 retries a failed provider, which would put About's version line back into "loading" instead of hiding it. The provider uses `retry: noRetry`.
+- **`SettingsRow` takes a `SettingsRowKind`** (`screen` → chevron, `external` → external-link icon) instead of a trailing icon.
+- **`tool/brand/brand_vectors.dart`** lists the four generated drawables (name → XML), shared by the generator and `test/android/brand_vectors_test.dart`. `.gitattributes` pins them to LF so the byte-for-byte check holds on any checkout.
+- **Generators turn real shadows on.** `flutter_test` draws elevation as a solid outline (`debugDisableShadows`); the screenshot generator switches it off for its captures and restores it before each test ends.
+- **The onboarding screenshot uses an empty database**: with habits stored, the launch rules (spec 008) skip the onboarding.
+- **Metrics chart bug (spec 005) fixed.** Generating the Metrics screenshot showed the "Desempenho geral" area closing back to the first point (a triangle) and covering the 50% label. The area is now one subpath down to the baseline and the guide labels are painted over it (`metrics_chart_painter.dart`, with tests).
+- **Icon outline, for the artwork review (T20).** As planned, the vector foreground uses only the petal and centre colours; the PNGs (legacy mipmaps, store icon, feature graphics) are rendered from `FlowerIcon`, which also draws the `flameDeep` outline. The product owner decides in T20 whether the foreground gets the outline too.
+
 ## Risks and mitigations
 
 - **Policy in a second repository.** It can drift from the app's real behaviour, and CI here cannot see it. Mitigation: the release guide runs `tool/check_privacy_policy.dart` and re-reads the policy against the Data safety answers before every upload that changes data handling. Creating the public repository is an outward-facing step the maintainer confirms in its task.

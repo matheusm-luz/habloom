@@ -22,6 +22,7 @@ Phase 0: the Flutter foundation is being built in [spec 000](docs/specs/000-proj
 | Architecture, data model, stack, testing | [docs/architecture/](docs/architecture/) |
 | Architecture Decision Records | [docs/adr/](docs/adr/) |
 | Feature specs (SDD) | [docs/specs/](docs/specs/) |
+| Android release (signing, version, Play Console) | [docs/release/android-release.md](docs/release/android-release.md) |
 
 ## Getting started
 

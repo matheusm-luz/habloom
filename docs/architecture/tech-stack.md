@@ -21,6 +21,8 @@
 | `fl_chart` | Line/bar charts | |
 | `flutter_local_notifications` (22.3), `timezone` (0.11), `flutter_timezone` (5.1) | Local reminders (spec 006): one-shot inexact notifications in local wall-clock time, the "Marcar como feito" action in a background isolate, boot rescheduling. The plugin needs Android core library desugaring (`desugar_jdk_libs` 2.1.5 in `android/app/build.gradle.kts`) | |
 | `lucide_icons_flutter` | Stroke icon set | |
+| `package_info_plus` (10.2) | About (spec 009): the installed `versionName` / `versionCode`, behind `AppInfoSource` | |
+| `url_launcher` (6.3) | About (spec 009): opens the privacy policy in the browser (`LaunchMode.externalApplication`), behind `LinkOpener`; a `false` result or `PlatformException` shows "Não foi possível abrir o link." | |
 | `file_picker` (13.3) | Backup export/import (spec 007): `FilePicker.saveFile` ("save as" through the Android Storage Access Framework, so it reaches local storage and Drive with no storage permission) and `FilePicker.pickFile` + `PlatformFile.readAsBytes`. `path_provider` and `share_plus` are not used: the picker writes and reads the chosen location, and there is no share sheet | |
 
 ## Dev dependencies
@@ -33,6 +35,7 @@
 | `riverpod_generator`, `riverpod_lint` | Provider codegen + lint rules (see [Lints](#lints)) |
 | `very_good_analysis` | Strict lint rules |
 | `mocktail` | Mocks/fakes |
+| `plugin_platform_interface`, `url_launcher_platform_interface` | Test only: fake `UrlLauncherPlatform` in `url_launcher_link_opener_test.dart` (both already come with `url_launcher`; declared so the test may import them) |
 | `alchemist` (or built-in `matchesGoldenFile`) | Golden tests |
 | `integration_test` (SDK) | End-to-end tests |
 
