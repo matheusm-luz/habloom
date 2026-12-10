@@ -37,7 +37,7 @@ keyPassword=<key password>
 
 Record **locations only** here, never a password or the file itself.
 
-- Keystore: _to be recorded by the maintainer when the key is created (T28)._
+- Keystore: _to be recorded by the maintainer when the key is created (spec 010, T1)._
 - Offline backup of the keystore **and** both passwords: _to be recorded by the maintainer (for example a password manager entry plus an encrypted USB drive kept off the development machine)._
 
 Make the offline backup **before** the first upload. If the upload key is lost, Play App Signing allows a key reset through Play Console support, but releases stop until it is done.

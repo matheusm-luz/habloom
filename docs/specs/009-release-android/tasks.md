@@ -8,9 +8,9 @@ Order note: the code part follows the usual order: core geometry → domain → 
 
 No schema change: the database stays at v5 and there is no migration task.
 
-Blocking inputs from the product owner: the artwork approval (T20, given on 2026-12-10) and the upload key (T28). Code tasks T1–T24 do not wait for them.
+Blocking input from the product owner: the artwork approval (T20, given on 2026-12-10). Code tasks T1–T24 do not wait for it.
 
-Split on 2026-12-10: T25 and T29–T31 (policy site, Play Console, internal testing uploads) moved to [spec 010](../010-play-internal-testing/tasks.md) as T1–T4. Their numbers stay here so references keep working.
+Split on 2026-12-10: T28 (release-signed device check) and T25, T29–T31 (policy site, Play Console, internal testing uploads) moved to [spec 010](../010-play-internal-testing/tasks.md) as T1–T5. Their numbers stay here so references keep working.
 
 ## Core and domain (pure Dart, test first)
 
@@ -131,7 +131,7 @@ Split on 2026-12-10: T25 and T29–T31 (policy site, Play Console, internal test
   - Do: write `test/tool/check_privacy_policy_test.dart` first with HTML fixtures under `test/tool/fixtures/privacy/`: valid pt + en pair passes; wrong `lang` (`pt-BR` / `en`) fails; missing `mailto:`, different `mailto:` on the two pages, or a placeholder (`TODO`, `example.com`, `{{`) fails; missing cross-link between the two languages fails; the checker reports which rule failed. Implement `tool/check_privacy_policy.dart` with the rules in a pure function and the HTTP fetch (status 200, URLs from `privacyPolicyUrl`) in `main` only.
   - Verify: `flutter test test/tool/check_privacy_policy_test.dart` passes.
 
-- T25. Public policy site `habloom-site` (AC13, publishing part): **moved to spec 010, T1.**
+- T25. Public policy site `habloom-site` (AC13, publishing part): **moved to spec 010, T2.**
 
 ## Docs
 
@@ -143,20 +143,18 @@ Split on 2026-12-10: T25 and T29–T31 (policy site, Play Console, internal test
   - Do: `docs/architecture/overview.md`: folder tree (`features/settings`, `tool/brand`, `tool/store`, `store/`, the policy in `habloom-site`), platform notes (application id `app.habloom`, release signing and the fail-fast check, launch screen, adaptive icon generated from `FlowerGeometry`). `docs/architecture/tech-stack.md`: `package_info_plus` and `url_launcher` rows. `README.md`: link to the release guide. `docs/specs/README.md`: spec 009 status → In progress. Update `plan.md` where the implementation deviated.
   - Verify: links resolve (open each changed doc); docs describe what the code actually does.
 
-## Manual checks and release (in place of goldens / integration)
+## Manual checks and release (moved to spec 010)
 
-- [ ] T28. Device check of a release-signed build (AC1, AC2, AC3, AC4, AC6, AC7, AC8, AC11)
-  - Do: create the upload keystore and `key.properties` per the guide (and its offline backup), build `flutter build appbundle --release`, and install it with `bundletool`. Emulators API 24, 26, 30, 31 and 34 plus one physical device: launcher icon and label "Habloom" under the masks, themed icon on API 34 (AC1, AC2); cold start screen recording with no white frame, then onboarding or Today (AC3); a reminder shows the flower small icon (AC4); About shows "Versão 1.0.0 (1)" (AC6); the browser opens the pt-BR and the en-US policy URL (AC7; the pages go live in spec 010, so a GitHub 404 page is expected); licenses list shows both fonts (AC8). Check the bundle with `keytool -printcert -jarfile` (upload key fingerprint) and `bundletool dump manifest` (`app.habloom`, `1`, `1.0.0`) (AC11).
-  - Verify: findings, recordings and command output noted in the PR description; any fix made with tests.
+- T28. Device check of a release-signed build (AC1, AC2, AC3, AC4, AC6, AC7, AC8, AC11): **moved to spec 010, T1.**
 
-- T29. Play Console: app, listing and app content: **moved to spec 010, T2.**
+- T29. Play Console: app, listing and app content: **moved to spec 010, T3.**
 
-- T30. First upload: 1.0.0 (1) to internal testing: **moved to spec 010, T3.**
+- T30. First upload: 1.0.0 (1) to internal testing: **moved to spec 010, T4.**
 
-- T31. Update upload: 1.0.1 (2): **moved to spec 010, T4.**
+- T31. Update upload: 1.0.1 (2): **moved to spec 010, T5.**
 
 ## Final
 
 - [ ] T32. Final: run `/verify 009`, check all acceptance criteria in spec.md, update docs and statuses.
-  - Do: run the full quality gate plus `dart run build_runner build -d && flutter gen-l10n && git diff --exit-code` (generated code up to date), `flutter test tool/brand && git diff --exit-code android/ store/` (vectors stable), `flutter build apk --debug` without `key.properties`, and paste the output. Walk through AC1–AC12, AC14 and AC19 (AC13 and AC15–AC18 moved to spec 010) against the tests above and the T20 and T28 records. Tick the ACs in spec.md and set spec and index status to Done.
+  - Do: run the full quality gate plus `dart run build_runner build -d && flutter gen-l10n && git diff --exit-code` (generated code up to date), `flutter test tool/brand && git diff --exit-code android/ store/` (vectors stable), `flutter build apk --debug` without `key.properties`, and paste the output. Walk through AC1–AC12, AC14 and AC19 (AC13 and AC15–AC18 moved to spec 010) against the tests above, the T14 emulator check and the T20 record; for AC1–AC4, AC6 and AC11 check the repository and test part (the device part is spec 010 AC8). Tick the ACs in spec.md and set spec and index status to Done.
   - Verify: `/verify 009` report with real command outputs; every AC ticked.
