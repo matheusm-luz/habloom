@@ -41,7 +41,7 @@ Templates: [_template/](_template/).
 | [001-habits-and-today](001-habits-and-today/spec.md) | Done |
 | [002-checkins-streaks-shield](002-checkins-streaks-shield/spec.md) | Done |
 | [003-habit-detail](003-habit-detail/spec.md) | Done |
-| [004-agenda-garden](004-agenda-garden/spec.md) | In progress |
+| [004-agenda-garden](004-agenda-garden/spec.md) | Done |
 | [005-metrics](005-metrics/spec.md) | Done |
 | [006-reminders](006-reminders/spec.md) | Done |
 | [007-backup](007-backup/spec.md) | Done |

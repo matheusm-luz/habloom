@@ -12,7 +12,7 @@ Habloom is a habits and routines app. People create good habits, check them off 
 
 Phase 1: MVP (Android). See the [roadmap](docs/product/roadmap.md) and the [spec index](docs/specs/README.md#index).
 
-- **Built:** habits and Today, check-ins with streaks and shield, habit detail, agenda garden, metrics, reminders, backup export/import and first-run onboarding (specs 000–008). Spec 004 still awaits its emulator check.
+- **Built:** habits and Today, check-ins with streaks and shield, habit detail, agenda garden, metrics, reminders, backup export/import and first-run onboarding (specs 000–008).
 - **In progress:** [spec 009](docs/specs/009-release-android/spec.md), the Android release: settings and about screens, app identity and signing, launcher icon and launch screen, Play Store listing, privacy policy, and the first upload to the internal testing track.
 
 ## Documentation map

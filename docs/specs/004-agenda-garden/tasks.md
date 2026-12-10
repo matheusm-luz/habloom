@@ -125,6 +125,6 @@ No task: no schema change, no new DAO or repository method (plan › Data model 
   - Do: `docs/architecture/overview.md`: rule 8 (Agenda screen in `habits/presentation`, logic in `agenda/domain` + `agenda/application`, detail routes under both branches) and the folder sketch. `docs/architecture/data-model.md`: "Derived" table (daily progress stays in `habits/domain`; garden level in `agenda/domain/garden_level.dart`; per-date progress and flowered days in `agenda_page.dart`). `docs/design/design-system.md`: the three garden tokens and the outside-ring rule. `docs/specs/README.md`: spec 004 status → In progress. Update `plan.md` where the implementation deviated.
   - Verify: links resolve (open each changed doc); docs describe what the code actually does.
 
-- [ ] T26. Final: run `/verify 004`, check all acceptance criteria in spec.md, update docs and statuses.
+- [x] T26. Final: run `/verify 004`, check all acceptance criteria in spec.md, update docs and statuses.
   - Do: run the full quality gate plus `dart run build_runner build -d && flutter gen-l10n && git diff --exit-code` (generated code up to date) and paste the output. Walk through AC1–AC17 against the tests above and the T24 emulator check. Tick the ACs in spec.md and set spec and index status to Done.
   - Verify: `/verify 004` report with real command outputs; every AC ticked.
