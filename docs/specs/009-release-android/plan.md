@@ -1,7 +1,7 @@
 # 009. Android release: plan
 
 - **Spec:** [spec.md](spec.md)
-- **Status:** Approved
+- **Status:** Done
 - **Split (2026-12-10):** the release-signed device check and the publishing steps (policy site, Play Console, internal testing uploads) moved to [spec 010](../010-play-internal-testing/plan.md). The approach below still describes the policy site and the guide; spec 010 carries them out.
 
 ## Approach

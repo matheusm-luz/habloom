@@ -31,8 +31,7 @@ The images are the en-US Play Store screenshots, rendered with sample data by `f
 
 Phase 1: MVP (Android). See the [roadmap](docs/product/roadmap.md) and the [spec index](docs/specs/README.md#index).
 
-- **Built:** habits and Today, check-ins with streaks and shield, habit detail, agenda garden, metrics, reminders, backup export/import and first-run onboarding (specs 000–008).
-- **In progress:** [spec 009](docs/specs/009-release-android/spec.md), the Android release: settings and about screens, app identity and signing, launcher icon and launch screen, Play Store listing assets and the release guide.
+- **Built:** habits and Today, check-ins with streaks and shield, habit detail, agenda garden, metrics, reminders, backup export/import, first-run onboarding, and the Android release groundwork: settings and about screens, app identity and signing, launcher icon and launch screen, Play Store listing assets and the release guide (specs 000–009).
 - **Next:** [spec 010](docs/specs/010-play-internal-testing/spec.md), publishing: the upload key and a release-signed device check, the public privacy policy, the Play Console listing and the first uploads to the internal testing track.
 
 ## Documentation map

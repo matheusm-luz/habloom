@@ -155,6 +155,7 @@ Split on 2026-12-10: T28 (release-signed device check) and T25, T29–T31 (polic
 
 ## Final
 
-- [ ] T32. Final: run `/verify 009`, check all acceptance criteria in spec.md, update docs and statuses.
+- [x] T32. Final: run `/verify 009`, check all acceptance criteria in spec.md, update docs and statuses.
   - Do: run the full quality gate plus `dart run build_runner build -d && flutter gen-l10n && git diff --exit-code` (generated code up to date), `flutter test tool/brand && git diff --exit-code android/ store/` (vectors stable), `flutter build apk --debug` without `key.properties`, and paste the output. Walk through AC1–AC12, AC14 and AC19 (AC13 and AC15–AC18 moved to spec 010) against the tests above, the T14 emulator check and the T20 record; for AC1–AC4, AC6 and AC11 check the repository and test part (the device part is spec 010 AC8). Tick the ACs in spec.md and set spec and index status to Done.
   - Verify: `/verify 009` report with real command outputs; every AC ticked.
+  - Done 2026-12-10: format 0 changed, `flutter analyze` and `dart analyze --fatal-infos` no issues, `flutter test` 1757 passed, `build_runner` wrote 0 outputs and `gen-l10n` left no diff, `flutter test tool/brand` left `android/` and `store/` unchanged, ARB parity ok, `flutter build apk --debug` built without `key.properties`, `git ls-files` lists no keystore or `key.properties`. AC1–AC12, AC14 and AC19 ticked; AC13 and AC15–AC18 moved to spec 010.

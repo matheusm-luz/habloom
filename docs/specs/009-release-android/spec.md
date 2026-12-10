@@ -1,6 +1,6 @@
 # 009. Android release
 
-- **Status:** Approved
+- **Status:** Done
 - **Roadmap:** Phase 1, row 009 ([roadmap](../../product/roadmap.md)); depends on all MVP specs (000–008)
 - **Split:** the release-signed device check, the privacy policy site, the Play Console and the internal testing uploads moved to [spec 010](../010-play-internal-testing/spec.md) on 2026-12-10. This spec delivers the code, resources, store assets and release guide, proven by tests and debug builds.
 - **Related ADRs:** [0001](../../adr/0001-flutter-dart.md), [0002](../../adr/0002-local-first-drift.md), [0005](../../adr/0005-no-auth-in-mvp-supabase-later.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
@@ -165,25 +165,25 @@ No artboard for the icon, Settings, About or store assets exists yet in the desi
 
 ## Acceptance criteria
 
-- [ ] AC1: The launcher resources give the final flower-on-green adaptive icon, with the flower inside the safe zone so no mask cuts it, the label "Habloom", and a monochrome flower layer for Android 13+ themed icons. (Seen on devices with a release build: spec 010, AC8.)
-- [ ] AC2: Android 8+ uses the adaptive icon and Android 7.x (API 24–25) has legacy PNG icons of the same design at every density. (Seen on devices: spec 010, AC8.)
-- [ ] AC3: The launch window on Android 11 or below and the Android 12+ splash both show the icon on the `background` colour, the window behind Flutter's first frame uses the same colour (no white flash), and the launch hands over to onboarding or Today. (Cold-start recording on devices: spec 010, AC8.)
-- [ ] AC4: Given a reminder notification (spec 006), then its small icon is the final flower silhouette. (On a release build, where R8 could strip it: spec 010, AC8.)
-- [ ] AC5: Given the Today screen, when the user taps the settings icon, then Configurações shows "Backup e dados" and "Sobre o Habloom"; "Backup e dados" opens the spec 007 Backup screen; back returns to Today.
-- [ ] AC6: Given About, then it shows the logo, "1% melhor a cada dia" and "Versão X.Y.Z (N)" matching the installed version name and code. (On an installed release build: spec 010, AC8.)
-- [ ] AC7: Given About in pt-BR, when the user taps "Política de privacidade", then the browser opens the pt-BR policy URL; in English, the en-US policy URL; when no app can open it, "Não foi possível abrir o link." shows. (The pages themselves go live in spec 010.)
-- [ ] AC8: Given About, when the user taps "Licenças de código aberto", then the licenses list opens and includes Bricolage Grotesque and DM Sans (OFL).
-- [ ] AC9: All new strings exist in pt-BR and en-US; at 360 × 640 dp and the largest font scale, Configurações and About render without overflow; all targets ≥ 48 dp.
-- [ ] AC10: Given the repository without the signing configuration, when a debug build, `flutter test` or CI runs, then it succeeds; when a release build runs, then it fails with a message pointing to the release guide.
-- [ ] AC11: The release build signs with the upload key from `android/key.properties` and never with the debug key, with application id `app.habloom`, version name `1.0.0` and version code `1` from `pubspec.yaml`. (Checking a signed bundle: spec 010, AC8.)
-- [ ] AC12: The repository contains no keystore, `key.properties` or passwords (checked with `git ls-files`).
+- [x] AC1: The launcher resources give the final flower-on-green adaptive icon, with the flower inside the safe zone so no mask cuts it, the label "Habloom", and a monochrome flower layer for Android 13+ themed icons. (Seen on devices with a release build: spec 010, AC8.)
+- [x] AC2: Android 8+ uses the adaptive icon and Android 7.x (API 24–25) has legacy PNG icons of the same design at every density. (Seen on devices: spec 010, AC8.)
+- [x] AC3: The launch window on Android 11 or below and the Android 12+ splash both show the icon on the `background` colour, the window behind Flutter's first frame uses the same colour (no white flash), and the launch hands over to onboarding or Today. (Cold-start recording on devices: spec 010, AC8.)
+- [x] AC4: Given a reminder notification (spec 006), then its small icon is the final flower silhouette. (On a release build, where R8 could strip it: spec 010, AC8.)
+- [x] AC5: Given the Today screen, when the user taps the settings icon, then Configurações shows "Backup e dados" and "Sobre o Habloom"; "Backup e dados" opens the spec 007 Backup screen; back returns to Today.
+- [x] AC6: Given About, then it shows the logo, "1% melhor a cada dia" and "Versão X.Y.Z (N)" matching the installed version name and code. (On an installed release build: spec 010, AC8.)
+- [x] AC7: Given About in pt-BR, when the user taps "Política de privacidade", then the browser opens the pt-BR policy URL; in English, the en-US policy URL; when no app can open it, "Não foi possível abrir o link." shows. (The pages themselves go live in spec 010.)
+- [x] AC8: Given About, when the user taps "Licenças de código aberto", then the licenses list opens and includes Bricolage Grotesque and DM Sans (OFL).
+- [x] AC9: All new strings exist in pt-BR and en-US; at 360 × 640 dp and the largest font scale, Configurações and About render without overflow; all targets ≥ 48 dp.
+- [x] AC10: Given the repository without the signing configuration, when a debug build, `flutter test` or CI runs, then it succeeds; when a release build runs, then it fails with a message pointing to the release guide.
+- [x] AC11: The release build signs with the upload key from `android/key.properties` and never with the debug key, with application id `app.habloom`, version name `1.0.0` and version code `1` from `pubspec.yaml`. (Checking a signed bundle: spec 010, AC8.)
+- [x] AC12: The repository contains no keystore, `key.properties` or passwords (checked with `git ls-files`).
 - AC13: moved to spec 010 (AC1).
-- [ ] AC14: The listing assets exist in `store/android/` in pt-BR (default) and en-US: the approved name and descriptions within Play limits, store icon 512 × 512, feature graphic 1024 × 500 and at least 4 phone screenshots per language. (Filling the Play Console listing: spec 010, AC2.)
+- [x] AC14: The listing assets exist in `store/android/` in pt-BR (default) and en-US: the approved name and descriptions within Play limits, store icon 512 × 512, feature graphic 1024 × 500 and at least 4 phone screenshots per language. (Filling the Play Console listing: spec 010, AC2.)
 - AC15: moved to spec 010 (AC3).
 - AC16: moved to spec 010 (AC4).
 - AC17: moved to spec 010 (AC5).
 - AC18: moved to spec 010 (AC6).
-- [ ] AC19: The release guide documents the version bump, build, signing, upload, key location and key backup. (Proving it by following it for an update upload: spec 010, AC7.)
+- [x] AC19: The release guide documents the version bump, build, signing, upload, key location and key backup. (Proving it by following it for an update upload: spec 010, AC7.)
 
 ## Open questions
 
@@ -204,3 +204,4 @@ None. Resolved on 2026-11-05:
 
 - 2026-11-05: created; open questions OQ1–OQ10 resolved with the product owner; approved.
 - 2026-12-10: the product owner approved the artwork as generated (T20); the adaptive-icon foreground stays without the `flameDeep` outline. Publishing split into spec 010: AC13 and AC15–AC18 moved there, AC14 and AC19 narrowed to their repository part, AC7 checks the URL opened. Later the same day the release-signed device check (T28) moved to spec 010 too: AC1–AC4, AC6 and AC11 keep their repository and test part, and spec 010 AC8 checks them on devices.
+- 2026-12-10: verified (`/verify 009`): AC1–AC12, AC14 and AC19 pass on tests, the T14 emulator check and the T20 approval; status Done.
