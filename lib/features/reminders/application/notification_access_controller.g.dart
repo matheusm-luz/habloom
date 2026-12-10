@@ -10,6 +10,9 @@ part of 'notification_access_controller.dart';
 // ignore_for_file: type=lint, type=warning
 /// The notification permission as the habit form shows it. Read again when
 /// the app returns to the foreground, e.g. from the system settings (AC15).
+///
+/// Kept alive: the onboarding controller (kept alive) follows it, so it
+/// lives for the whole session anyway.
 
 @ProviderFor(NotificationAccessController)
 final notificationAccessControllerProvider =
@@ -17,6 +20,9 @@ final notificationAccessControllerProvider =
 
 /// The notification permission as the habit form shows it. Read again when
 /// the app returns to the foreground, e.g. from the system settings (AC15).
+///
+/// Kept alive: the onboarding controller (kept alive) follows it, so it
+/// lives for the whole session anyway.
 final class NotificationAccessControllerProvider
     extends
         $AsyncNotifierProvider<
@@ -25,13 +31,16 @@ final class NotificationAccessControllerProvider
         > {
   /// The notification permission as the habit form shows it. Read again when
   /// the app returns to the foreground, e.g. from the system settings (AC15).
+  ///
+  /// Kept alive: the onboarding controller (kept alive) follows it, so it
+  /// lives for the whole session anyway.
   NotificationAccessControllerProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'notificationAccessControllerProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -45,10 +54,13 @@ final class NotificationAccessControllerProvider
 }
 
 String _$notificationAccessControllerHash() =>
-    r'e53dde1d53cb350ee76c1cafaca3c9d515bcc270';
+    r'382d76441c053a2b51d1743aea6ee96272eb28e3';
 
 /// The notification permission as the habit form shows it. Read again when
 /// the app returns to the foreground, e.g. from the system settings (AC15).
+///
+/// Kept alive: the onboarding controller (kept alive) follows it, so it
+/// lives for the whole session anyway.
 
 abstract class _$NotificationAccessController
     extends $AsyncNotifier<NotificationAccess> {

@@ -126,7 +126,10 @@ void main() {
     test('a body tap asks for Today and writes nothing', () async {
       final habit = await seed();
       final requests = <void>[];
-      final sub = actions().openTodayRequests.listen(requests.add);
+      final sub = container
+          .read(openTodayRequestsProvider)
+          .stream
+          .listen(requests.add);
       addTearDown(sub.cancel);
 
       await actions().handleResponse(

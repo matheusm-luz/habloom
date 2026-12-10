@@ -16,7 +16,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'habits_providers.g.dart';
 
 /// Every non-deleted habit, active and archived, in the user's order.
-@riverpod
+///
+/// Kept alive: the reminder sync (kept alive) follows the habits for the
+/// whole session, so they never go idle anyway.
+@Riverpod(keepAlive: true)
 Stream<List<Habit>> habits(Ref ref) =>
     ref.watch(habitRepositoryProvider).watchAll();
 
