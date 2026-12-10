@@ -2,6 +2,7 @@
 
 - **Spec:** [spec.md](spec.md)
 - **Status:** Approved
+- **Split (2026-12-10):** the publishing steps (policy site, Play Console, internal testing uploads) moved to [spec 010](../010-play-internal-testing/plan.md). The approach below still describes the policy site and the guide; spec 010 carries them out.
 
 ## Approach
 
@@ -162,13 +163,13 @@ Dev-only, from the SDK, nothing to fetch: none needed (the generators use `flutt
 | AC10 | unit + CI + manual | `test/android/signing_config_test.dart`: `build.gradle.kts` has no `getByName("debug")` in the release build type, reads `key.properties`, and its failure message names `docs/release/android-release.md`; `.gitignore` keeps `key.properties`, `*.jks`, `*.keystore`. CI (no key) keeps passing `flutter test` and `flutter build apk --debug`. Manual (guide checklist): without `key.properties`, `flutter build appbundle --release` fails with the message. |
 | AC11 | unit + manual | `signing_config_test.dart`: `applicationId = "app.habloom"`, `versionCode = flutter.versionCode`, `versionName = flutter.versionName`; `test/app/pubspec_version_test.dart`: `pubspec.yaml` `version` matches `MAJOR.MINOR.PATCH+CODE` and is `1.0.0+1` at release. Manual: `keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab` shows the upload key fingerprint; `bundletool dump manifest` shows `package="app.habloom"`, `versionCode=1`, `versionName=1.0.0`. |
 | AC12 | unit + manual | `test/android/no_secrets_test.dart`: `git ls-files` (via `Process.run`) lists no `*.jks`, `*.keystore` or `key.properties`, and no tracked file contains `storePassword=` or `keyPassword=` with a value. Release guide checklist repeats it. |
-| AC13 | unit + script + manual | `privacy_policy_test.dart` pins both URLs to `https://matheusm-luz.github.io/habloom-site/privacy/` and `…/privacy/en/`. `test/tool/check_privacy_policy_test.dart` tests the checker's HTML rules on fixture pages (right `lang`, same `mailto:` on both, placeholder rejected, cross-links). `dart run tool/check_privacy_policy.dart` against the live URLs passes (release guide step). Manual: both URLs open logged out in a private window; Play Console privacy policy URL set to the pt-BR URL. |
-| AC14 | unit + manual | `test/store/listing_test.dart`: for both locales, `title.txt` ≤ 30, `short_description.txt` ≤ 80, `full_description.txt` ≤ 4000 characters; pt-BR text == the spec's approved copy; no claims of accounts, sync, widgets or iOS (word list); `icon_512.png` 512 × 512, `feature_graphic.png` 1024 × 500, ≥ 4 phone screenshots of 1080 × 1920 per locale. Manual: Play Console listing filled, Productivity, contact email. |
-| AC15 | manual | Release guide checklist with the exact Data safety answers (no data collected, no data shared), content rating questionnaire, target audience 13+, ads: no. Play Console "App content" shows no pending tasks (screenshot attached to the verify report). |
-| AC16 | manual | `/verify 009` runs the Definition of Done on the release commit; `docs/specs/README.md` shows 000–008 Done; the guide's release steps upload 1.0.0 (1) to internal testing. |
-| AC17 | manual | Tester on a clean device (no debug build): opt-in link → install from Play → onboarding shows → airplane mode → create a habit and check in. |
-| AC18 | manual | Bump to `1.0.1+2` per the guide, upload to internal testing; tester's app updates through Play; habits, check-ins and the onboarding-done state are kept. |
-| AC19 | review + manual | `docs/release/android-release.md` reviewed against the checklist (version bump, build, signing, upload, key location, backup); the AC18 upload is done by following it step by step, and any deviation is fixed in the guide. |
+| AC13 | moved | [spec 010](../010-play-internal-testing/plan.md), AC1. |
+| AC14 | unit | `test/store/listing_test.dart`: for both locales, `title.txt` ≤ 30, `short_description.txt` ≤ 80, `full_description.txt` ≤ 4000 characters; pt-BR text == the spec's approved copy; no claims of accounts, sync, widgets or iOS (word list); `icon_512.png` 512 × 512, `feature_graphic.png` 1024 × 500, ≥ 4 phone screenshots of 1080 × 1920 per locale. The Play Console listing is spec 010 (AC2). |
+| AC15 | moved | [spec 010](../010-play-internal-testing/plan.md), AC3. |
+| AC16 | moved | [spec 010](../010-play-internal-testing/plan.md), AC4. |
+| AC17 | moved | [spec 010](../010-play-internal-testing/plan.md), AC5. |
+| AC18 | moved | [spec 010](../010-play-internal-testing/plan.md), AC6. |
+| AC19 | review | `docs/release/android-release.md` reviewed against the checklist (version bump, build, signing, upload, key location, backup). Following it for an update upload is spec 010 (AC7). |
 
 Generators (`flutter test tool/brand`, `flutter test tool/store`) are not part of `flutter test`. Their outputs are checked by the unit tests above, and the release guide says when to re-run them (geometry, colour, copy or screen changes).
 
@@ -181,7 +182,7 @@ Generators (`flutter test tool/brand`, `flutter test tool/store`) are not part o
 - **Generators turn real shadows on.** `flutter_test` draws elevation as a solid outline (`debugDisableShadows`); the screenshot generator switches it off for its captures and restores it before each test ends.
 - **The onboarding screenshot uses an empty database**: with habits stored, the launch rules (spec 008) skip the onboarding.
 - **Metrics chart bug (spec 005) fixed.** Generating the Metrics screenshot showed the "Desempenho geral" area closing back to the first point (a triangle) and covering the 50% label. The area is now one subpath down to the baseline and the guide labels are painted over it (`metrics_chart_painter.dart`, with tests).
-- **Icon outline, for the artwork review (T20).** As planned, the vector foreground uses only the petal and centre colours; the PNGs (legacy mipmaps, store icon, feature graphics) are rendered from `FlowerIcon`, which also draws the `flameDeep` outline. The product owner decides in T20 whether the foreground gets the outline too.
+- **Icon outline, for the artwork review (T20).** As planned, the vector foreground uses only the petal and centre colours; the PNGs (legacy mipmaps, store icon, feature graphics) are rendered from `FlowerIcon`, which also draws the `flameDeep` outline. Decided in T20 (2026-12-10): the product owner approved the artwork as generated, so the foreground stays without the outline.
 
 ## Risks and mitigations
 

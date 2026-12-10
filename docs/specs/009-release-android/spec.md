@@ -2,6 +2,7 @@
 
 - **Status:** Approved
 - **Roadmap:** Phase 1, row 009 ([roadmap](../../product/roadmap.md)); depends on all MVP specs (000–008)
+- **Split:** publishing (privacy policy site, Play Console, internal testing uploads) moved to [spec 010](../010-play-internal-testing/spec.md) on 2026-12-10. This spec delivers everything up to a release-signed build checked on devices.
 - **Related ADRs:** [0001](../../adr/0001-flutter-dart.md), [0002](../../adr/0002-local-first-drift.md), [0005](../../adr/0005-no-auth-in-mvp-supabase-later.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
 ## Problem / goal
@@ -28,13 +29,12 @@ The MVP features are built, but Habloom only runs as a debug-signed build with t
 - **Settings screen:** the settings icon in the Today header opens a new "Configurações" screen listing "Backup e dados" (spec 007, unchanged) and "Sobre o Habloom".
 - **About screen:** logo, version, link to the privacy policy, open-source licenses (including the bundled OFL fonts).
 - **Signed release build:** release builds signed with an upload key held only by the maintainer, built locally; Play App Signing enabled; build output is an Android App Bundle.
-- **Play Store listing** in pt-BR (default) and en-US: app name, short description, full description, store icon, feature graphic, phone screenshots, category Productivity, contact email.
-- **Play Console app content:** privacy policy URL, Data safety form, content rating questionnaire, target audience 13+, ads declaration (no ads).
-- **Privacy policy** page in pt-BR and en-US, published with GitHub Pages from this repository.
-- **Internal testing release:** version `1.0.0` uploaded to the internal testing track and installable by the testers list.
+- **Play Store listing assets** in pt-BR (default) and en-US, kept in the repository: app name, short description, full description, store icon, feature graphic, phone screenshots.
 - **Release guide** in the docs: how to bump the version, build, sign, upload, and where the upload key and its backup live.
+- **Release-signed build checked on devices** (upload key created by the maintainer).
 
 **Out:**
+- Moved to [spec 010](../010-play-internal-testing/spec.md): publishing the privacy policy, the Play Console listing and app content, and the internal testing uploads (1.0.0 (1) and the first update).
 - Closed, open or production track rollout (follows after internal testing feedback; production also has Play's own testing requirements for new personal accounts).
 - iOS / App Store release (Phase 2).
 - Analytics, crash reporting, in-app review prompts, in-app updates (Phase 2, ADR needed).
@@ -96,11 +96,11 @@ The MVP features are built, but Habloom only runs as a debug-signed build with t
 - Data safety: no data collected and no data shared by the developer; data stays on the device; Android Auto Backup follows the user's Google account settings; the JSON export goes only where the user saves it.
 - The privacy policy says the same in plain language, names the contact email, and is reachable at a public URL without login. The contact email is supplied by the product owner before the listing and the policy are published.
 
+The Data safety answers, the public policy and the contact email are applied in spec 010; the rules above still define them.
+
 ### Internal testing
 
-- The first upload is a release-signed App Bundle on the internal testing track, available to a testers list managed in the Play Console.
-- The first upload happens only after all MVP specs (000–008) are Done.
-- A tester installing from the Play Store sees the onboarding (spec 008) on a fresh install; later uploads arrive as normal updates without losing data.
+Moved to [spec 010](../010-play-internal-testing/spec.md).
 
 ## UX
 
@@ -172,19 +172,19 @@ No artboard for the icon, Settings, About or store assets exists yet in the desi
 - [ ] AC4: Given a reminder notification (spec 006), then its small icon is the final flower silhouette.
 - [ ] AC5: Given the Today screen, when the user taps the settings icon, then Configurações shows "Backup e dados" and "Sobre o Habloom"; "Backup e dados" opens the spec 007 Backup screen; back returns to Today.
 - [ ] AC6: Given About, then it shows the logo, "1% melhor a cada dia" and "Versão X.Y.Z (N)" matching the installed version name and code.
-- [ ] AC7: Given About in pt-BR, when the user taps "Política de privacidade", then the pt-BR policy opens in the browser; in English, the en-US policy opens; when no app can open it, "Não foi possível abrir o link." shows.
+- [ ] AC7: Given About in pt-BR, when the user taps "Política de privacidade", then the browser opens the pt-BR policy URL; in English, the en-US policy URL; when no app can open it, "Não foi possível abrir o link." shows. (The pages themselves go live in spec 010.)
 - [ ] AC8: Given About, when the user taps "Licenças de código aberto", then the licenses list opens and includes Bricolage Grotesque and DM Sans (OFL).
 - [ ] AC9: All new strings exist in pt-BR and en-US; at 360 × 640 dp and the largest font scale, Configurações and About render without overflow; all targets ≥ 48 dp.
 - [ ] AC10: Given the repository without the signing configuration, when a debug build, `flutter test` or CI runs, then it succeeds; when a release build runs, then it fails with a message pointing to the release guide.
 - [ ] AC11: Given the signing configuration, when the release App Bundle is built, then it is signed with the upload key, has application id `app.habloom`, version name `1.0.0` and version code `1` (from `pubspec.yaml`).
 - [ ] AC12: The repository contains no keystore, `key.properties` or passwords (checked with `git ls-files`).
-- [ ] AC13: The privacy policy is public on GitHub Pages in pt-BR and en-US, names the contact email, and its URL is set in the Play Console and used by About.
-- [ ] AC14: The Play Store listing exists in pt-BR (default) and en-US with the approved name and descriptions within Play limits, store icon 512 × 512, feature graphic 1024 × 500, at least 4 phone screenshots per language, category Productivity and the contact email.
-- [ ] AC15: The Data safety form declares no data collected or shared; content rating, target audience 13+ and the no-ads declaration are complete (no pending "App content" tasks).
-- [ ] AC16: Given all MVP specs 000–008 are Done and the Definition of Done (AGENTS.md §7) passes on the release commit, then version 1.0.0 (1) is uploaded to internal testing.
-- [ ] AC17: Given a tester on the testers list, when they follow the opt-in link, then they install Habloom from the Play Store, see the onboarding on a fresh install, and the app works offline.
-- [ ] AC18: Given an upload with version code 2, when it is published to internal testing, then a tester's app updates and keeps its habits, check-ins and onboarding-done state.
-- [ ] AC19: The release guide documents the version bump, build, signing, upload, key location and key backup, and following it produces the AC18 upload.
+- AC13: moved to spec 010 (AC1).
+- [ ] AC14: The listing assets exist in `store/android/` in pt-BR (default) and en-US: the approved name and descriptions within Play limits, store icon 512 × 512, feature graphic 1024 × 500 and at least 4 phone screenshots per language. (Filling the Play Console listing: spec 010, AC2.)
+- AC15: moved to spec 010 (AC3).
+- AC16: moved to spec 010 (AC4).
+- AC17: moved to spec 010 (AC5).
+- AC18: moved to spec 010 (AC6).
+- [ ] AC19: The release guide documents the version bump, build, signing, upload, key location and key backup. (Proving it by following it for an update upload: spec 010, AC7.)
 
 ## Open questions
 
@@ -204,3 +204,4 @@ None. Resolved on 2026-11-05:
 ## Changelog
 
 - 2026-11-05: created; open questions OQ1–OQ10 resolved with the product owner; approved.
+- 2026-12-10: the product owner approved the artwork as generated (T20); the adaptive-icon foreground stays without the `flameDeep` outline. Publishing split into spec 010: AC13 and AC15–AC18 moved there, AC14 and AC19 narrowed to their repository part, AC7 checks the URL opened.

@@ -1,6 +1,6 @@
 # Android release guide
 
-How to build, sign and upload Habloom to Google Play (spec [009](../specs/009-release-android/spec.md)). Follow it step by step for every upload; if a step is wrong or missing, fix this guide in the same pull request.
+How to build, sign and upload Habloom to Google Play (written in spec [009](../specs/009-release-android/spec.md), first run end to end in spec [010](../specs/010-play-internal-testing/spec.md)). Follow it step by step for every upload; if a step is wrong or missing, fix this guide in the same pull request.
 
 - **Application id:** `app.habloom`. It is final after the first upload: never change it.
 - **Signing:** Play App Signing. We hold only the **upload key**; Google holds the app signing key.

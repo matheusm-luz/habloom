@@ -8,7 +8,9 @@ Order note: the code part follows the usual order: core geometry → domain → 
 
 No schema change: the database stays at v5 and there is no migration task.
 
-Blocking inputs from the product owner: the contact email (T25, T29) and the artwork approval (T20). Code tasks T1–T24 do not wait for them.
+Blocking inputs from the product owner: the artwork approval (T20, given on 2026-12-10) and the upload key (T28). Code tasks T1–T24 do not wait for them.
+
+Split on 2026-12-10: T25 and T29–T31 (policy site, Play Console, internal testing uploads) moved to [spec 010](../010-play-internal-testing/tasks.md) as T1–T4. Their numbers stay here so references keep working.
 
 ## Core and domain (pure Dart, test first)
 
@@ -104,9 +106,10 @@ Blocking inputs from the product owner: the contact email (T25, T29) and the art
   - Do: extend `launcher_icon_test.dart` first: `mipmap-{m,h,xh,xxh,xxxh}dpi/ic_launcher.png` are 48, 72, 96, 144, 192 px squares (read from the PNG IHDR header). Write `test/store/listing_test.dart` (images group) first: `store/android/icon_512.png` is 512 × 512; `store/android/{pt-BR,en-US}/images/feature_graphic.png` are 1024 × 500. Extend `tool/brand/brand_assets_test.dart` to render `FlowerIcon` on `primary` (full-bleed for the legacy mipmaps and the store icon) and the feature graphic (flower, "Habloom" wordmark in Bricolage Grotesque, tagline from the ARB in each locale, theme tokens) through `RepaintBoundary.toImage` with `loadAppFonts()`. Run `flutter test tool/brand` and commit the PNGs.
   - Verify: `flutter test test/android/launcher_icon_test.dart test/store/listing_test.dart` passes; open the PNGs and check them by eye (no clipped petals, no Ahem boxes).
 
-- [ ] T20. Artwork review with the product owner (AC1, AC4, spec rule)
+- [x] T20. Artwork review with the product owner (AC1, AC4, spec rule)
   - Do: install a debug build on an API 34 emulator and show the product owner the launcher icon under circle, squircle and rounded-square masks, the themed icon, the notification small icon at mdpi and xxhdpi, the store icon and both feature graphics. If the ring cut-out disappears at 24 dp, tune the gap width in `FlowerGeometry` (the small icon may use a wider gap than the monochrome layer), regenerate with `flutter test tool/brand` and repeat.
   - Verify: the product owner's approval is recorded in the PR description with screenshots; `flutter test test/android/ test/tool/` passes after any tuning.
+  - Done 2026-12-10: the product owner approved the artwork as generated (launcher vectors, legacy mipmaps, store icon, feature graphics and screenshots in `store/android/`). The adaptive-icon foreground stays without the `flameDeep` outline that the PNGs have. No tuning, so no regeneration. The launcher masks and the themed icon are seen on devices in T28.
 
 ## Launch screen
 
@@ -128,9 +131,7 @@ Blocking inputs from the product owner: the contact email (T25, T29) and the art
   - Do: write `test/tool/check_privacy_policy_test.dart` first with HTML fixtures under `test/tool/fixtures/privacy/`: valid pt + en pair passes; wrong `lang` (`pt-BR` / `en`) fails; missing `mailto:`, different `mailto:` on the two pages, or a placeholder (`TODO`, `example.com`, `{{`) fails; missing cross-link between the two languages fails; the checker reports which rule failed. Implement `tool/check_privacy_policy.dart` with the rules in a pure function and the HTTP fetch (status 200, URLs from `privacyPolicyUrl`) in `main` only.
   - Verify: `flutter test test/tool/check_privacy_policy_test.dart` passes.
 
-- [ ] T25. Public policy site `habloom-site` (AC13, publishing part)
-  - Do: **blocked on the contact email from the product owner.** Draft `privacy/index.html` (pt-BR), `privacy/en/index.html` (en-US), `index.html` and `.nojekyll`, in plain language matching spec › Store listing and privacy (no data collected or shared, data on the device, Auto Backup follows the Google account settings, JSON export goes only where the user saves it, no ads, no accounts, contact email, effective date). Show the drafts to the maintainer and **ask for confirmation before** creating the public repository `matheusm-luz/habloom-site` and turning on GitHub Pages from `main` / root (outward-facing step).
-  - Verify: `dart run tool/check_privacy_policy.dart` exits 0 against the live URLs (paste the output); both URLs open logged out in a private window.
+- T25. Public policy site `habloom-site` (AC13, publishing part): **moved to spec 010, T1.**
 
 ## Docs
 
@@ -145,23 +146,17 @@ Blocking inputs from the product owner: the contact email (T25, T29) and the art
 ## Manual checks and release (in place of goldens / integration)
 
 - [ ] T28. Device check of a release-signed build (AC1, AC2, AC3, AC4, AC6, AC7, AC8, AC11)
-  - Do: create the upload keystore and `key.properties` per the guide (and its offline backup), build `flutter build appbundle --release`, and install it with `bundletool`. Emulators API 24, 26, 30, 31 and 34 plus one physical device: launcher icon and label "Habloom" under the masks, themed icon on API 34 (AC1, AC2); cold start screen recording with no white frame, then onboarding or Today (AC3); a reminder shows the flower small icon (AC4); About shows "Versão 1.0.0 (1)" (AC6); policy opens in the browser in pt-BR and in en-US (AC7); licenses list shows both fonts (AC8). Check the bundle with `keytool -printcert -jarfile` (upload key fingerprint) and `bundletool dump manifest` (`app.habloom`, `1`, `1.0.0`) (AC11).
+  - Do: create the upload keystore and `key.properties` per the guide (and its offline backup), build `flutter build appbundle --release`, and install it with `bundletool`. Emulators API 24, 26, 30, 31 and 34 plus one physical device: launcher icon and label "Habloom" under the masks, themed icon on API 34 (AC1, AC2); cold start screen recording with no white frame, then onboarding or Today (AC3); a reminder shows the flower small icon (AC4); About shows "Versão 1.0.0 (1)" (AC6); the browser opens the pt-BR and the en-US policy URL (AC7; the pages go live in spec 010, so a GitHub 404 page is expected); licenses list shows both fonts (AC8). Check the bundle with `keytool -printcert -jarfile` (upload key fingerprint) and `bundletool dump manifest` (`app.habloom`, `1`, `1.0.0`) (AC11).
   - Verify: findings, recordings and command output noted in the PR description; any fix made with tests.
 
-- [ ] T29. Play Console: app, listing and app content (AC13, AC14, AC15)
-  - Do: **blocked on T25 and the contact email.** With the maintainer: create the app (default language pt-BR, app, free), store listing in pt-BR and en-US from `store/android/`, category Productivity, contact email, privacy policy URL (pt-BR URL), Data safety (no data collected, no data shared), content rating questionnaire, target audience 13+, ads: no.
-  - Verify: Play Console "App content" shows no pending tasks and the listing has no errors (screenshots attached to the verify report).
+- T29. Play Console: app, listing and app content: **moved to spec 010, T2.**
 
-- [ ] T30. First upload: 1.0.0 (1) to internal testing (AC16, AC17)
-  - Do: confirm `docs/specs/README.md` shows 000–008 Done and run the Definition of Done on the release commit. Following the guide step by step, enable Play App Signing, upload the bundle to internal testing, create the testers list and roll out. A tester on a clean device (no debug build) opts in, installs from Play, sees the onboarding, then in airplane mode creates a habit and checks in.
-  - Verify: release visible in the Play Console as 1.0.0 (1) on internal testing; tester result noted in the verify report; guide fixed for any deviation.
+- T30. First upload: 1.0.0 (1) to internal testing: **moved to spec 010, T3.**
 
-- [ ] T31. Update upload: 1.0.1 (2) (AC18, AC19)
-  - Do: following only the guide, bump `pubspec.yaml` to `1.0.1+2` (update `pubspec_version_test.dart` to accept it), build, check and upload to internal testing. The tester's app updates through Play.
-  - Verify: the tester's habits, check-ins and onboarding-done state are kept; any step not in the guide is added to it (AC19).
+- T31. Update upload: 1.0.1 (2): **moved to spec 010, T4.**
 
 ## Final
 
 - [ ] T32. Final: run `/verify 009`, check all acceptance criteria in spec.md, update docs and statuses.
-  - Do: run the full quality gate plus `dart run build_runner build -d && flutter gen-l10n && git diff --exit-code` (generated code up to date), `flutter test tool/brand && git diff --exit-code android/ store/` (vectors stable), `flutter build apk --debug` without `key.properties`, and paste the output. Walk through AC1–AC19 against the tests above and the T20, T28–T31 records. Tick the ACs in spec.md and set spec and index status to Done.
+  - Do: run the full quality gate plus `dart run build_runner build -d && flutter gen-l10n && git diff --exit-code` (generated code up to date), `flutter test tool/brand && git diff --exit-code android/ store/` (vectors stable), `flutter build apk --debug` without `key.properties`, and paste the output. Walk through AC1–AC12, AC14 and AC19 (AC13 and AC15–AC18 moved to spec 010) against the tests above and the T20 and T28 records. Tick the ACs in spec.md and set spec and index status to Done.
   - Verify: `/verify 009` report with real command outputs; every AC ticked.
