@@ -165,3 +165,4 @@ None. Resolved on 2026-10-28:
 
 - 2026-10-28: created; open questions OQ1–OQ7 resolved with the product owner; approved.
 - 2026-10-28: `/verify 004`: quality gate green (775 tests), AC1–AC17 proven by automated tests. Status stays In progress until the emulator check (tasks T24) is confirmed.
+- 2026-12-09: emulator check (T24) done; the month title now stays on one line at 360 dp. Remaining: final `/verify 004` (T26).

@@ -114,9 +114,10 @@ No task: no schema change, no new DAO or repository method (plan › Data model 
 
 ## Manual check (in place of goldens / integration)
 
-- [ ] T24. Emulator check
+- [x] T24. Emulator check
   - Do: on an Android emulator (`flutter run`), at 360 dp and 412 dp widths: layout against the **Agenda** artboard (with the spec's listed differences); browse back to the first month and forward; tap past, today and future days; toggle yesterday, light haptic, the cell, count and banner update at once and Today / Habit detail reflect it; open a detail from a row and come back to the same month and day; today and selected rings are visible on a flower day; soil vs sprout vs leaves read apart (if not, darken `gardenSprout`, plan › Risks); TalkBack reads cells, month buttons and circles; no emoji anywhere.
   - Verify: findings noted in the PR description, and any fixes made with tests.
+  - Done 2026-12-09 on an API 37 emulator (pt-BR, 4 daily habits since 25 Sep imported from a backup), during spec 009 (PR #10, after PR #5 was merged). All checks passed. Finding: at 360 dp a long month title ("Dezembro de 2026") wrapped to two lines; fixed in `garden_header.dart` (one line, scales down) with a `garden_header_test.dart` case for every month in pt-BR and en-US at text ×1 and ×2. Pre-start days of the first month show as `soil` with "nenhum hábito programado", as the spec says (total = 0). Haptics checked through the existing `agenda_screen_test` (`lightImpact`), not felt; TalkBack checked through the accessibility tree labels, not listened to.
 
 ## Docs and final
 
