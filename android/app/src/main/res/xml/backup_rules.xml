@@ -2,7 +2,7 @@
 <!--
   Auto Backup rules for Android 6 to 11 (API 23-30).
   The Drift database lives in Flutter's documents directory,
-  /data/data/app.habloom.habloom/app_flutter/, which is under the "root" domain.
+  /data/data/app.habloom/app_flutter/, which is under the "root" domain.
 -->
 <full-backup-content>
     <include domain="root" path="app_flutter/habloom.sqlite" />

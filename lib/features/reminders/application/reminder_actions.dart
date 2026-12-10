@@ -12,16 +12,31 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'reminder_actions.g.dart';
 
+/// Taps on a notification body, which ask the app to open Today (AC13).
+final class OpenTodayRequests {
+  final StreamController<void> _controller = StreamController.broadcast();
+
+  /// Emits once per tap.
+  Stream<void> get stream => _controller.stream;
+
+  void _add() => _controller.add(null);
+
+  Future<void> _close() => _controller.close();
+}
+
+/// The app listens here to go to Today after a notification body tap.
+@Riverpod(keepAlive: true)
+OpenTodayRequests openTodayRequests(Ref ref) {
+  final requests = OpenTodayRequests();
+  ref.onDispose(requests._close);
+  return requests;
+}
+
 /// What happens when the user acts on a reminder notification.
 @Riverpod(keepAlive: true)
 class ReminderActions extends _$ReminderActions {
-  final StreamController<void> _openToday = StreamController.broadcast();
-
   @override
-  void build() => ref.onDispose(_openToday.close);
-
-  /// Emits when a notification body was tapped: the app goes to Today.
-  Stream<void> get openTodayRequests => _openToday.stream;
+  void build() {}
 
   /// Handles a tap on a notification: "Marcar como feito" ([actionId]
   /// `mark_done`) records the check-in; a tap on the body (no action id)
@@ -33,7 +48,7 @@ class ReminderActions extends _$ReminderActions {
     if (actionId == LocalNotificationsScheduler.markDoneActionId) {
       await markDone(payload);
     } else if (actionId == null || actionId.isEmpty) {
-      _openToday.add(null);
+      ref.read(openTodayRequestsProvider)._add();
     }
   }
 

@@ -8,9 +8,31 @@ Habloom is a habits and routines app. People create good habits, check them off 
 - **Stack:** Flutter + Dart, Drift (SQLite), Riverpod, go_router. Local-first, no login in the MVP.
 - **App language:** pt-BR (primary), en-US (secondary). Everything inside the repo (code, docs, commits) is in English.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="store/android/en-US/images/phone_screenshots/1.png" width="200" alt="Today screen with the day's habits and their streaks"></td>
+    <td align="center"><img src="store/android/en-US/images/phone_screenshots/2.png" width="200" alt="Habit detail with the streak, shield and history"></td>
+    <td align="center"><img src="store/android/en-US/images/phone_screenshots/3.png" width="200" alt="Agenda showing the month as a garden of flowers"></td>
+    <td align="center"><img src="store/android/en-US/images/phone_screenshots/4.png" width="200" alt="Metrics screen with the overall performance chart"></td>
+  </tr>
+  <tr>
+    <td align="center">Today</td>
+    <td align="center">Habit detail</td>
+    <td align="center">Agenda garden</td>
+    <td align="center">Metrics</td>
+  </tr>
+</table>
+
+The images are the en-US Play Store screenshots, rendered with sample data by `flutter test tool/store`; re-run it after a visible change to one of these screens.
+
 ## Status
 
-Phase 0: the Flutter foundation is being built in [spec 000](docs/specs/000-project-setup/spec.md) (app shell with three placeholder tabs, theme, l10n, core building blocks, CI).
+Phase 1: MVP (Android). See the [roadmap](docs/product/roadmap.md) and the [spec index](docs/specs/README.md#index).
+
+- **Built:** habits and Today, check-ins with streaks and shield, habit detail, agenda garden, metrics, reminders, backup export/import, first-run onboarding, and the Android release groundwork: settings and about screens, app identity and signing, launcher icon and launch screen, Play Store listing assets and the release guide (specs 000–009).
+- **Next:** [spec 010](docs/specs/010-play-internal-testing/spec.md), publishing: the upload key and a release-signed device check, the public privacy policy, the Play Console listing and the first uploads to the internal testing track.
 
 ## Documentation map
 
@@ -22,6 +44,7 @@ Phase 0: the Flutter foundation is being built in [spec 000](docs/specs/000-proj
 | Architecture, data model, stack, testing | [docs/architecture/](docs/architecture/) |
 | Architecture Decision Records | [docs/adr/](docs/adr/) |
 | Feature specs (SDD) | [docs/specs/](docs/specs/) |
+| Android release (signing, version, Play Console) | [docs/release/android-release.md](docs/release/android-release.md) |
 
 ## Getting started
 
@@ -51,3 +74,11 @@ dart analyze                     # also runs riverpod_lint (flutter analyze does
 flutter test
 dart run tool/check_arb_parity.dart
 ```
+
+## License
+
+Copyright (c) 2026 Matheus Monteiro da Luz. **All rights reserved.**
+
+The source code is public to be read, not reused: it is not open source. You may view it and fork it on GitHub, but you may not copy, modify, redistribute or publish it (including in any app store), or use the Habloom name and artwork, without written permission. See [LICENSE](LICENSE).
+
+Third-party components (Flutter, Dart packages, the Bricolage Grotesque and DM Sans fonts under the [SIL Open Font License](assets/fonts/OFL.txt), Lucide icons) keep their own licenses, listed in the app under **Settings › About Habloom › Open-source licenses**.

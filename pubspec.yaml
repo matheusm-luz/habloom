@@ -44,8 +44,10 @@ dependencies:
   json_annotation: ^4.12.0
   lucide_icons_flutter: ^3.1.25
   meta: ^1.19.0
+  package_info_plus: ^10.2.0
   riverpod_annotation: ^4.0.7
   timezone: ^0.11.2
+  url_launcher: ^6.3.0
   uuid: ^4.6.0
 
 dev_dependencies:
@@ -57,8 +59,10 @@ dev_dependencies:
   freezed: ^4.0.2
   json_serializable: ^6.14.1
   mocktail: ^1.0.5
+  plugin_platform_interface: ^2.1.8
   riverpod_generator: ^4.0.9
   riverpod_lint: ^3.1.9
+  url_launcher_platform_interface: ^2.3.2
   very_good_analysis: ^11.0.0
 
 # For information on the generic Dart part of this file, see the
@@ -68,6 +72,10 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+
+  assets:
+    # The bundled fonts' license, shown in the open-source licenses list.
+    - assets/fonts/OFL.txt
 
   fonts:
     - family: BricolageGrotesque

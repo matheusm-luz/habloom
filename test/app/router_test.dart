@@ -7,13 +7,19 @@ import 'package:habloom/app/launch_screen.dart';
 import 'package:habloom/app/router.dart';
 import 'package:habloom/features/backup/presentation/backup_screen.dart';
 import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
+import 'package:habloom/features/habits/presentation/today_screen.dart';
+import 'package:habloom/features/settings/presentation/about_screen.dart';
+import 'package:habloom/features/settings/presentation/settings_screen.dart';
 
 import '../helpers/fake_notifications_plugin.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
-  test('the backup route lives under Today', () {
-    expect(AppRoutes.backup, '/today/backup');
+  test('the settings routes live under Today (spec 009)', () {
+    expect(AppRoutes.settings, '/today/settings');
+    expect(AppRoutes.settingsBackup, '/today/settings/backup');
+    expect(AppRoutes.about, '/today/settings/about');
+    expect(AppRoutes.licenses, '/today/settings/about/licenses');
   });
 
   group('launch (spec 008)', () {
@@ -90,24 +96,58 @@ void main() {
     });
   });
 
-  testWidgets('/today/backup shows the backup screen on the root navigator', (
-    tester,
-  ) async {
-    final container = await pumpHabloomApp(tester);
+  group('settings routes (spec 009)', () {
+    for (final (location, screen) in [
+      (AppRoutes.settings, SettingsScreen),
+      (AppRoutes.settingsBackup, BackupScreen),
+      (AppRoutes.about, AboutScreen),
+      (AppRoutes.licenses, LicensePage),
+    ]) {
+      testWidgets('$location shows $screen on the root navigator', (
+        tester,
+      ) async {
+        final container = await pumpHabloomApp(tester);
 
-    unawaited(container.read(routerProvider).push(AppRoutes.backup));
-    await settle(tester);
+        unawaited(container.read(routerProvider).push(location));
+        await settle(tester);
 
-    expect(find.byType(BackupScreen), findsOneWidget);
-    // On the root navigator, it covers the bottom bar.
-    expect(find.byType(NavigationBar), findsNothing);
-    final navigator = tester.state<NavigatorState>(
-      find.ancestor(
-        of: find.byType(BackupScreen),
-        matching: find.byType(Navigator),
-      ),
-    );
-    expect(navigator, rootNavigatorKey.currentState);
+        expect(find.byType(screen), findsOneWidget);
+        // On the root navigator, it covers the bottom bar.
+        expect(find.byType(NavigationBar), findsNothing);
+        final navigator = tester.state<NavigatorState>(
+          find
+              .ancestor(
+                of: find.byType(screen),
+                matching: find.byType(Navigator),
+              )
+              .first,
+        );
+        expect(navigator, rootNavigatorKey.currentState);
+      });
+    }
+
+    testWidgets('Today → Configurações → Backup; back, back', (tester) async {
+      await pumpHabloomApp(tester);
+
+      await tester.tap(find.bySemanticsLabel('Configurações'));
+      await settle(tester);
+      expect(find.byType(SettingsScreen), findsOneWidget);
+
+      await tester.tap(find.text('Backup e dados'));
+      await settle(tester);
+      expect(find.byType(BackupScreen), findsOneWidget);
+
+      await tester.tap(find.byType(BackButton));
+      await settle(tester);
+      expect(find.byType(BackupScreen), findsNothing);
+      expect(find.byType(SettingsScreen), findsOneWidget);
+
+      await tester.tap(find.byType(BackButton));
+      await settle(tester);
+      expect(find.byType(SettingsScreen), findsNothing);
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
+    });
   });
 
   testWidgets('habit routes under /today still resolve', (tester) async {

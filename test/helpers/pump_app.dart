@@ -14,6 +14,7 @@ import 'package:habloom/l10n/gen/app_localizations.dart';
 import 'fake_backup_files.dart';
 import 'fake_notifications_plugin.dart';
 import 'fake_reminders.dart';
+import 'fake_settings.dart';
 import 'provider_helpers.dart';
 import 'test_database.dart';
 
@@ -28,7 +29,8 @@ final defaultTestNow = DateTime(2026, 10, 15, 9);
 ///
 /// Notifications go to [reminderScheduler], [notificationAccess] and
 /// [notificationsPlugin] (fresh fakes, access granted, unless given); the
-/// backup file pickers to [backupFiles] (a fresh fake unless given).
+/// backup file pickers to [backupFiles] (a fresh fake unless given). The
+/// installed version and the link opener are fakes (`fake_settings.dart`).
 ///
 /// [onboarding] is stored before the first frame: [OnboardingDone] by
 /// default, so the app opens Today; `null` leaves it unset, as on a fresh
@@ -67,6 +69,7 @@ Future<ProviderContainer> pumpHabloomApp(
           plugin: notificationsPlugin,
         ),
         ...fakeBackupOverrides(files: backupFiles),
+        ...fakeSettingsOverrides(),
       ],
       child: const HabloomApp(),
     ),

@@ -27,8 +27,8 @@ class _HabloomAppState extends ConsumerState<HabloomApp> {
     // Subscribed before the reminder startup runs, so a cold start from a
     // notification tap also lands on Today (AC13).
     _openToday = ref
-        .read(reminderActionsProvider.notifier)
-        .openTodayRequests
+        .read(openTodayRequestsProvider)
+        .stream
         .listen((_) => ref.read(routerProvider).go(AppRoutes.today));
   }
 

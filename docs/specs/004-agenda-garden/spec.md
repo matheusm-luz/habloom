@@ -1,6 +1,6 @@
 # 004. Agenda: garden calendar
 
-- **Status:** In progress
+- **Status:** Done
 - **Roadmap:** Phase 1, row 004 ([roadmap](../../product/roadmap.md)); features [F5. Garden agenda](../../product/features.md#f5-garden-agenda), [F1. Daily habits](../../product/features.md#f1-daily-habits) (past-day editing)
 - **Related ADRs:** [0004](../../adr/0004-feature-first-architecture.md), [0006](../../adr/0006-local-date-checkins-and-derived-streaks.md), [0007](../../adr/0007-i18n-ptbr-primary-enus-secondary.md)
 
@@ -165,3 +165,5 @@ None. Resolved on 2026-10-28:
 
 - 2026-10-28: created; open questions OQ1–OQ7 resolved with the product owner; approved.
 - 2026-10-28: `/verify 004`: quality gate green (775 tests), AC1–AC17 proven by automated tests. Status stays In progress until the emulator check (tasks T24) is confirmed.
+- 2026-12-09: emulator check (T24) done; the month title now stays on one line at 360 dp. Remaining: final `/verify 004` (T26).
+- 2026-12-09: `/verify 004`: format, `flutter analyze` and `flutter test` green (1757 tests, 112 in the spec 004 suites), generated code and ARB parity up to date, AC1–AC17 proven by automated tests plus the T24 emulator check. Status: Done.

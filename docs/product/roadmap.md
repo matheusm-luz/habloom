@@ -20,7 +20,8 @@ Each MVP item is one spec in [docs/specs/](../specs/). Order matters: later spec
 | 006-reminders | Local notifications per habit, permissions | 001 |
 | 007-backup | Auto Backup config, JSON export/import | 002 |
 | 008-onboarding | First-run flow | 001, 006 |
-| 009-release-android | App icon, splash, signing, Play Store listing (pt-BR/en), internal testing track | all |
+| 009-release-android | App icon, splash, Settings and About, signing, Play Store listing assets (pt-BR/en), release guide | all |
+| 010-play-internal-testing | Upload key and release-signed device check, public privacy policy, Play Console listing and app content, 1.0.0 on the internal testing track, first update | 009 |
 
 ## Phase 2: Growth
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habloom/core/time/year_month.dart';
 import 'package:habloom/features/habits/presentation/widgets/garden_header.dart';
@@ -74,6 +75,82 @@ void main() {
     await pump(tester, canShowNext: false);
     expect(button(tester, 'Mês anterior').onPressed, isNotNull);
     expect(button(tester, 'Próximo mês').onPressed, isNull);
+  });
+
+  group('at 360 dp the month title stays on one line', () {
+    // The Agenda list pads the header by 16 dp on each side.
+    const headerWidth = 360.0 - 2 * 16;
+
+    Future<void> pumpMonth(
+      WidgetTester tester,
+      int month, {
+      required Locale locale,
+      required double textScale,
+    }) => pumpLocalized(
+      tester,
+      Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: SizedBox(
+            width: headerWidth,
+            child: GardenHeader(
+              month: YearMonth(2026, month),
+              canShowPrevious: true,
+              canShowNext: true,
+              onPrevious: () {},
+              onNext: () {},
+            ),
+          ),
+        ),
+      ),
+      locale: locale,
+    );
+
+    for (final (locale, previousLabel) in [
+      (const Locale('pt'), 'Mês anterior'),
+      (const Locale('en'), 'Previous month'),
+    ]) {
+      for (final textScale in [1.0, 2.0]) {
+        testWidgets('${locale.languageCode}, text ×$textScale', (tester) async {
+          for (var month = 1; month <= 12; month++) {
+            await pumpMonth(
+              tester,
+              month,
+              locale: locale,
+              textScale: textScale,
+            );
+            final title = find.descendant(
+              of: find.byType(GardenHeader),
+              matching: find.byWidgetPredicate(
+                (widget) =>
+                    widget is Text &&
+                    widget.data != null &&
+                    widget.data!.contains('2026'),
+              ),
+            );
+            final text = tester.widget<Text>(title).data!;
+            final paragraph = tester.renderObject<RenderParagraph>(
+              find.descendant(of: title, matching: find.byType(RichText)),
+            );
+            final lineTops = paragraph
+                .getBoxesForSelection(
+                  TextSelection(baseOffset: 0, extentOffset: text.length),
+                )
+                .map((box) => box.top)
+                .toSet();
+            expect(lineTops, hasLength(1), reason: '"$text" wraps');
+            expect(
+              tester.getRect(title).right,
+              lessThanOrEqualTo(
+                tester.getRect(find.byTooltip(previousLabel)).left,
+              ),
+              reason: '"$text" runs into the month buttons',
+            );
+          }
+        });
+      }
+    }
   });
 
   testWidgets('taps call onPrevious / onNext once', (tester) async {

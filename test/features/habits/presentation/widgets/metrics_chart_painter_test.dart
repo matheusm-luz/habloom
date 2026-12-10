@@ -81,4 +81,61 @@ void main() {
       );
     });
   });
+
+  group('MetricsChartPainter.paint', () {
+    const style = MetricsChartStyle(
+      guide: Colors.grey,
+      baseline: Colors.brown,
+      area: Colors.lightGreen,
+      line: Colors.green,
+      dotFill: Colors.white,
+      labelStyle: TextStyle(fontSize: 10),
+      fullLabel: '100%',
+      halfLabel: '50%',
+    );
+
+    Future<void> pumpChart(WidgetTester tester, List<int?> percents) =>
+        tester.pumpWidget(
+          Center(
+            child: CustomPaint(
+              size: size,
+              painter: MetricsChartPainter(percents: percents, style: style),
+            ),
+          ),
+        );
+
+    testWidgets('the area fills down to the baseline under every point', (
+      tester,
+    ) async {
+      // Rising then flat: the bug closed the area back to the first point,
+      // leaving the bottom-left corner empty.
+      await pumpChart(tester, const [60, 100, 100]);
+      final geometry = ChartGeometry.of(const [60, 100, 100], size);
+      final first = geometry.segments.single.first;
+      final last = geometry.segments.single.last;
+      expect(
+        find.byType(CustomPaint),
+        paints..path(
+          color: Colors.lightGreen,
+          includes: [
+            Offset(first.dx + 2, geometry.baselineY - 2),
+            Offset(first.dx + 2, first.dy + 4),
+            Offset(last.dx - 2, geometry.baselineY - 2),
+          ],
+          excludes: [Offset(first.dx + 2, geometry.fullY - 4)],
+        ),
+      );
+    });
+
+    testWidgets('the guide labels are painted over the area', (tester) async {
+      await pumpChart(tester, const [100, 100]);
+      expect(
+        find.byType(CustomPaint),
+        paints
+          ..path(color: Colors.lightGreen)
+          ..paragraph()
+          ..paragraph(),
+      );
+    });
+  });
 }

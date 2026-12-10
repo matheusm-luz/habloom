@@ -668,7 +668,6 @@ void main() {
     });
 
     test('fixed texts', () {
-      expect(pt.todayBackupButton, 'Backup e dados');
       expect(pt.backupTitle, 'Backup e dados');
       expect(pt.backupNeverExported, 'Você ainda não exportou seus dados.');
       expect(pt.backupImportUpToDate, 'Seus dados já estavam atualizados.');
@@ -679,6 +678,47 @@ void main() {
       expect(en.backupTitle, 'Backup and data');
       expect(en.backupNeverExported, "You haven't exported your data yet.");
       expect(en.backupImportUpToDate, 'Your data was already up to date.');
+    });
+  });
+
+  group('spec 009 settings and about', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    test('version line', () {
+      expect(pt.aboutVersion('1.0.0', 1), 'Versão 1.0.0 (1)');
+      expect(en.aboutVersion('1.0.0', 1), 'Version 1.0.0 (1)');
+    });
+
+    test('tagline keeps the percent sign', () {
+      expect(pt.aboutTagline, '1% melhor a cada dia');
+      expect(en.aboutTagline, '1% better every day');
+    });
+
+    test('Today header settings button', () {
+      expect(pt.todaySettingsButton, 'Configurações');
+      expect(en.todaySettingsButton, 'Settings');
+    });
+
+    test('fixed texts', () {
+      expect(pt.settingsTitle, 'Configurações');
+      expect(pt.settingsBackupRow, 'Backup e dados');
+      expect(pt.settingsBackupSubtitle, 'Exportar e importar seus hábitos');
+      expect(pt.settingsAboutRow, 'Sobre o Habloom');
+      expect(pt.aboutTitle, 'Sobre o Habloom');
+      expect(pt.aboutPrivacyPolicy, 'Política de privacidade');
+      expect(pt.aboutPrivacyPolicyHint, 'Abre no navegador');
+      expect(pt.aboutLicenses, 'Licenças de código aberto');
+      expect(pt.aboutLinkError, 'Não foi possível abrir o link.');
+      expect(en.settingsTitle, 'Settings');
+      expect(en.settingsBackupRow, 'Backup and data');
+      expect(en.settingsBackupSubtitle, 'Export and import your habits');
+      expect(en.settingsAboutRow, 'About Habloom');
+      expect(en.aboutTitle, 'About Habloom');
+      expect(en.aboutPrivacyPolicy, 'Privacy policy');
+      expect(en.aboutPrivacyPolicyHint, 'Opens in the browser');
+      expect(en.aboutLicenses, 'Open-source licenses');
+      expect(en.aboutLinkError, "Couldn't open the link.");
     });
   });
 }

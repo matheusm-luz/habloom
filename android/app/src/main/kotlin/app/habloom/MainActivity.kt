@@ -1,4 +1,4 @@
-package app.habloom.habloom
+package app.habloom
 
 import android.Manifest
 import android.os.Build

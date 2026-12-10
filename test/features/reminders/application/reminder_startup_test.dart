@@ -44,8 +44,8 @@ void main() {
     );
     var todayRequests = 0;
     final subscription = container
-        .read(reminderActionsProvider.notifier)
-        .openTodayRequests
+        .read(openTodayRequestsProvider)
+        .stream
         .listen((_) => todayRequests += 1);
     addTearDown(subscription.cancel);
 

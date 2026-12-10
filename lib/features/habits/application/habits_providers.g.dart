@@ -9,11 +9,17 @@ part of 'habits_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Every non-deleted habit, active and archived, in the user's order.
+///
+/// Kept alive: the reminder sync (kept alive) follows the habits for the
+/// whole session, so they never go idle anyway.
 
 @ProviderFor(habits)
 final habitsProvider = HabitsProvider._();
 
 /// Every non-deleted habit, active and archived, in the user's order.
+///
+/// Kept alive: the reminder sync (kept alive) follows the habits for the
+/// whole session, so they never go idle anyway.
 
 final class HabitsProvider
     extends
@@ -24,13 +30,16 @@ final class HabitsProvider
         >
     with $FutureModifier<List<Habit>>, $StreamProvider<List<Habit>> {
   /// Every non-deleted habit, active and archived, in the user's order.
+  ///
+  /// Kept alive: the reminder sync (kept alive) follows the habits for the
+  /// whole session, so they never go idle anyway.
   HabitsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'habitsProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -50,7 +59,7 @@ final class HabitsProvider
   }
 }
 
-String _$habitsHash() => r'9b84f4aa7573d1eeaa23ba609477fdffd36eef64';
+String _$habitsHash() => r'3152e5f0ddcd32ea033734f60d40d2e56eebbeaa';
 
 /// The habits split for today. Re-evaluated when the habits or the date
 /// change; while it refreshes, the previous value stays available.

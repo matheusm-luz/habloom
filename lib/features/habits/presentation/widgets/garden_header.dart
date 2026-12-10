@@ -8,7 +8,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 /// The Agenda header: "Seu jardim de hábitos" above the month title
 /// ("Outubro de 2026"), and the previous / next month buttons, disabled at
-/// the ends of the range.
+/// the ends of the range. The title stays on one line, scaling down when it
+/// does not fit.
 class GardenHeader extends StatelessWidget {
   const new({
     required this.month,
@@ -52,10 +53,19 @@ class GardenHeader extends StatelessWidget {
               const SizedBox(height: AppSpacing.xs),
               Semantics(
                 header: true,
-                child: Text(
-                  title,
-                  style: textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
+                // One line always: on narrow screens and large text sizes a
+                // long month ("Dezembro de 2026") scales down instead of
+                // wrapping.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),

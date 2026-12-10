@@ -7,7 +7,10 @@ part 'notification_access_controller.g.dart';
 
 /// The notification permission as the habit form shows it. Read again when
 /// the app returns to the foreground, e.g. from the system settings (AC15).
-@riverpod
+///
+/// Kept alive: the onboarding controller (kept alive) follows it, so it
+/// lives for the whole session anyway.
+@Riverpod(keepAlive: true)
 class NotificationAccessController extends _$NotificationAccessController {
   @override
   Future<NotificationAccess> build() {

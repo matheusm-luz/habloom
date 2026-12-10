@@ -9,6 +9,8 @@ import 'package:habloom/features/habits/presentation/habit_form_screen.dart';
 import 'package:habloom/features/habits/presentation/metrics_screen.dart';
 import 'package:habloom/features/habits/presentation/onboarding_screen.dart';
 import 'package:habloom/features/habits/presentation/today_screen.dart';
+import 'package:habloom/features/settings/presentation/about_screen.dart';
+import 'package:habloom/features/settings/presentation/settings_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'router.g.dart';
@@ -29,8 +31,17 @@ abstract final class AppRoutes {
   static const metrics = '/metrics';
   static const newHabit = '/today/habits/new';
 
-  /// "Backup e dados" (spec 007), opened from the Today header.
-  static const backup = '/today/backup';
+  /// "Configurações" (spec 009), opened from the Today header.
+  static const settings = '/today/settings';
+
+  /// "Backup e dados" (spec 007), opened from Configurações.
+  static const settingsBackup = '/today/settings/backup';
+
+  /// "Sobre o Habloom" (spec 009), opened from Configurações.
+  static const about = '/today/settings/about';
+
+  /// Flutter's open-source licenses page, opened from About.
+  static const licenses = '/today/settings/about/licenses';
 
   static String habitDetail(String habitId) => '/today/habits/$habitId';
 
@@ -114,14 +125,42 @@ GoRouter router(Ref ref) {
                 builder: (context, state) => const TodayScreen(),
                 routes: [
                   // Declared before the habit routes; on the root
-                  // navigator, it covers the bottom bar.
+                  // navigator, they cover the bottom bar.
                   GoRoute(
-                    path: 'backup',
+                    path: 'settings',
                     parentNavigatorKey: rootNavigatorKey,
                     pageBuilder: (context, state) => MaterialPage<void>(
                       key: state.pageKey,
-                      child: const BackupScreen(),
+                      child: const SettingsScreen(),
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'backup',
+                        parentNavigatorKey: rootNavigatorKey,
+                        pageBuilder: (context, state) => MaterialPage<void>(
+                          key: state.pageKey,
+                          child: const BackupScreen(),
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'about',
+                        parentNavigatorKey: rootNavigatorKey,
+                        pageBuilder: (context, state) => MaterialPage<void>(
+                          key: state.pageKey,
+                          child: const AboutScreen(),
+                        ),
+                        routes: [
+                          GoRoute(
+                            path: 'licenses',
+                            parentNavigatorKey: rootNavigatorKey,
+                            pageBuilder: (context, state) => MaterialPage<void>(
+                              key: state.pageKey,
+                              child: const LicensePage(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                   ..._habitRoutes(),
                 ],

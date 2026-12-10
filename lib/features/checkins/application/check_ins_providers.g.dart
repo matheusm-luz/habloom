@@ -9,11 +9,17 @@ part of 'check_ins_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The live check-ins of every habit.
+///
+/// Kept alive: the reminder sync (kept alive) follows the check-ins for the
+/// whole session, so they never go idle anyway.
 
 @ProviderFor(checkIns)
 final checkInsProvider = CheckInsProvider._();
 
 /// The live check-ins of every habit.
+///
+/// Kept alive: the reminder sync (kept alive) follows the check-ins for the
+/// whole session, so they never go idle anyway.
 
 final class CheckInsProvider
     extends
@@ -24,13 +30,16 @@ final class CheckInsProvider
         >
     with $FutureModifier<List<CheckIn>>, $StreamProvider<List<CheckIn>> {
   /// The live check-ins of every habit.
+  ///
+  /// Kept alive: the reminder sync (kept alive) follows the check-ins for the
+  /// whole session, so they never go idle anyway.
   CheckInsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'checkInsProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -50,14 +59,16 @@ final class CheckInsProvider
   }
 }
 
-String _$checkInsHash() => r'09e503f3774afd2be228d5e712dc7d211ee40b0e';
+String _$checkInsHash() => r'99a70691832297309ee6418a87928d76f21f947d';
 
-/// The completed dates of each habit, keyed by habit id.
+/// The completed dates of each habit, keyed by habit id. Kept alive, like
+/// [checkIns].
 
 @ProviderFor(completedDates)
 final completedDatesProvider = CompletedDatesProvider._();
 
-/// The completed dates of each habit, keyed by habit id.
+/// The completed dates of each habit, keyed by habit id. Kept alive, like
+/// [checkIns].
 
 final class CompletedDatesProvider
     extends
@@ -69,14 +80,15 @@ final class CompletedDatesProvider
     with
         $FutureModifier<Map<String, Set<LocalDate>>>,
         $FutureProvider<Map<String, Set<LocalDate>>> {
-  /// The completed dates of each habit, keyed by habit id.
+  /// The completed dates of each habit, keyed by habit id. Kept alive, like
+  /// [checkIns].
   CompletedDatesProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'completedDatesProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -96,4 +108,4 @@ final class CompletedDatesProvider
   }
 }
 
-String _$completedDatesHash() => r'f2c99b82398815185523737315490487ea60797c';
+String _$completedDatesHash() => r'01ac4f2ce684ffeb35908b33f7d6baba175716f0';

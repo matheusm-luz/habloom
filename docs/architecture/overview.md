@@ -37,7 +37,8 @@ lib/
   main.dart                      # bootstrap: ProviderScope, init DB, timezone, notifications
   app/
     app.dart                     # MaterialApp.router, theme, localization delegates
-    router.dart                  # go_router config: /start, /onboarding, StatefulShellRoute (Today/Agenda/Metrics)
+    router.dart                  # go_router config: /start, /onboarding, StatefulShellRoute (Today/Agenda/Metrics); settings, backup, about and licenses under /today/settings
+    font_licenses.dart           # adds the OFL fonts (assets/fonts/OFL.txt) to Flutter's licenses list
     launch_screen.dart           # /start: paints the background until launchDestinationProvider picks Today or the onboarding
     theme/                       # tokens: colors, typography, spacing, HabloomColors extension
   core/
@@ -45,7 +46,7 @@ lib/
     settings/                    # app_settings table, AppSettingsDao, AppSettingsStore (device-local key/value)
     time/                        # Clock abstraction, LocalDate value object, date utils
     ids/                         # UUIDv7 generator
-    widgets/                     # shared, design-system widgets (buttons, cards, ring)
+    widgets/                     # shared, design-system widgets (buttons, cards, ring); flower_geometry.dart is the pure-Dart flower shape the logo and every Android brand asset are built from
     utils/
   l10n/
     app_pt.arb                   # template, primary locale (pt-BR)
@@ -61,13 +62,22 @@ lib/
     agenda/                      # garden calendar: domain (garden level, month grid, AgendaPage) + application (view state, page provider); the screen is in habits/presentation
     metrics/                     # aggregations and insights: domain (per-habit stats, grid, weekly series; cross-habit tallies, periods, summary, weekday insight) + application (selected period, board provider); the screen is in habits/presentation
     reminders/                   # local reminders: domain (LocalTime is in core/time; planner, reconciliation, ids, scheduler and permission interfaces) + data (plugin scheduler, payload, localized copy, permission gateway) + application (ReminderSync, ReminderActions, startup, background handler, permission controller); the form row is in habits/presentation
-    backup/                      # JSON export/import (spec 007): domain (full-row records, document, codec, merge planner, store/files interfaces, background runner) + data (DriftBackupStore on core/db, file_picker gateway) + application (BackupController, providers) + presentation (BackupScreen, opened from the Today header)
+    backup/                      # JSON export/import (spec 007): domain (full-row records, document, codec, merge planner, store/files interfaces, background runner) + data (DriftBackupStore on core/db, file_picker gateway) + application (BackupController, providers) + presentation (BackupScreen, opened from Configurações)
     onboarding/                  # first-run flow (spec 008): domain (OnboardingStep, OnboardingProgress + codec, decideLaunch, OnboardingFlow) + application (OnboardingController, launchDestinationProvider); the screen is in habits/presentation
-test/                            # mirrors lib/ structure
+    settings/                    # Configurações and About (spec 009): domain (AppVersion, AppInfoSource, LinkOpener, privacyPolicyUrl) + data (package_info_plus, url_launcher) + application (appVersionProvider, privacyPolicyLauncherProvider) + presentation (SettingsScreen, AboutScreen, SettingsRow). core/settings is the key/value store, not this screen
+test/                            # mirrors lib/ structure; test/android and test/store check the Android resources and the store listing as files
 integration_test/
+tool/
+  check_arb_parity.dart          # CI: pt/en ARB keys match
+  check_privacy_policy.dart      # release guide: the public policy pages pass (needs the network)
+  brand/                         # `flutter test tool/brand`: Android vector drawables (pure builders from FlowerGeometry), legacy launcher PNGs, store icon, feature graphics
+  store/                         # `flutter test tool/store`: the six store screenshots per language, from sample data
+store/android/                   # Play listing (fastlane supply layout): <locale>/{title,short_description,full_description}.txt, images/, icon_512.png
 assets/
   fonts/  icons/  illustrations/
 ```
+
+The generators under `tool/brand` and `tool/store` are run by hand, never by `flutter test` or CI; their committed outputs are checked by normal tests (byte-for-byte for the vectors, sizes for the PNGs). The privacy policy is not in this repository: it is static HTML in the public `matheusm-luz/habloom-site` repository, served by GitHub Pages; this repository keeps only its URLs (`privacy_policy.dart`). See the [release guide](../release/android-release.md).
 
 ## Rules
 
@@ -97,6 +107,8 @@ assets/
 ## Platform notes
 
 - **Android:** minSdk 24, targetSdk = latest required by Play. Auto Backup enabled for the DB file. `POST_NOTIFICATIONS` requested at runtime (Android 13+) when a reminder is turned on; `MainActivity` exposes `app.habloom/notifications`: `canAskAgain` tells a denial that can be asked again from a permanent one; `hasRuntimePermission` (`SDK_INT >= 33`) tells whether there is a permission dialog at all, which decides whether the onboarding shows its Notifications step (spec 008). `RECEIVE_BOOT_COMPLETED` and the plugin's boot receiver re-register reminders after a reboot or app update. Exact alarms are not used: reminders are `inexactAllowWhileIdle`. The notification icon `ic_stat_habloom` is kept in release builds by `res/raw/keep.xml`.
+- **Android release (spec 009):** application id and namespace `app.habloom` (final after the first Play upload; the iOS bundle id is unchanged until Phase 2). `android/app/build.gradle.kts` signs release builds with the upload key from the git-ignored `android/key.properties`, never with the debug key; without that file a `gradle.taskGraph.whenReady` check fails every release task with a pointer to the [release guide](../release/android-release.md). Play App Signing holds the app signing key.
+- **Launcher icon and launch screen (spec 009):** an adaptive icon (`mipmap-anydpi-v26/ic_launcher.xml`: `primary` background, flower foreground, monochrome layer for themed icons) plus legacy PNG mipmaps for API 24–25; no round icon. Before Android 12 the launch window is a `layer-list` of `habloom_background` and the flower on a green circle; on Android 12+ `values-v31` sets the framework splash attributes (no `core-splashscreen`). `NormalTheme` paints `habloom_background`, so nothing flashes white before Flutter's first frame. There is no `values-night`: the app has no dark mode. `res/values/colors.xml` must equal `AppColors.background` / `AppColors.primary` (tested). The foreground, monochrome, launch flower and notification icon are generated from `FlowerGeometry`, so they cannot drift from the in-app logo. `<queries>` declares `VIEW` + `https` so About can open the policy on Android 11+.
 - **iOS (later):** same code. Needs notification permission, App Store assets, Apple sign-in when accounts arrive.
 
 ## Related

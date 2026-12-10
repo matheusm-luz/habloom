@@ -1172,9 +1172,9 @@
   "@reminderChannelDescription": {
     "description": "Notification channel description in the system settings."
   },
-  "todayBackupButton": "Backup e dados",
-  "@todayBackupButton": {
-    "description": "Accessible label and tooltip of the settings icon in the Today header; opens the backup screen."
+  "todaySettingsButton": "Configurações",
+  "@todaySettingsButton": {
+    "description": "Accessible label and tooltip of the settings icon in the Today header; opens the Settings screen."
   },
   "backupTitle": "Backup e dados",
   "@backupTitle": {
@@ -1379,5 +1379,59 @@
   "onboardingNotificationsLater": "Agora não",
   "@onboardingNotificationsLater": {
     "description": "Onboarding Notifications step: secondary button; ends the flow without asking."
+  },
+  "settingsTitle": "Configurações",
+  "@settingsTitle": {
+    "description": "Settings screen: app bar title."
+  },
+  "settingsBackupRow": "Backup e dados",
+  "@settingsBackupRow": {
+    "description": "Settings screen: row that opens the Backup screen."
+  },
+  "settingsBackupSubtitle": "Exportar e importar seus hábitos",
+  "@settingsBackupSubtitle": {
+    "description": "Settings screen: subtitle of the Backup row."
+  },
+  "settingsAboutRow": "Sobre o Habloom",
+  "@settingsAboutRow": {
+    "description": "Settings screen: row that opens the About screen."
+  },
+  "aboutTitle": "Sobre o Habloom",
+  "@aboutTitle": {
+    "description": "About screen: app bar title."
+  },
+  "aboutTagline": "1% melhor a cada dia",
+  "@aboutTagline": {
+    "description": "About screen: tagline under the logo."
+  },
+  "aboutVersion": "Versão {name} ({code})",
+  "@aboutVersion": {
+    "description": "About screen: installed version, e.g. 'Versão 1.0.0 (1)'.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "1.0.0"
+      },
+      "code": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "aboutPrivacyPolicy": "Política de privacidade",
+  "@aboutPrivacyPolicy": {
+    "description": "About screen: row that opens the privacy policy in the browser."
+  },
+  "aboutPrivacyPolicyHint": "Abre no navegador",
+  "@aboutPrivacyPolicyHint": {
+    "description": "About screen: accessibility hint of the privacy policy row."
+  },
+  "aboutLicenses": "Licenças de código aberto",
+  "@aboutLicenses": {
+    "description": "About screen: row that opens the open-source licenses list."
+  },
+  "aboutLinkError": "Não foi possível abrir o link.",
+  "@aboutLinkError": {
+    "description": "About screen: snack bar shown when no app can open the privacy policy link."
   }
 }

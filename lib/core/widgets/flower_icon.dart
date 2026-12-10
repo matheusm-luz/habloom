@@ -1,7 +1,6 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:habloom/app/theme/habloom_colors.dart';
+import 'package:habloom/core/widgets/flower_geometry.dart';
 
 /// The Habloom flower: five `logoPetal` petals around a `logoCenter` center,
 /// outlined in `flameDeep`. Used by the logo and as the Agenda's flower
@@ -27,7 +26,7 @@ class FlowerIcon extends StatelessWidget {
   }
 }
 
-/// Five round petals around a center, drawn on a 24-unit grid.
+/// Five round petals around a center, drawn from [FlowerGeometry].
 class _FlowerPainter extends CustomPainter {
   const new({required this.petal, required this.center, required this.stroke});
 
@@ -35,33 +34,28 @@ class _FlowerPainter extends CustomPainter {
   final Color center;
   final Color stroke;
 
-  static const double _grid = 24;
-  static const double _petalRadius = 3.6;
-  static const double _petalDistance = 5.5;
-  static const double _centerRadius = 3;
-  static const double _strokeWidth = 0.8;
+  static const _geometry = FlowerGeometry();
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / _grid, size.height / _grid);
-    const middle = Offset(_grid / 2, _grid / 2);
+    const grid = FlowerGeometry.grid;
+    canvas.scale(size.width / grid, size.height / grid);
+    final middle = Offset(_geometry.middle.x, _geometry.middle.y);
     final fill = Paint()..color = petal;
     final outline = Paint()
       ..color = stroke
       ..style = PaintingStyle.stroke
-      ..strokeWidth = _strokeWidth;
+      ..strokeWidth = FlowerGeometry.strokeWidth;
 
-    for (var i = 0; i < 5; i++) {
-      final angle = -math.pi / 2 + i * 2 * math.pi / 5;
-      final at =
-          middle + Offset(math.cos(angle), math.sin(angle)) * _petalDistance;
+    for (final at in _geometry.petalCentres) {
+      final centre = Offset(at.x, at.y);
       canvas
-        ..drawCircle(at, _petalRadius, fill)
-        ..drawCircle(at, _petalRadius, outline);
+        ..drawCircle(centre, FlowerGeometry.petalRadius, fill)
+        ..drawCircle(centre, FlowerGeometry.petalRadius, outline);
     }
     canvas
-      ..drawCircle(middle, _centerRadius, Paint()..color = center)
-      ..drawCircle(middle, _centerRadius, outline);
+      ..drawCircle(middle, FlowerGeometry.centerRadius, Paint()..color = center)
+      ..drawCircle(middle, FlowerGeometry.centerRadius, outline);
   }
 
   @override

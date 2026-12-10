@@ -167,7 +167,7 @@
   "reminderNotificationMarkDone": "Mark as done",
   "reminderChannelName": "Habit reminders",
   "reminderChannelDescription": "Alerts at the time you chose for each habit.",
-  "todayBackupButton": "Backup and data",
+  "todaySettingsButton": "Settings",
   "backupTitle": "Backup and data",
   "backupAutoTitle": "Automatic backup",
   "backupAutoBody": "Android can keep a copy of Habloom in your Google account and restore it when you change phones. This is controlled in the system settings.",
@@ -205,5 +205,16 @@
   "onboardingNotificationsTitle": "Want a reminder?",
   "onboardingNotificationsBody": "We'll remind you at the time you choose, only on the habit's days. You can change this anytime.",
   "onboardingNotificationsAllow": "Allow notifications",
-  "onboardingNotificationsLater": "Not now"
+  "onboardingNotificationsLater": "Not now",
+  "settingsTitle": "Settings",
+  "settingsBackupRow": "Backup and data",
+  "settingsBackupSubtitle": "Export and import your habits",
+  "settingsAboutRow": "About Habloom",
+  "aboutTitle": "About Habloom",
+  "aboutTagline": "1% better every day",
+  "aboutVersion": "Version {name} ({code})",
+  "aboutPrivacyPolicy": "Privacy policy",
+  "aboutPrivacyPolicyHint": "Opens in the browser",
+  "aboutLicenses": "Open-source licenses",
+  "aboutLinkError": "Couldn't open the link."
 }
