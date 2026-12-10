@@ -8,6 +8,25 @@ Habloom is a habits and routines app. People create good habits, check them off 
 - **Stack:** Flutter + Dart, Drift (SQLite), Riverpod, go_router. Local-first, no login in the MVP.
 - **App language:** pt-BR (primary), en-US (secondary). Everything inside the repo (code, docs, commits) is in English.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="store/android/en-US/images/phone_screenshots/1.png" width="200" alt="Today screen with the day's habits and their streaks"></td>
+    <td align="center"><img src="store/android/en-US/images/phone_screenshots/2.png" width="200" alt="Habit detail with the streak, shield and history"></td>
+    <td align="center"><img src="store/android/en-US/images/phone_screenshots/3.png" width="200" alt="Agenda showing the month as a garden of flowers"></td>
+    <td align="center"><img src="store/android/en-US/images/phone_screenshots/4.png" width="200" alt="Metrics screen with the overall performance chart"></td>
+  </tr>
+  <tr>
+    <td align="center">Today</td>
+    <td align="center">Habit detail</td>
+    <td align="center">Agenda garden</td>
+    <td align="center">Metrics</td>
+  </tr>
+</table>
+
+The images are the en-US Play Store screenshots, rendered with sample data by `flutter test tool/store`; re-run it after a visible change to one of these screens.
+
 ## Status
 
 Phase 1: MVP (Android). See the [roadmap](docs/product/roadmap.md) and the [spec index](docs/specs/README.md#index).
