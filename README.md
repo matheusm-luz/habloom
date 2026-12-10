@@ -52,3 +52,11 @@ dart analyze                     # also runs riverpod_lint (flutter analyze does
 flutter test
 dart run tool/check_arb_parity.dart
 ```
+
+## License
+
+Copyright (c) 2026 Matheus Monteiro da Luz. **All rights reserved.**
+
+The source code is public to be read, not reused: it is not open source. You may view it and fork it on GitHub, but you may not copy, modify, redistribute or publish it (including in any app store), or use the Habloom name and artwork, without written permission. See [LICENSE](LICENSE).
+
+Third-party components (Flutter, Dart packages, the Bricolage Grotesque and DM Sans fonts under the [SIL Open Font License](assets/fonts/OFL.txt), Lucide icons) keep their own licenses, listed in the app under **Settings › About Habloom › Open-source licenses**.

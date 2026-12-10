@@ -1,0 +1,32 @@
+Copyright (c) 2026 Matheus Monteiro da Luz. All rights reserved.
+
+This repository is public so that its source code can be read. It is not
+open source, and no license is granted to use it beyond that.
+
+You may view the source code and the documentation in this repository, and
+fork it on GitHub as the GitHub Terms of Service allow.
+
+You may not, without the prior written permission of the copyright holder:
+
+- copy, modify, merge or create derivative works of this software, in whole
+  or in part;
+- publish, distribute, sublicense or sell this software or any derivative of
+  it, including in any app store;
+- use the name "Habloom", its logo or its artwork to identify any other
+  software or service.
+
+Third-party components bundled with or used by this software (the Flutter
+SDK, Dart packages, the Bricolage Grotesque and DM Sans fonts, Lucide icons)
+remain under their own licenses. Those licenses are listed in the app under
+Settings > About Habloom > Open-source licenses, and the font license is in
+assets/fonts/OFL.txt.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+For permission requests, open an issue in this repository.
